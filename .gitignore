@@ -6,12 +6,15 @@ __pycache__/
 *.py[cod]
 .DS_Store
 
-# Личные данные для Impressum: на сайте они публичны, в истории коммитов им не место.
+# Personal data for the Impressum: public on the site, but no place for it in the commit history.
 legal/values.local.json
 
-# Собранная копия: в ней подставлены личные данные, и её место — репозиторий сайта.
+# The built copy: personal data is filled into it, and it belongs in the site's repository.
 dist/
 
-# Старая рабочая папка для рисования (до того, как game/art/ стал единственным
-# источником картинок). Больше не используется; её можно удалить.
+# The old working folder for drawing (from before game/art/ became the only
+# source of pictures). No longer used; it can be deleted.
 art/originals/
+
+# Material for a LinkedIn post: not part of the product, no place for it in the repository.
+linkedin/

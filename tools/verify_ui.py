@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """
-Локальная форма для сверки предметов.
+A local form for verifying objects.
 
-    python3 verify_ui.py            # откроет http://127.0.0.1:8765 в браузере
+    python3 verify_ui.py            # opens http://127.0.0.1:8765 in the browser
     python3 verify_ui.py --port 9000 --no-open
 
-Зачем: править JSON руками на несколько десятков предметов — это опечатки в
-идентификаторах контейнеров, которые ловятся только сборкой. Здесь адресаты
-показаны чекбоксами, построенными из data/places.json, поэтому несуществующий
-контейнер выбрать нечем.
+Why: editing JSON by hand for several dozen objects means typos in container
+ids that only the build catches. Here destinations are checkboxes built from
+data/places.json, so there is no way to pick a container that does not exist.
 
-Что форма НЕ делает: не решает за вас. Кнопка подписи ставит ваше имя и
-сегодняшнюю дату — ровно то же утверждение, что и вручную, и ровно так же
-неверное, если страницу AWM вы не открывали.
+What the form does NOT do: decide for you. The sign button puts your name and
+today's date — exactly the same claim as by hand, and just as false if you have
+not opened the AWM page.
 
-Только стандартная библиотека. Слушает исключительно 127.0.0.1: это инструмент
-рабочего стола, а не сервис.
+Standard library only. Listens on 127.0.0.1 only: it is a desktop tool, not a
+service.
 """
 
 import argparse, datetime, importlib.util, json, os, shutil, sys, tempfile, threading, webbrowser
@@ -47,7 +46,7 @@ def load_draft(item_id):
 
 
 def save_draft(item_id, data):
-    """Пишем через временный файл: обрыв на середине не оставит битый JSON."""
+    """Writes through a temporary file: a break halfway leaves no broken JSON."""
     fd, tmp = tempfile.mkstemp(dir=DRAFTS, suffix=".tmp")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -61,8 +60,8 @@ def validate(item_id, raw):
     path, snapshot = bd.newest_snapshot(REPO)
     index = {e["key"]: e for e in snapshot["entries"]} if snapshot else {}
     today = datetime.date.today()
-    # places передаём обязательно: иначе форма не увидит недоступного на тире
-    # адресата, а сборка увидит — и человек узнает об этом уже после подписи.
+    # places must be passed: otherwise the form would miss a destination out of
+    # reach at the tier, the build would not — and the person would learn of it only after signing.
     return bd.check_item(raw, item_id, containers, index, today, today, places=places)
 
 
@@ -97,11 +96,11 @@ def promote(item_id):
     return {"ok": True}
 
 
-# ----------------------------------------------------------------- «Прочее»
-# Подписи вне очереди черновиков: состав мест, предметы в игре с новым
-# неподписанным источником, финал, сообщения о 2027 годе. Каждый пункт — файл и
-# список «слотов» подписи внутри него; форма показывает, что именно человек
-# подтверждает, и записывает имя и дату в те же поля, что проверяет сборка.
+# ------------------------------------------------------------------ “Other”
+# Signatures outside the draft queue: the places, objects in the game with a new
+# unsigned source, the finale, the 2027 notices. Each entry is a file and a list
+# of signature “slots” in it; the form shows what exactly the person confirms
+# and writes the name and date into the same fields the build checks.
 
 PLACES_FILE = os.path.join(REPO, "data", "places.json")
 FINALE_FILE = os.path.join(REPO, "data", "finale", "christbaum.json")
@@ -129,25 +128,25 @@ def _dests(holder, names):
     out = []
     for d in holder.get("destinations") or []:
         d = d if isinstance(d, dict) else {"id": d}
-        tail = (" до %s" % d["until"]) if d.get("until") else (" с %s" % d["from"]) if d.get("from") else ""
+        tail = (" until %s" % d["until"]) if d.get("until") else (" from %s" % d["from"]) if d.get("from") else ""
         out.append(names.get(d["id"], d["id"]) + tail)
     return ", ".join(out)
 
 
 def _window(w):
-    """Окно так, как его читает человек: последний день включительно."""
+    """A window as a person reads it: the last day inclusive."""
     last = (bd.iso(w["until"]) - datetime.timedelta(days=1)).isoformat() if w.get("until") else "…"
     return "%s – %s" % (w.get("from", "…"), last)
 
 
 def other_entries():
-    """Всё, что ждёт подписи вне data/drafts/: id, заголовок, файл, слоты."""
+    """Everything awaiting a signature outside data/drafts/: id, title, file, slots."""
     out = []
-    # состав мест — одна подпись, поле confirmed_by
+    # the places: one signature, the confirmed_by field
     src = bd.load_json(PLACES_FILE).get("_source") or {}
-    out.append({"id": "places", "title": "Места и контейнеры", "file": PLACES_FILE,
+    out.append({"id": "places", "title": "Places and containers", "file": PLACES_FILE,
                 "slots": [["_source"]], "signed": bool((src.get("confirmed_by") or "").strip())})
-    # предметы в игре, у которых хоть один источник без подписи
+    # objects in the game with at least one unsigned source
     for name in sorted(os.listdir(ITEMS)) if os.path.isdir(ITEMS) else []:
         if not name.endswith(".json") or name.startswith("_"):
             continue
@@ -155,9 +154,9 @@ def other_entries():
         slots = [["source"]] + [["sources", i] for i in range(len(raw.get("sources") or []))]
         unsigned = [sl for sl in slots if not (_at(raw, sl).get("verified_by") or "").strip()]
         if unsigned:
-            out.append({"id": "item:" + raw["id"], "title": "В игре: " + _de(raw.get("labels")),
+            out.append({"id": "item:" + raw["id"], "title": "In the game: " + _de(raw.get("labels")),
                         "file": os.path.join(ITEMS, name), "slots": slots, "signed": False})
-    for path, title in ((FINALE_FILE, "Финал: ёлка"), (NOTICES_FILE, "Сообщение о 2027 годе")):
+    for path, title in ((FINALE_FILE, "Finale: the tree"), (NOTICES_FILE, "The 2027 notice")):
         if not os.path.exists(path):
             continue
         raw = bd.load_json(path)
@@ -186,9 +185,9 @@ def other_detail(entry_id):
     if entry_id == "places":
         hints.append(raw["_source"].get("note") or "")
         for p in raw["places"]:
-            cs = ", ".join(_de(c["labels"]) + ((" с " + c["from"]) if c.get("from") else "")
-                           + ((" до " + c["until"]) if c.get("until") else "") for c in p["containers"])
-            summary.append("Тир %s · %s: %s" % (p["tier"], _de(p["labels"]), cs))
+            cs = ", ".join(_de(c["labels"]) + ((" from " + c["from"]) if c.get("from") else "")
+                           + ((" until " + c["until"]) if c.get("until") else "") for c in p["containers"])
+            summary.append("Tier %s · %s: %s" % (p["tier"], _de(p["labels"]), cs))
     elif entry_id.startswith("item:"):
         if raw.get("_changed_after_signature"):
             hints.append(raw["_changed_after_signature"])
@@ -196,24 +195,24 @@ def other_detail(entry_id):
             for h in (v.get("parts") or [v]):
                 label = _de(h.get("labels")) or _de(raw.get("labels"))
                 summary.append("%s → %s" % (label, _dests(h, names)))
-        summary.append("Пояснение: " + _de(raw.get("explanation")))
+        summary.append("Explanation: " + _de(raw.get("explanation")))
     elif entry_id == "finale":
-        summary.append("Сезон " + raw.get("season", ""))
+        summary.append("Season " + raw.get("season", ""))
         for r in raw["routes"]:
-            when = ("круглый год" if r.get("year_round") else "так нельзя" if r.get("illegal")
+            when = ("all year" if r.get("year_round") else "not allowed" if r.get("illegal")
                     else "; ".join(_window(w) for w in r.get("windows") or []))
             summary.append("%s — %s. %s" % (_de(r["labels"]), when, _de(r.get("rule"))))
-        summary.append("Сцены: " + ", ".join(raw.get("scenes") or []))
+        summary.append("Scenes: " + ", ".join(raw.get("scenes") or []))
     elif entry_id == "notices":
         for n in raw.get("intro") or []:
-            summary.append("Вступление %s: %s" % (_window(n), _de(n["text"])))
+            summary.append("Intro %s: %s" % (_window(n), _de(n["text"])))
         for n in raw.get("notices") or []:
-            summary.append("Сообщение %s: %s" % (_window(n), _de(n["text"])))
+            summary.append("Notice %s: %s" % (_window(n), _de(n["text"])))
     sources = []
     for sl in entry["slots"]:
         src = _at(raw, sl)
         if entry_id == "places":
-            sources.append({"slot": sl, "authority": "page", "reference": "Состав мест и контейнеров",
+            sources.append({"slot": sl, "authority": "page", "reference": "The places and their containers",
                             "url": src.get("url"), "verified_by": src.get("confirmed_by", ""),
                             "verified_on": src.get("confirmed_on", "")})
         else:
@@ -225,17 +224,17 @@ def other_detail(entry_id):
 def other_save(entry_id, body):
     entry = next((e for e in other_entries() if e["id"] == entry_id), None)
     if entry is None:
-        return {"ok": False, "problems": ["нет такого пункта"]}
+        return {"ok": False, "problems": ["no such entry"]}
     if entry_id == "places":
-        # places.json набран руками — по контейнеру на строку. Перезапись через
-        # json.dump переформатировала бы весь файл ради двух полей, поэтому
-        # меняем только их, прямо в тексте.
+        # places.json is typed by hand — one container per line. Rewriting it with
+        # json.dump would reformat the whole file for two fields, so only those
+        # are changed, right in the text.
         s = (body.get("sources") or [{}])[0]
         with open(PLACES_FILE, encoding="utf-8") as f:
             text = f.read()
         text = _set_field(text, "confirmed_by", s.get("verified_by", ""))
         text = _set_field(text, "confirmed_on", s.get("verified_on", ""), after="confirmed_by")
-        json.loads(text)                      # не записываем то, что не разбирается
+        json.loads(text)                      # never write what does not parse
         fd, tmp = tempfile.mkstemp(dir=os.path.dirname(PLACES_FILE), suffix=".tmp")
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(text)
@@ -261,11 +260,11 @@ def _set_field(text, key, value, after=None):
 
 
 def other_problems(entry_id):
-    """То же, что скажет сборка: подписано ли, и не сломано ли что-то ещё."""
+    """What the build will say: whether it is signed, and whether anything else is broken."""
     if entry_id == "places":
         _, _, fatal = bd.load_places(REPO)
         src = bd.load_json(PLACES_FILE).get("_source") or {}
-        return fatal + ([] if (src.get("confirmed_by") or "").strip() else ["не подтверждено"])
+        return fatal + ([] if (src.get("confirmed_by") or "").strip() else ["not confirmed"])
     if entry_id.startswith("item:"):
         item_id = entry_id[5:]
         raw = bd.load_json(os.path.join(ITEMS, item_id + ".json"))
@@ -273,18 +272,18 @@ def other_problems(entry_id):
     if entry_id == "finale":
         data, problems = bd.load_finale(REPO)
         raw = bd.load_json(FINALE_FILE)
-        return problems + ([] if bd.signed(raw.get("sources")) else ["есть неподписанный источник"])
+        return problems + ([] if bd.signed(raw.get("sources")) else ["has an unsigned source"])
     if entry_id == "notices":
         _, problems = bd.load_notices(REPO, datetime.date.today())
         raw = bd.load_json(NOTICES_FILE)
-        return problems + ([] if bd.signed([raw.get("_source") or {}]) else ["источник не подписан"])
+        return problems + ([] if bd.signed([raw.get("_source") or {}]) else ["the source is not signed"])
     return []
 
 
 PAGE = r"""<!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сверка предметов</title>
+<title>Verifying objects</title>
 <style>
 :root{color-scheme:light dark;--line:#8883;--accent:#2f6fb0;--ok:#1f8a4c;--bad:#c0392b}
 *{box-sizing:border-box}
@@ -330,14 +329,14 @@ ul.problems{margin:8px 0 0;padding-left:18px;color:var(--bad);font-size:13px}
 a{color:var(--accent)}
 .empty{opacity:.6;padding:40px 0}
 </style></head><body>
-<aside><h1>Очередь <span id="counts"></span></h1><div id="queue"></div>
-<h1 style="margin-top:22px">Прочее</h1><div id="other"></div></aside>
-<main id="main"><div class="empty">Выберите предмет слева.</div></main>
+<aside><h1>Queue <span id="counts"></span></h1><div id="queue"></div>
+<h1 style="margin-top:22px">Other</h1><div id="other"></div></aside>
+<main id="main"><div class="empty">Pick an object on the left.</div></main>
 <script>
 let S = null, cur = null, draft = null;
 
-// Код варианта игроку не показывается — он нужен движку, чтобы отличать версии
-// предмета внутри файла. Печатать его руками незачем: делаем из названия.
+// The variant code is never shown to the player — the engine needs it to tell
+// versions of an object apart inside the file. No need to type it: it is made from the name.
 const UMLAUTS = {'ä':'ae','ö':'oe','ü':'ue','ß':'ss','é':'e','è':'e','á':'a','à':'a'};
 const slug = text => (text || '').toLowerCase().split('')
   .map(ch => UMLAUTS[ch] || ch).join('')
@@ -361,7 +360,7 @@ const el = (t, a = {}, kids = []) => {
 
 async function boot() { S = await api('/api/state'); renderQueue(); }
 
-// «Прочее»: подписи вне очереди черновиков. Зелёная точка — всё подписано.
+// “Other”: signatures outside the draft queue. A green dot means all signed.
 function renderOther() {
   const box = document.getElementById('other');
   box.textContent = '';
@@ -381,19 +380,19 @@ async function openOther(id) {
   const m = document.getElementById('main');
   m.textContent = '';
   m.append(el('h2', {}, d.title));
-  for (const h of d.hints) m.append(el('div', {class: 'hint'}, [el('b', {}, 'важно'), h]));
-  m.append(el('h3', {}, 'что вы подтверждаете'));
+  for (const h of d.hints) m.append(el('div', {class: 'hint'}, [el('b', {}, 'important'), h]));
+  m.append(el('h3', {}, 'what you confirm'));
   m.append(el('ul', {}, d.summary.map(line => el('li', {}, line))));
-  m.append(el('h3', {}, 'подпись'));
-  d.sources.forEach((src, i) => m.append(sourceBlock(src, d.sources.length > 1 ? 'источник ' + (i + 1) : 'источник', true)));
+  m.append(el('h3', {}, 'signature'));
+  d.sources.forEach((src, i) => m.append(sourceBlock(src, d.sources.length > 1 ? 'source ' + (i + 1) : 'source', true)));
   const msg = el('div', {class: 'msg', id: 'msg'});
   m.append(el('div', {class: 'bar'}, [
     el('button', {class: 'primary', onclick: async () => {
       const r = await api('/api/other/' + id, {sources: d.sources.map(x => ({slot: x.slot, verified_by: x.verified_by || '', verified_on: x.verified_on || ''}))});
       S = await api('/api/state'); renderQueue();
       showProblems(r.problems);
-      flash(r.problems.length ? 'сохранено, но сборка ещё недовольна — смотрите ниже' : 'сохранено и подписано', r.problems.length > 0);
-    }}, 'сохранить подписи'), msg]));
+      flash(r.problems.length ? 'saved, but the build is not happy yet — see below' : 'saved and signed', r.problems.length > 0);
+    }}, 'save signatures'), msg]));
   m.append(el('div', {id: 'problems'}));
   showProblems(d.problems);
 }
@@ -402,19 +401,19 @@ function showProblems(list) {
   const box = document.getElementById('problems');
   box.textContent = '';
   if (list.length) box.append(el('ul', {class: 'problems'}, list.map(p => el('li', {}, p))));
-  else box.append(el('div', {class: 'msg ok'}, 'проверку проходит'));
+  else box.append(el('div', {class: 'msg ok'}, 'passes the check'));
 }
 
 function renderQueue() {
   renderOther();
-  document.getElementById('counts').textContent = '· в игре ' + S.in_game;
+  document.getElementById('counts').textContent = '· in the game ' + S.in_game;
   const q = document.getElementById('queue');
   q.textContent = '';
   for (const d of S.queue) {
     q.append(el('div', {
       class: 'q' + (d.problems === 0 ? ' ready' : '') + (d.id === cur ? ' active' : ''),
       onclick: () => openItem(d.id)
-    }, [el('span', {class: 'dot'}), el('span', {}, d.term), el('span', {class: 't'}, 'т' + d.tier)]));
+    }, [el('span', {class: 'dot'}), el('span', {}, d.term), el('span', {class: 't'}, 't' + d.tier)]));
   }
 }
 
@@ -459,9 +458,9 @@ function textField(obj, key, title, opts = {}) {
   return el('label', {}, [el('span', {}, title), i]);
 }
 
-// Необязательное пояснение: у варианта — чем он отличается от соседнего,
-// у части — почему она едет именно туда. Пустое поле не должно превращаться
-// в пустой объект: гейт справедливо потребует от него оба языка.
+// An optional explanation: for a variant, how it differs from its neighbour;
+// for a part, why it goes exactly there. An empty field must not turn into an
+// empty object: the gate would rightly demand both languages of it.
 function optionalReason(holder, title) {
   const box = el('div', {class: 'box quiet'});
   box.append(el('div', {class: 'place'}, title));
@@ -477,16 +476,16 @@ function optionalReason(holder, title) {
       holder.explanation[lang] = t.value;
       sync();
     });
-    return el('label', {}, [el('span', {}, lang === 'de' ? 'по-немецки' : 'по-английски'), t]);
+    return el('label', {}, [el('span', {}, lang === 'de' ? 'in German' : 'in English'), t]);
   };
   box.append(el('div', {class: 'row'}, [field('de'), field('en')]));
   return box;
 }
 
-// Название варианта заполняет его код, пока код не трогали руками.
+// A variant's name fills in its code until the code is edited by hand.
 function labelWithCode(holder, title, codeTitle, hint) {
   holder.labels = holder.labels || {de: '', en: ''};
-  const code = textField(holder, 'id', codeTitle, {hint, placeholder: 'заполнится само'});
+  const code = textField(holder, 'id', codeTitle, {hint, placeholder: 'fills itself in'});
   const input = code.querySelector('input');
   const de = textField(holder.labels, 'de', title, {onInput: () => {
     if (!holder._manualId) { holder.id = slug(holder.labels.de); input.value = holder.id; }
@@ -508,7 +507,7 @@ function variantBlock(v, i) {
       const s = el('select');
       for (const k of ['simple', 'composite']) {
         s.append(el('option', {value: k, ...(v.kind === k ? {selected: true} : {})},
-          k === 'simple' ? 'простой' : 'составной (разбирается)'));
+          k === 'simple' ? 'simple' : 'composite (comes apart)'));
       }
       s.addEventListener('change', () => {
         v.kind = s.value;
@@ -521,48 +520,48 @@ function variantBlock(v, i) {
         }
         render();
       });
-      return el('label', {}, [el('span', {}, 'вид'), s]);
+      return el('label', {}, [el('span', {}, 'kind'), s]);
     })()
   ]));
-  // Название варианта различает версии предмета. Пока версия одна, различать
-  // нечего — и спрашивать нечего.
+  // A variant's name tells versions of an object apart. While there is one version
+  // there is nothing to tell apart — and nothing to ask.
   if (draft.variants.length > 1) {
     box.append(el('div', {class: 'row'}, [
-      ...labelWithCode(v, 'как называется вариант, de', 'код варианта',
-                       'игроку не показывается'),
-      textField(v.labels, 'en', 'то же, en')
+      ...labelWithCode(v, 'what the variant is called, de', 'variant code',
+                       'never shown to the player'),
+      textField(v.labels, 'en', 'the same, en')
     ]));
   } else {
     box.append(el('div', {class: 'place'},
-      'вариант один — название ему не нужно; поля появятся, если добавить второй'));
+      'one variant — it needs no name; the fields appear when a second is added'));
   }
-  // Своя причина у варианта имеет смысл только рядом с другим вариантом: у
-  // единственного она совпадает с общей причиной предмета.
+  // A variant's own reason makes sense only next to another variant: for the
+  // only one it is the same as the object's general reason.
   if (draft.variants.length > 1) {
-    box.append(optionalReason(v, 'почему этот вариант едет именно сюда — необязательно'));
+    box.append(optionalReason(v, 'why this variant goes exactly here — optional'));
   }
   if (v.kind === 'composite') {
     (v.parts || []).forEach((part, j) => {
       const pb = el('div', {class: 'box'});
       pb.append(el('div', {class: 'row'}, [
-        ...labelWithCode(part, 'часть — название, de', 'код части',
-                         'игроку не показывается'),
-        textField(part.labels, 'en', 'название, en')
+        ...labelWithCode(part, 'the part — name, de', 'part code',
+                         'never shown to the player'),
+        textField(part.labels, 'en', 'name, en')
       ]));
       pb.append(destPicker(part));
-      pb.append(optionalReason(part, 'почему эта часть едет именно сюда — необязательно'));
+      pb.append(optionalReason(part, 'why this part goes exactly here — optional'));
       pb.append(el('button', {class: 'link', onclick: () => { v.parts.splice(j, 1); render(); }},
-        'убрать часть'));
+        'remove part'));
       box.append(pb);
     });
-    box.append(el('button', {onclick: () => { v.parts.push(newPart()); render(); }}, '+ часть'));
+    box.append(el('button', {onclick: () => { v.parts.push(newPart()); render(); }}, '+ part'));
   } else {
     box.append(destPicker(v));
   }
   if (draft.variants.length > 1) {
     box.append(el('div', {}, el('button', {
       class: 'link', onclick: () => { draft.variants.splice(i, 1); render(); }
-    }, 'убрать вариант')));
+    }, 'remove variant')));
   }
   return box;
 }
@@ -574,28 +573,28 @@ function sourceBlock(src, title, rerender) {
   const b = el('div', {class: 'box'});
   b.append(el('h3', {}, title));
   if (src.authority === 'awm') {
-    b.append(el('div', {class: 'hint'}, [el('b', {}, 'запись лексикона'), src.key || '']));
+    b.append(el('div', {class: 'hint'}, [el('b', {}, 'lexicon entry'), src.key || '']));
   } else {
     b.append(el('div', {class: 'hint'}, [
-      el('b', {}, src.authority === 'law' ? 'норма' : 'страница'), src.reference || '']));
+      el('b', {}, src.authority === 'law' ? 'norm' : 'page'), src.reference || '']));
   }
-  b.append(el('div', {}, el('a', {href: src.url, target: '_blank'}, 'открыть источник ↗')));
+  b.append(el('div', {}, el('a', {href: src.url, target: '_blank'}, 'open the source ↗')));
   const name = el('input', {type: 'text', value: src.verified_by || '',
-    placeholder: localStorage.getItem('who') || 'ваше имя'});
+    placeholder: localStorage.getItem('who') || 'your name'});
   name.addEventListener('input', () => { src.verified_by = name.value; localStorage.setItem('who', name.value); });
   const when = el('input', {type: 'text', value: src.verified_on || '', placeholder: S.today});
   when.addEventListener('input', () => src.verified_on = when.value);
   b.append(el('div', {class: 'row'}, [
-    el('label', {}, [el('span', {}, 'сверил'), name]),
-    el('label', {}, [el('span', {}, 'дата сверки'), when])
+    el('label', {}, [el('span', {}, 'verified by'), name]),
+    el('label', {}, [el('span', {}, 'verified on'), when])
   ]));
   b.append(el('button', {onclick: () => {
     src.verified_by = name.value || localStorage.getItem('who') || '';
     src.verified_on = S.today;
-    if (!src.verified_by) { flash('впишите имя — подпись без имени бессмысленна', true); return; }
-    if (rerender) { name.value = src.verified_by; when.value = src.verified_on; flash('подпись поставлена — не забудьте сохранить'); }
+    if (!src.verified_by) { flash('enter a name — a signature without a name means nothing', true); return; }
+    if (rerender) { name.value = src.verified_by; when.value = src.verified_on; flash('signed — do not forget to save'); }
     else render();
-  }}, 'прочитал, подтверждаю'));
+  }}, 'I have read it and confirm'));
   return b;
 }
 
@@ -604,33 +603,33 @@ function render() {
   m.textContent = '';
   if (!draft) return;
   m.append(el('h2', {}, (draft.labels && draft.labels.de) || draft.id));
-  m.append(el('div', {class: 'hint'}, [el('b', {}, 'идентификатор в игре'), draft.id]));
+  m.append(el('div', {class: 'hint'}, [el('b', {}, 'id in the game'), draft.id]));
 
-  if (draft._awm_tip) m.append(el('div', {class: 'hint'}, [el('b', {}, 'подсказка AWM'), draft._awm_tip]));
+  if (draft._awm_tip) m.append(el('div', {class: 'hint'}, [el('b', {}, 'AWM tip'), draft._awm_tip]));
   for (const [k, v] of Object.entries(draft._awm_notes || {})) {
-    m.append(el('div', {class: 'hint'}, [el('b', {}, 'AWM про ' + k), v]));
+    m.append(el('div', {class: 'hint'}, [el('b', {}, 'AWM on ' + k), v]));
   }
   if (draft._destinations_proposed) {
-    m.append(el('div', {class: 'hint'}, [el('b', {}, 'адресаты подставлены машиной'),
+    m.append(el('div', {class: 'hint'}, [el('b', {}, 'destinations filled in by machine'),
       draft._destinations_proposed]));
   }
 
-  m.append(el('h3', {}, 'название'));
+  m.append(el('h3', {}, 'name'));
   draft.labels = draft.labels || {de: '', en: ''};
   m.append(el('div', {class: 'row'}, [
     textField(draft.labels, 'de', 'de'), textField(draft.labels, 'en', 'en')]));
 
-  m.append(el('h3', {}, 'тир и свойства'));
+  m.append(el('h3', {}, 'tier and properties'));
   const tier = el('select');
   for (let i = 1; i <= 5; i++) {
-    tier.append(el('option', {value: i, ...(draft.tier === i ? {selected: true} : {})}, 'тир ' + i));
+    tier.append(el('option', {value: i, ...(draft.tier === i ? {selected: true} : {})}, 'tier ' + i));
   }
   tier.addEventListener('change', () => draft.tier = +tier.value);
-  m.append(el('label', {}, [el('span', {}, 'тир'), tier]));
+  m.append(el('label', {}, [el('span', {}, 'tier'), tier]));
   const attrs = el('div');
-  for (const [a, title] of [['borderline', 'падает медленно, помечен'],
-                            ['examine', 'нужно посмотреть на предмет'],
-                            ['separable', 'разбирается на части']]) {
+  for (const [a, title] of [['borderline', 'falls slowly, marked'],
+                            ['examine', 'the object must be looked at'],
+                            ['separable', 'comes apart']]) {
     const c = el('input', {type: 'checkbox', ...((draft.attrs || []).includes(a) ? {checked: true} : {})});
     c.addEventListener('change', () => {
       const set = new Set(draft.attrs || []);
@@ -641,27 +640,27 @@ function render() {
   }
   m.append(attrs);
 
-  m.append(el('h3', {}, 'варианты и адресаты'));
+  m.append(el('h3', {}, 'variants and destinations'));
   draft.variants = draft.variants || [newVariant()];
   draft.variants.forEach((v, i) => m.append(variantBlock(v, i)));
   m.append(el('button', {onclick: () => { draft.variants.push(newVariant()); render(); }},
-    '+ вариант (различается осмотром)'));
+    '+ variant (told apart by a closer look)'));
 
-  m.append(el('h3', {}, 'пояснение игроку'));
+  m.append(el('h3', {}, 'explanation for the player'));
   draft.explanation = draft.explanation || {de: '', en: ''};
-  m.append(el('div', {class: 'place'}, 'общее для предмета: чем варианты отличаются и что тут вообще важно'));
-  m.append(areaField(draft.explanation, 'de', 'по-немецки'));
-  m.append(areaField(draft.explanation, 'en', 'по-английски'));
-  m.append(areaField(draft, '_note_ru', 'заметка по-русски — если немецкий текст напишет Claude'));
+  m.append(el('div', {class: 'place'}, 'for the object as a whole: how the variants differ and what matters here at all'));
+  m.append(areaField(draft.explanation, 'de', 'in German'));
+  m.append(areaField(draft.explanation, 'en', 'in English'));
+  m.append(areaField(draft, '_note', 'a note in any language — if Claude is to write the German text'));
 
-  m.append(el('h3', {}, 'подпись'));
-  m.append(sourceBlock(draft.source || {}, 'основной источник'));
-  (draft.sources || []).forEach((s, i) => m.append(sourceBlock(s, 'дополнительный источник ' + (i + 1))));
+  m.append(el('h3', {}, 'signature'));
+  m.append(sourceBlock(draft.source || {}, 'main source'));
+  (draft.sources || []).forEach((s, i) => m.append(sourceBlock(s, 'additional source ' + (i + 1))));
 
   const msg = el('div', {class: 'msg', id: 'msg'});
   m.append(el('div', {class: 'bar'}, [
-    el('button', {onclick: () => save()}, 'сохранить'),
-    el('button', {class: 'primary', onclick: () => save(true)}, 'сохранить и перенести в игру'),
+    el('button', {onclick: () => save()}, 'save'),
+    el('button', {class: 'primary', onclick: () => save(true)}, 'save and move into the game'),
     msg
   ]));
   const box = el('div', {id: 'problems'});
@@ -683,7 +682,7 @@ async function check() {
   if (r.problems.length) {
     box.append(el('ul', {class: 'problems'}, r.problems.map(p => el('li', {}, p))));
   } else {
-    box.append(el('div', {class: 'msg ok'}, 'проверку проходит'));
+    box.append(el('div', {class: 'msg ok'}, 'passes the check'));
   }
 }
 
@@ -699,17 +698,17 @@ function clean(node) {
 
 async function save(andPromote) {
   await api('/api/draft/' + cur, clean(draft));
-  if (!andPromote) { flash('сохранено'); await check(); S = await api('/api/state'); renderQueue(); return; }
+  if (!andPromote) { flash('saved'); await check(); S = await api('/api/state'); renderQueue(); return; }
   const r = await api('/api/promote/' + cur, {});
   if (r.ok) {
-    flash('перенесено в игру');
+    flash('moved into the game');
     cur = null; draft = null;
     S = await api('/api/state');
     renderQueue();
     document.getElementById('main').textContent = '';
-    document.getElementById('main').append(el('div', {class: 'empty'}, 'Готово. Выберите следующий.'));
+    document.getElementById('main').append(el('div', {class: 'empty'}, 'Done. Pick the next one.'));
   } else {
-    flash('не переношу — смотрите список ниже', true);
+    flash('not moving it — see the list below', true);
     const box = document.getElementById('problems');
     box.textContent = '';
     box.append(el('ul', {class: 'problems'}, r.problems.map(p => el('li', {}, p))));
@@ -745,13 +744,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/api/other/"):
             d = other_detail(self.path[len("/api/other/"):])
             if d is None:
-                return self._send(404, json.dumps({"error": "нет такого пункта"}))
+                return self._send(404, json.dumps({"error": "no such entry"}))
             d["problems"] = other_problems(d["id"])
             return self._send(200, json.dumps(d, ensure_ascii=False))
         if self.path.startswith("/api/draft/"):
             item_id = self.path.rsplit("/", 1)[-1]
             if item_id not in draft_names():
-                return self._send(404, json.dumps({"error": "нет такой заготовки"}))
+                return self._send(404, json.dumps({"error": "no such draft"}))
             return self._send(200, json.dumps(load_draft(item_id), ensure_ascii=False))
         return self._send(404, json.dumps({"error": "not found"}))
 
@@ -762,7 +761,7 @@ class Handler(BaseHTTPRequestHandler):
         item_id = self.path.rsplit("/", 1)[-1]
         if self.path.startswith("/api/draft/"):
             if item_id not in draft_names():
-                return self._send(404, json.dumps({"error": "нет такой заготовки"}))
+                return self._send(404, json.dumps({"error": "no such draft"}))
             save_draft(item_id, self._json_body())
             return self._send(200, json.dumps({"ok": True}))
         if self.path.startswith("/api/validate/"):
@@ -771,7 +770,7 @@ class Handler(BaseHTTPRequestHandler):
                                               ensure_ascii=False))
         if self.path.startswith("/api/promote/"):
             if item_id not in draft_names():
-                return self._send(404, json.dumps({"error": "нет такой заготовки"}))
+                return self._send(404, json.dumps({"error": "no such draft"}))
             return self._send(200, json.dumps(promote(item_id), ensure_ascii=False))
         return self._send(404, json.dumps({"error": "not found"}))
 
@@ -784,16 +783,16 @@ def main():
     a = ap.parse_args()
 
     if not draft_names():
-        print("в data/drafts/ пусто — сначала: python3 tools/drafts.py new ...")
+        print("data/drafts/ is empty — first: python3 tools/drafts.py new ...")
     url = "http://127.0.0.1:%d/" % a.port
     server = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
-    print("форма сверки: %s   (Ctrl+C чтобы закрыть)" % url)
+    print("verification form: %s   (Ctrl+C to close)" % url)
     if not a.no_open:
         threading.Timer(0.4, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nзакрыто")
+        print("\nclosed")
     return 0
 
 

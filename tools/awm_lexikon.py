@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
 """
-Снимок мюнхенского Abfalllexikon и диф между снимками.
+A snapshot of Munich's Abfalllexikon, and a diff between snapshots.
 
-Только стандартная библиотека — ставить ничего не нужно.
+Standard library only — nothing to install.
 
-    python3 awm_lexikon.py fetch                 # скачать и разобрать в снимок
-    python3 awm_lexikon.py fetch --details       # + пройти страницы деталей (медленно, вежливо)
+    python3 awm_lexikon.py fetch                 # download and parse into a snapshot
+    python3 awm_lexikon.py fetch --details       # + walk the detail pages (slowly, politely)
     python3 awm_lexikon.py diff old.json new.json
-    python3 awm_lexikon.py diff --latest         # два последних снимка в data/
+    python3 awm_lexikon.py diff --latest         # the two latest snapshots in data/
 
-Снимки: data/verified/lexikon-YYYY-MM-DD.json
-Сырой HTML первого запуска: data/verified/raw-YYYY-MM-DD.html — посмотреть глазами,
-если разбор выглядит странно.
+Snapshots: data/verified/lexikon-YYYY-MM-DD.json
+Raw HTML of the first run: data/verified/raw-YYYY-MM-DD.html — to look at by eye
+if the parse looks odd.
 
-ВАЖНО. Это вспомогательный инструмент, а не источник истины для игры.
-Снимок нужен, чтобы (1) ловить изменения, (2) проверять, что ни один предмет
-в игре не расходится с AWM, (3) искать контринтуитивные записи под уровни.
-Наполнять игру всеми записями не нужно и вредно.
+IMPORTANT. This is an auxiliary tool, not the source of truth for the game.
+The snapshot exists to (1) catch changes, (2) check that no object in the game
+disagrees with AWM, (3) find counter-intuitive entries for the levels.
+Filling the game with every entry is neither needed nor good.
 
-О разборе. Мы привязываемся к классам разметки AWM (eintrag_card на индексе,
-wegwerfen_card на страницах деталей), а не собираем ссылки со страницы подряд.
-Так было в первой версии, и это давало ложные данные: в шапке сайта есть ссылки
-на Wertstoffhof, Wertstoffinsel, Mülltonnen и Sperrmüll, поэтому каждая запись
-получала один и тот же набор адресатов. Тихо неправильный снимок хуже, чем
-никакого: он выглядит как проверка, а проверкой не является. Если AWM сменит
-вёрстку, разбор упадёт до нуля записей и заорёт — это осознанный размен.
+On parsing. We bind to AWM's markup classes (eintrag_card on the index,
+wegwerfen_card on the detail pages) rather than collecting every link on the page.
+The first version did that, and it produced false data: the site header links to
+Wertstoffhof, Wertstoffinsel, Mülltonnen and Sperrmüll, so every entry got the
+same set of destinations. A quietly wrong snapshot is worse than none: it looks
+like a check and is not one. If AWM changes its markup, the parse drops to zero
+entries and shouts — a deliberate trade-off.
 """
 
 import argparse, datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.request
@@ -35,12 +35,12 @@ INDEX = BASE + "/abfall-entsorgen/abfalllexikon"
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "data", "verified")
 UA = "awm-sorting-game/0.1 (educational, non-commercial; contact: sergei.grieg@gmail.com)"
-DELAY = 1.0  # секунд между запросами к страницам деталей
+DELAY = 1.0  # seconds between requests to detail pages
 
 DETAIL_MARK = "/abfalllexikon/detailansicht-lexikoneintrag/"
 
-# Подпись адресата у AWM -> идентификатор в игре.
-# Ключ — нормализованный текст ссылки (индекс) или заголовка карточки (детали).
+# AWM's label for a destination -> its id in the game.
+# The key is the normalised text of the link (index) or the card heading (details).
 DESTINATIONS = {
     "restmülltonne": "restmuell",
     "restmüll": "restmuell",
@@ -65,23 +65,23 @@ DESTINATIONS = {
     "christbaum": "christbaum",
     "christbaumentsorgung": "christbaum",
     "entsorgungspark freimann": "entsorgungspark",
-    # AWM предлагает повторное использование раньше выбрасывания — это маршрут, а не бак.
+    # AWM offers reuse before disposal — that is a route, not a bin.
     "weiternutzen": "weiternutzen",
-    # 1 января 2027: появится здесь сама, и попадёт в диф как новый адресат.
+    # 1 January 2027: it will show up here by itself and reach the diff as a new destination.
     "gelbe tonne": "gelbe_tonne",
 }
 
-# Не-адресаты: ссылки этого вида встречаются рядом с записями, но местом не являются.
+# Non-destinations: links of this kind appear next to entries but are not places.
 IGNORED_LABELS = {"mehr infos", "weitere informationen", "hier", "zum formular"}
 
-unknown_labels = {}   # подпись -> сколько раз встретилась; печатается в конце прогона
+unknown_labels = {}   # label -> how many times it was seen; printed at the end of the run
 
 
 UMLAUTS = {"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "é": "e", "è": "e", "á": "a", "à": "a"}
 
 
 def slug(s):
-    """Ключ записи. Умляуты разворачиваем, иначе Papiertüte становится papiert-te."""
+    """The entry's key. Umlauts are spelled out, or Papiertüte becomes papiert-te."""
     s = s.lower()
     for k, v in UMLAUTS.items():
         s = s.replace(k, v)
@@ -89,14 +89,14 @@ def slug(s):
 
 
 def norm(s):
-    """Нормализация подписи: без переносов, без хвостовых скобок, в нижнем регистре."""
+    """Normalises a label: no line breaks, no trailing brackets, lower case."""
     s = re.sub(r"\s+", " ", (s or "")).strip().lower()
     s = re.sub(r"\s*\(.*?\)\s*$", "", s)       # "Halle 2 (gut erhaltenes)" -> "halle 2"
     return s.strip(" .,;:")
 
 
 def classify(label):
-    """Подпись -> идентификатор адресата. Неизвестное не выбрасываем, а считаем."""
+    """Label -> destination id. The unknown is counted, not thrown away."""
     k = norm(label)
     if not k or k in IGNORED_LABELS:
         return None
@@ -120,10 +120,10 @@ def fetch(url):
     except urllib.error.URLError as ex:
         if "CERTIFICATE_VERIFY_FAILED" in str(ex):
             raise SystemExit(
-                "TLS: у этого Python нет корневых сертификатов.\n"
-                "  Питон с python.org: выполнить один раз\n"
+                "TLS: this Python has no root certificates.\n"
+                "  Python from python.org: run once\n"
                 "    /Applications/Python\\ 3.x/Install\\ Certificates.command\n"
-                "  Либо запустить скрипт другим интерпретатором, например\n"
+                "  Or run the script with another interpreter, for example\n"
                 "    /opt/homebrew/bin/python3 awm_lexikon.py fetch"
             )
         raise
@@ -136,10 +136,10 @@ def has_class(attrs, *names):
 
 class Blocks(HTMLParser):
     """
-    Разбор блоков по классу с учётом вложенности.
+    Parses blocks by class, minding nesting.
 
-    Наследник объявляет START_CLASSES: класс -> имя блока. Пока блок открыт,
-    все события уходят в self.cur; закрывается блок на своём же уровне вложенности.
+    A subclass declares START_CLASSES: class -> block name. While a block is open,
+    every event goes to self.cur; a block closes at its own nesting level.
     """
     START_CLASSES = {}
     BLOCK_TAG = "div"
@@ -187,7 +187,7 @@ def block_text(events, start=0, stop=None):
 
 
 class IndexBlocks(Blocks):
-    """Индекс лексикона: одна запись — один div.eintrag_card."""
+    """The lexicon index: one entry, one div.eintrag_card."""
     START_CLASSES = {"eintrag_card": "entry"}
 
 
@@ -198,8 +198,8 @@ def parse_index(html):
     for b in p.blocks:
         ev = b["events"]
         term, tip, detail_url, labels = None, None, None, []
-        cap = None             # что сейчас пишем: term | tip
-        in_dest = 0            # глубина внутри entsorgung_wrapper
+        cap = None             # what is being written now: term | tip
+        in_dest = 0            # depth inside entsorgung_wrapper
         depth = 0
         link_href, link_buf, link_open = None, [], False
         for kind, a, attrs in ev:
@@ -214,9 +214,9 @@ def parse_index(html):
             elif kind == "start" and a == "span":
                 cls = attrs.get("class", "")
                 if "autocomplete_src" in cls:
-                    cap, term = "term", ""      # текст этого span — название записи
+                    cap, term = "term", ""      # this span's text is the entry's name
                 elif "infovalue" in cls:
-                    cap, tip = "tip", ""        # подсказка AWM рядом с записью
+                    cap, tip = "tip", ""        # AWM's tip next to the entry
             elif kind == "end" and a == "span":
                 cap = None
             elif kind == "start" and a == "a":
@@ -239,7 +239,7 @@ def parse_index(html):
         term = re.sub(r"\s+", " ", term).strip() if term else None
         tip = re.sub(r"\s+", " ", tip).strip() or None if tip else None
         if not term:
-            # у записи с деталями название лежит внутри ссылки
+            # an entry with details has its name inside the link
             t = block_text(ev)
             term = re.sub(r"Entsorgungsdetails\s*$", "", t).strip() or None
         if not term:
@@ -261,12 +261,12 @@ def parse_index(html):
 
 
 class DetailBlocks(Blocks):
-    """Страница деталей: каждый адресат — своя карточка div.wegwerfen_card."""
+    """A detail page: each destination is its own div.wegwerfen_card."""
     START_CLASSES = {"wegwerfen_card": "card"}
 
 
 def parse_detail(html):
-    """-> [(подпись адресата, пояснение AWM)]"""
+    """-> [(destination label, AWM's explanation)]"""
     p = DetailBlocks()
     p.feed(html)
     out = []
@@ -320,12 +320,12 @@ def enrich_details(entries, limit=None):
                 e["destinations"].append(d)
             if d and note:
                 e["notes"][d] = note
-        sys.stderr.write("\r  детали %d/%d  %-40s" % (i, len(todo), e["term"][:40]))
+        sys.stderr.write("\r  details %d/%d  %-40s" % (i, len(todo), e["term"][:40]))
         sys.stderr.flush()
         time.sleep(DELAY)
     sys.stderr.write("\n")
     if empty:
-        print("  ⚠ страниц деталей без карточек адресатов: %d (%s)"
+        print("  ⚠ detail pages without destination cards: %d (%s)"
               % (len(empty), ", ".join(empty[:5])))
 
 
@@ -339,7 +339,7 @@ def snapshot(entries, source_url):
         "source": source_url,
         "fetched": datetime.date.today().isoformat(),
         "count": len(entries),
-        "note": "Снимок для сверки и дифа. Не источник контента игры — контент отбирается вручную.",
+        "note": "A snapshot for verification and diffing. Not a source of game content — content is chosen by hand.",
         "entries": sorted(entries, key=lambda e: e["key"]),
     }
 
@@ -352,22 +352,22 @@ def cmd_fetch(args):
     with open(raw, "w", encoding="utf-8") as f:
         f.write(html)
     entries = parse_index(html)
-    print("разобрано записей: %d  (сырой html: %s)" % (len(entries), raw))
+    print("entries parsed: %d  (raw html: %s)" % (len(entries), raw))
     if len(entries) < 100:
-        print("  ⚠ подозрительно мало. Разбор привязан к классу eintrag_card —")
-        print("    скорее всего AWM сменил вёрстку. Загляни в сырой html.")
+        print("  ⚠ suspiciously few. The parse is bound to the eintrag_card class —")
+        print("    most likely AWM changed its markup. Look at the raw html.")
     if args.details:
         enrich_details(entries, args.limit)
     out = os.path.join(DATA, "lexikon-%s.json" % today)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(snapshot(entries, INDEX), f, ensure_ascii=False, indent=2)
-    print("снимок: %s" % out)
+    print("snapshot: %s" % out)
     no_dest = [e["term"] for e in entries if not e["destinations"]]
     if no_dest:
-        print("без адресатов (нужны --details): %d, например %s"
+        print("without destinations (need --details): %d, e.g. %s"
               % (len(no_dest), ", ".join(no_dest[:5])))
     if unknown_labels:
-        print("незнакомые подписи адресатов (%d) — проверить и внести в DESTINATIONS:"
+        print("unknown destination labels (%d) — check and add to DESTINATIONS:"
               % len(unknown_labels))
         for lab, n in sorted(unknown_labels.items(), key=lambda kv: -kv[1])[:15]:
             print("  %4d× %s" % (n, lab))
@@ -382,7 +382,7 @@ def cmd_diff(args):
     if args.latest:
         files = sorted(f for f in os.listdir(DATA) if f.startswith("lexikon-"))
         if len(files) < 2:
-            sys.exit("нужно минимум два снимка в %s" % DATA)
+            sys.exit("need at least two snapshots in %s" % DATA)
         a, b = (os.path.join(DATA, files[-2]), os.path.join(DATA, files[-1]))
     else:
         a, b = args.old, args.new
@@ -395,23 +395,23 @@ def cmd_diff(args):
     changed = [(o[k], n[k]) for k in n if k in o and o[k]["fingerprint"] != n[k]["fingerprint"]]
 
     print("%s  →  %s" % (os.path.basename(a), os.path.basename(b)))
-    print("записей: %d → %d" % (old["count"], new["count"]))
+    print("entries: %d → %d" % (old["count"], new["count"]))
     print()
     if changed:
-        print("ИЗМЕНИЛИСЬ (%d) — требуют ручной пересверки:" % len(changed))
+        print("CHANGED (%d) — need re-checking by hand:" % len(changed))
         for x, y in changed:
             print("  %s" % y["term"])
-            print("     было: %s" % ", ".join(x["destinations"]))
-            print("     стало: %s" % ", ".join(y["destinations"]))
+            print("     was: %s" % ", ".join(x["destinations"]))
+            print("     now: %s" % ", ".join(y["destinations"]))
         print()
     if added:
-        print("ДОБАВЛЕНЫ (%d): %s" % (len(added), ", ".join(e["term"] for e in added[:20])))
+        print("ADDED (%d): %s" % (len(added), ", ".join(e["term"] for e in added[:20])))
         print()
     if removed:
-        print("ИСЧЕЗЛИ (%d): %s" % (len(removed), ", ".join(e["term"] for e in removed[:20])))
+        print("GONE (%d): %s" % (len(removed), ", ".join(e["term"] for e in removed[:20])))
         print()
     if not (changed or added or removed):
-        print("изменений нет")
+        print("no changes")
     return 1 if changed else 0
 
 
@@ -420,16 +420,16 @@ def main():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    f = sub.add_parser("fetch", help="скачать индекс и сохранить снимок")
+    f = sub.add_parser("fetch", help="download the index and save a snapshot")
     f.add_argument("--details", action="store_true",
-                   help="дополнительно пройти страницы деталей (по одной в секунду)")
+                   help="also walk the detail pages (one a second)")
     f.add_argument("--limit", type=int, default=None,
-                   help="ограничить число страниц деталей (для пробы)")
+                   help="limit the number of detail pages (for a trial)")
     f.set_defaults(func=cmd_fetch)
 
-    d = sub.add_parser("diff", help="сравнить два снимка")
+    d = sub.add_parser("diff", help="compare two snapshots")
     d.add_argument("old", nargs="?"); d.add_argument("new", nargs="?")
-    d.add_argument("--latest", action="store_true", help="два последних снимка в data/")
+    d.add_argument("--latest", action="store_true", help="the two latest snapshots in data/")
     d.set_defaults(func=cmd_diff)
 
     a = p.parse_args()

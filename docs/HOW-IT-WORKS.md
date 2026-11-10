@@ -357,7 +357,7 @@ python3 tools/awm_lexikon.py diff --latest       # what changed since the last o
 
 The form lists drafts on the left. Each shows the source link, destinations as
 checkboxes built from `places.json` — a container that does not exist cannot be
-chosen — explanations in both languages, and a signature. Under **Прочее** are
+chosen — explanations in both languages, and a signature. Under **Other** are
 the signatures that are not drafts: the composition of places, items in the
 game that gained an unsigned source, the finale and the notices. The full
 procedure is in [`VERIFYING.md`](VERIFYING.md).

@@ -24,10 +24,10 @@ function test(name, fn) {
     if (out && typeof out.then === 'function') pending.push(out.catch(fail));
   } catch (e) { fail(e); }
 }
-function assert(cond, msg) { if (!cond) throw new Error(msg || 'ожидалось true'); }
+function assert(cond, msg) { if (!cond) throw new Error(msg || 'expected true'); }
 function same(got, want, msg) {
-  if (!eq(got, want)) throw new Error((msg || '') + ' получено ' + JSON.stringify(got) +
-    ', ожидалось ' + JSON.stringify(want));
+  if (!eq(got, want)) throw new Error((msg || '') + ' got ' + JSON.stringify(got) +
+    ', expected ' + JSON.stringify(want));
 }
 
 const d = s => new Date(s + 'T12:00:00Z');
@@ -45,25 +45,25 @@ const PLACES = [
 ];
 
 test('until is exclusive, from is inclusive', () => {
-  assert(rules.inWindow({ until: '2027-01-01' }, d('2026-12-31')), 'канун ещё внутри');
-  assert(!rules.inWindow({ until: '2027-01-01' }, d('2027-01-01')), 'в сам день уже нет');
-  assert(rules.inWindow({ from: '2027-01-01' }, d('2027-01-01')), 'в сам день уже да');
-  assert(!rules.inWindow({ from: '2027-01-01' }, d('2026-12-31')), 'накануне ещё нет');
-  assert(rules.inWindow({}, d('2026-08-27')), 'без окна — всегда');
+  assert(rules.inWindow({ until: '2027-01-01' }, d('2026-12-31')), 'the eve is still inside');
+  assert(!rules.inWindow({ until: '2027-01-01' }, d('2027-01-01')), 'on the day itself no longer');
+  assert(rules.inWindow({ from: '2027-01-01' }, d('2027-01-01')), 'on the day itself already yes');
+  assert(!rules.inWindow({ from: '2027-01-01' }, d('2026-12-31')), 'the day before not yet');
+  assert(rules.inWindow({}, d('2026-08-27')), 'without a window — always');
 });
 
 test('the yellow bin is absent in 2026 and present in 2027', () => {
   const before = rules.stripOn(PLACES, d('2026-08-27')).map(c => c.id);
   const after = rules.stripOn(PLACES, d('2027-01-15')).map(c => c.id);
-  assert(!before.includes('gelbe_tonne'), 'в 2026 жёлтого бака быть не должно');
-  assert(after.includes('gelbe_tonne'), 'в 2027 он должен появиться');
+  assert(!before.includes('gelbe_tonne'), 'there must be no yellow bin in 2026');
+  assert(after.includes('gelbe_tonne'), 'in 2027 it must appear');
 });
 
 test('both packaging containers leave the island, glass stays', () => {
   const after = rules.stripOn(PLACES, d('2027-01-15')).map(c => c.id);
-  assert(!after.includes('kunststoff'), 'пластик уезжает');
-  assert(!after.includes('metall'), 'металл уезжает');
-  assert(after.includes('glas_weiss'), 'стекло остаётся');
+  assert(!after.includes('kunststoff'), 'plastic leaves');
+  assert(!after.includes('metall'), 'metal leaves');
+  assert(after.includes('glas_weiss'), 'glass stays');
 });
 
 test('a place with no containers left disappears from the strip', () => {
@@ -104,21 +104,21 @@ test('a borderline item falls slower than a plain one', () => {
   const strip = rules.stripForTier(PLACES, d('2026-08-27'), 1);
   const plain = rules.fallDuration({ tier: 1, attrs: [] }, ['papier'], strip, 'home');
   const slow = rules.fallDuration({ tier: 1, attrs: ['borderline'] }, ['papier'], strip, 'home');
-  assert(slow > plain, 'помеченный предмет обязан падать дольше: ' + slow + ' vs ' + plain);
+  assert(slow > plain, 'a marked object must fall longer: ' + slow + ' vs ' + plain);
 });
 
 test('an item whose place is not the active one falls slower', () => {
   const strip = rules.stripForTier(PLACES, d('2026-08-27'), 2);
   const here = rules.fallDuration({ tier: 2, attrs: [] }, ['glas_weiss'], strip, 'insel');
   const away = rules.fallDuration({ tier: 2, attrs: [] }, ['glas_weiss'], strip, 'home');
-  assert(away > here, 'смена места стоит времени: ' + away + ' vs ' + here);
+  assert(away > here, 'changing place costs time: ' + away + ' vs ' + here);
 });
 
 test('a part falls by its own destination, not the whole item\'s', () => {
   const strip = rules.stripForTier(PLACES, d('2026-08-27'), 2);
   const homePart = rules.fallDuration({ tier: 2, attrs: [] }, ['papier'], strip, 'home');
   const awayPart = rules.fallDuration({ tier: 2, attrs: [] }, ['glas_weiss'], strip, 'home');
-  assert(awayPart > homePart, 'часть, лежащая в другом месте, падает дольше');
+  assert(awayPart > homePart, 'a part that belongs in another place falls longer');
 });
 
 test('examination changes what can be read, not what is true', () => {
@@ -127,9 +127,9 @@ test('examination changes what can be read, not what is true', () => {
                     destinations: ['papier'] };
   const before = rules.visibleLabel(item, variant, false);
   const after = rules.visibleLabel(item, variant, true);
-  assert(!before.legible, 'до осмотра надпись нечитаема');
-  assert(after.legible, 'после осмотра читаема');
-  same(before.detail, after.detail, 'текст один и тот же — меняется только читаемость');
+  assert(!before.legible, 'before a closer look the label is unreadable');
+  assert(after.legible, 'after a closer look it is readable');
+  same(before.detail, after.detail, 'the text is the same — only readability changes');
   same(after.name, 'Aludose');
 });
 
@@ -149,11 +149,11 @@ test('a tap never throws the object away', () => {
   const composite = { kind: 'composite', parts: [] };
   same(rules.tapAction(null), 'none');
   same(rules.tapAction({ examined: true, split: false, variant: simple }), 'none',
-       'у обычного предмета тапу отвечать нечем');
+       'a plain object has nothing to answer a tap with');
   same(rules.tapAction({ examined: false, split: false, variant: simple }), 'examine');
   same(rules.tapAction({ examined: true, split: false, variant: composite }), 'split');
   same(rules.tapAction({ examined: true, split: true, variant: composite }), 'none',
-       'разобранный предмет больше не разбирается');
+       'an object taken apart does not come apart again');
 });
 
 test('parts are scored by slot, so the order they are sorted in does not matter', () => {
@@ -164,7 +164,7 @@ test('parts are scored by slot, so the order they are sorted in does not matter'
   const inOrder = rules.scoreSlots(slots, { karton: 'papier', reste: 'bio' }, d('2026-08-27'));
   const reversed = rules.scoreSlots(slots, { reste: 'bio', karton: 'papier' }, d('2026-08-27'));
   same(inOrder.right, 2);
-  same(reversed.right, inOrder.right, 'порядок разбора не влияет на счёт');
+  same(reversed.right, inOrder.right, 'the order of parts does not affect the score');
 });
 
 test('a correct part still counts when another part is wrong', () => {
@@ -194,7 +194,7 @@ test('the aim frame picks the nearest container, not the one before it', () => {
 test('shuffle keeps every item exactly once', () => {
   const list = [1, 2, 3, 4, 5, 6, 7, 8];
   same(rules.shuffle(list).sort((a, b) => a - b), list);
-  same(list, [1, 2, 3, 4, 5, 6, 7, 8], 'исходный список не должен меняться');
+  same(list, [1, 2, 3, 4, 5, 6, 7, 8], 'the original list must not change');
 });
 
 test('dropping early is worth more, and being wrong early costs more', () => {
@@ -203,8 +203,8 @@ test('dropping early is worth more, and being wrong early costs more', () => {
   const wrongNow = score.scoreAnswer({ ok: false, early: true, remaining: 1 });
   const wrongLate = score.scoreAnswer({ ok: false, early: false, remaining: 0 });
   same([rightNow, rightLate, wrongNow, wrongLate], [150, 100, -75, -50]);
-  assert(rightNow > rightLate, 'ранний верный ответ дороже');
-  assert(wrongNow < wrongLate, 'ранняя ошибка дороже обходится');
+  assert(rightNow > rightLate, 'an early right answer is worth more');
+  assert(wrongNow < wrongLate, 'an early mistake costs more');
 });
 
 test('the early bonus shrinks as the object falls', () => {
@@ -212,21 +212,21 @@ test('the early bonus shrinks as the object falls', () => {
   const middle = score.scoreAnswer({ ok: true, early: true, remaining: 0.5 });
   const bottom = score.scoreAnswer({ ok: true, early: true, remaining: 0 });
   assert(top > middle && middle > bottom, [top, middle, bottom].join(' > '));
-  same(bottom, 100, 'у самой ленты ранний сброс уже ничего не добавляет');
+  same(bottom, 100, 'right at the belt an early drop adds nothing any more');
 });
 
 test('taking an item apart never scores below sending it whole', () => {
   const bothWrong = score.scoreAnswer({ ok: false, early: false, remaining: 0 }) * 2;
-  same(bothWrong, -100, 'без пола две ошибки стоили бы вдвое');
-  same(score.splitFloor(bothWrong, score.POINTS.wrong), -50, 'пол по R9');
-  same(score.splitFloor(200, score.POINTS.wrong), 200, 'хороший разбор пол не трогает');
+  same(bothWrong, -100, 'without a floor two mistakes would cost double');
+  same(score.splitFloor(bothWrong, score.POINTS.wrong), -50, 'the floor per R9');
+  same(score.splitFloor(200, score.POINTS.wrong), 200, 'a good split is not touched by the floor');
 });
 
 test('a tier clears on a share, not on a clean run', () => {
-  assert(score.tierCleared(7, 10), '70% проходит');
-  assert(!score.tierCleared(69, 100), '69% не проходит');
-  assert(score.tierCleared(10, 10), 'чистый проход тоже проходит');
-  assert(!score.tierCleared(0, 0), 'без ответов нечего засчитывать');
+  assert(score.tierCleared(7, 10), '70% passes');
+  assert(!score.tierCleared(69, 100), '69% does not pass');
+  assert(score.tierCleared(10, 10), 'a clean run passes too');
+  assert(!score.tierCleared(0, 0), 'without answers there is nothing to count');
 });
 
 test('a correct answer still names the other correct destinations', () => {
@@ -236,8 +236,8 @@ test('a correct answer still names the other correct destinations', () => {
     slot: { id: 'whole', labels: { de: 'Ladegerät' }, destinations: ['restmuell', 'papier'] },
     chosen: 'restmuell', errorKind: 'container'
   });
-  assert(line.ok, 'ответ верный');
-  same(line.also, ['Papier'], 'второй верный адресат назван даже при верном ответе');
+  assert(line.ok, 'the answer is right');
+  same(line.also, ['Papier'], 'the second right destination is named even after a right answer');
 });
 
 test('a place error is explained as a place, not as a container', () => {
@@ -262,30 +262,30 @@ test('three reasons answer three different questions, in order', () => {
     'Essensreste gehören in die Biotonne',
     'mit Resten ist er nicht mehr sauber',
     'zwei Antworten, nicht eine'
-  ], 'сначала часть, потом вариант, потом предмет');
+  ], 'first the part, then the variant, then the object');
 });
 
 test('a simple variant explains itself once, not twice', () => {
   const item = { id: 'dose', explanation: { de: 'das DPG-Logo entscheidet' } };
   const variant = { id: 'frei', kind: 'simple', labels: { de: 'Pfandfrei' },
                     explanation: { de: 'ohne Pfandzeichen: Metall' } };
-  // Слот простого варианта — сам вариант, и пояснение у них одно и то же.
+  // A simple variant's slot is the variant itself, and they share one explanation.
   const slots = [{ id: 'frei', labels: { de: 'Pfandfrei' },
                    explanation: variant.explanation }];
   const got = explain.reasons({ item, variant, slots, lang: 'de' });
   same(got.map(r => r.text), ['ohne Pfandzeichen: Metall', 'das DPG-Logo entscheidet']);
-  same(got[0].scope, null, 'у единственного слота заголовок не нужен — он уже в строке ответа');
+  same(got[0].scope, null, 'a single slot needs no heading — it is already in the answer line');
 });
 
 test('an item with one reason still explains itself', () => {
   const item = { id: 'x', explanation: { de: 'nur eins' } };
   const got = explain.reasons({ item, variant: { id: 'v' }, slots: [{ id: 'v' }], lang: 'de' });
   same(got.map(r => r.text), ['nur eins']);
-  same(got[0].scope, null, 'общее пояснение идёт без заголовка');
+  same(got[0].scope, null, 'the general explanation comes without a heading');
 });
 
 test('the same sentence is never shown twice', () => {
-  const text = { de: 'одно и то же' };
+  const text = { de: 'one and the same' };
   const got = explain.reasons({ item: { explanation: text },
                                 variant: { explanation: text }, slots: [], lang: 'de' });
   same(got.length, 1);
@@ -320,8 +320,8 @@ const NOW = d('2026-08-27');
 const places = n => new Set(rules.stripForTier(LADDER.places, NOW, n).map(c => c.placeId)).size;
 
 test('the tab row has nothing to show until a second place opens', () => {
-  same(places(1), 1, 'на первом тире место одно — переключаться не между чем');
-  same(places(2), 2, 'на втором их уже двое, и ряд вкладок появляется');
+  same(places(1), 1, 'at the first tier there is one place — nothing to switch between');
+  same(places(2), 2, 'at the second there are two, and the row of tabs appears');
 });
 
 test('the shop opens as one place with three containers', () => {
@@ -333,21 +333,21 @@ test('the shop opens as one place with three containers', () => {
 
 test('a place unlocked earlier is still on the belt later', () => {
   const strip = rules.stripForTier(LADDER.places, NOW, 4).map(c => c.id);
-  assert(strip.includes('restmuell'), 'ведро из квартиры никуда не девается');
-  assert(strip.includes('pfandautomat'), 'автомат в магазине тоже остаётся');
+  assert(strip.includes('restmuell'), 'the bin in the flat does not go anywhere');
+  assert(strip.includes('pfandautomat'), 'the machine in the shop stays too');
 });
 
 test('a tier with no verified items is not on the ladder', () => {
   same(progress.ladder(LADDER, NOW), [1, 2, 4]);
-  assert(!progress.isPlayable(LADDER, NOW, 3), 'у третьего тира есть место, но нет предметов');
+  assert(!progress.isPlayable(LADDER, NOW, 3), 'the third tier has a place but no objects');
 });
 
 test('clearing a tier advances, and the skipped tier is named', () => {
   const out = progress.outcome({ content: LADDER, date: NOW, tier: 2, right: 7, answered: 10 });
   same(out.kind, 'advance');
   same(out.tier, 4);
-  same(out.skipped, [3], 'прыжок через ступень объясняется, а не молчит');
-  same(out.opened.map(p => p.id), ['insel', 'hof'], 'открываются оба места, включая пропущенное');
+  same(out.skipped, [3], 'a skipped rung is explained, not passed over in silence');
+  same(out.opened.map(p => p.id), ['insel', 'hof'], 'both places open, including the skipped one');
 });
 
 test('failing a tier repeats it and never blocks the ladder', () => {
@@ -366,22 +366,22 @@ test('a retried tier replaces its earlier attempt in the run total', () => {
   run = progress.recordTier(run, { tier: 1, right: 3, answered: 10, points: -100 });
   run = progress.recordTier(run, { tier: 1, right: 9, answered: 10, points: 900 });
   run = progress.recordTier(run, { tier: 2, right: 5, answered: 5, points: 500 });
-  same(run.points, 1400, 'неудачная попытка не тянет прогон вниз второй раз');
+  same(run.points, 1400, 'a failed attempt does not drag the run down a second time');
   same(progress.runTotals(run), { right: 14, answered: 15, points: 1400 });
 });
 
 test('a fresh run starts at the first tier and remembers nothing', () => {
   same(progress.createRun().startedAt, 1);
-  same(progress.createRun().tiers, [], 'ничего не перенесено из прошлого прогона');
-  // R-контракт проверки: полный прогон ничего не оставляет на устройстве. Здесь
-  // проверяется то, что можно проверить без DOM: сами эти функции не пишут.
+  same(progress.createRun().tiers, [], 'nothing is carried over from the previous run');
+  // The R contract under test: a full run leaves nothing on the device. Checked
+  // here is what can be checked without the DOM: these functions themselves write nothing.
   let stored = null;
   try { stored = localStorage.length + sessionStorage.length; } catch (e) { stored = 0; }
   progress.recordTier(progress.createRun(), { tier: 1, right: 1, answered: 1, points: 100 });
   let after = null;
   try { after = localStorage.length + sessionStorage.length; } catch (e) { after = 0; }
-  same(after, stored, 'лестница не пишет ни в localStorage, ни в sessionStorage');
-  same(document.cookie, '', 'и печенья не ставит');
+  same(after, stored, 'the ladder writes to neither localStorage nor sessionStorage');
+  same(document.cookie, '', 'and sets no cookies');
 });
 
 test('tier order comes from the data, not from a constant', () => {
@@ -405,7 +405,7 @@ test('a third language is selectable with no code naming it', () => {
 test('the browser language decides, an explicit choice wins', () => {
   same(preferredLanguage(null, ['en-GB', 'de'], ['de', 'en']), 'en');
   same(preferredLanguage('de', ['en-GB'], ['de', 'en']), 'de');
-  same(preferredLanguage(null, ['pt-BR'], ['de', 'en']), 'de', 'неизвестный язык — немецкий');
+  same(preferredLanguage(null, ['pt-BR'], ['de', 'en']), 'de', 'an unknown language falls back to German');
 });
 
 test('a missing string falls back to German, rule content to any language', () => {
@@ -448,18 +448,18 @@ test('a stripped tree to the recycling centre is right on any date', () => {
 test('a collection point is right inside its window and closed outside it', () => {
   const inside = finale.judge(TREE, 'sammel', d('2026-02-04'));
   same(inside.kind, 'ok');
-  same(inside.also.map(r => r.id), ['hof'], 'другие открытые маршруты называются и после верного ответа');
-  same(finale.judge(TREE, 'sammel', d('2026-02-05')).kind, 'closed', 'until не включается');
+  same(inside.also.map(r => r.id), ['hof'], 'other open routes are named after a right answer too');
+  same(finale.judge(TREE, 'sammel', d('2026-02-05')).kind, 'closed', 'until is exclusive');
 });
 
 test('only a place outside every route is illegal dumping', () => {
   const v = finale.judge(TREE, 'strasse', d('2026-01-08'));
   same(v.kind, 'illegal');
-  assert(v.points < finale.judge(TREE, 'sammel', d('2026-07-01')).points, 'свалка дороже закрытого маршрута');
+  assert(v.points < finale.judge(TREE, 'sammel', d('2026-07-01')).points, 'dumping costs more than a closed route');
 });
 
 test('an unstripped tree cannot be routed', () => {
-  assert(!finale.stripped(TREE, new Set(['kugel'])), 'сетка ещё на дереве');
+  assert(!finale.stripped(TREE, new Set(['kugel'])), 'the net is still on the tree');
   assert(finale.stripped(TREE, new Set(['kugel', 'netz'])));
 });
 
@@ -514,7 +514,7 @@ test('the first tier plays ten of its own objects', () => {
   const items = Array.from({ length: 14 }, (_, i) => ({ id: 'a' + i, tier: 1 }));
   const round = rules.roundFor(items, 1);
   same(round.length, 10);
-  same(new Set(round.map(i => i.id)).size, 10, 'без повторов');
+  same(new Set(round.map(i => i.id)).size, 10, 'no repeats');
 });
 
 const SHELF = [...Array.from({ length: 30 }, (_, i) => ({ id: 'h' + i, tier: 1 })),
@@ -523,18 +523,18 @@ const SHELF = [...Array.from({ length: 30 }, (_, i) => ({ id: 'h' + i, tier: 1 }
 test('a later tier is twice as long: its own objects first, then a mix', () => {
   const round = rules.roundFor(SHELF, 2);
   same(round.length, 24);
-  assert(round.slice(0, 6).every(i => i.tier === 2), 'первые шесть — с нового места');
+  assert(round.slice(0, 6).every(i => i.tier === 2), 'the first six are from the new place');
   const tail = round.slice(6);
-  same(tail.filter(i => i.tier === 1).length, 10, 'в смеси десять предметов прошлых уровней');
+  same(tail.filter(i => i.tier === 1).length, 10, 'the mix holds ten objects from earlier levels');
   same(tail.filter(i => i.tier === 2).length, 8);
-  same(new Set(round.map(i => i.id)).size, 24, 'без повторов внутри раунда');
+  same(new Set(round.map(i => i.id)).size, 24, 'no repeats within a round');
 });
 
 test('objects already met in this run come last', () => {
   const seen = new Set(Array.from({ length: 20 }, (_, i) => 'h' + i));
   const round = rules.roundFor(SHELF, 2, seen);
   const earlier = round.filter(i => i.tier === 1);
-  assert(earlier.every(i => !seen.has(i.id)), 'из прошлого уровня берутся невиденные');
+  assert(earlier.every(i => !seen.has(i.id)), 'unseen ones are taken from the previous level');
 });
 
 test('the game opens with three objects that need neither taking apart nor a closer look', () => {
@@ -545,16 +545,16 @@ test('the game opens with three objects that need neither taking apart nor a clo
                  plain('p1'), plain('p2'), plain('p3')];
   for (let run = 0; run < 20; run++) {
     const round = rules.roundFor(shelf, 1);
-    assert(round.slice(0, 3).every(rules.isPlain), 'первые три — без разборки и без осмотра');
+    assert(round.slice(0, 3).every(rules.isPlain), 'the first three need neither taking apart nor a closer look');
     same(round.length, 10);
   }
 });
 
 test('a place opens on its middle container, not its first', () => {
   const strip = [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2].map(placeIndex => ({ placeIndex }));
-  same(middleIndex(strip, 0), 1, 'из трёх — второй');
-  same(middleIndex(strip, 1), 5, 'из шести — левый из двух средних');
-  same(middleIndex(strip, 2), 9, 'из двух — левый');
+  same(middleIndex(strip, 0), 1, 'of three, the second');
+  same(middleIndex(strip, 1), 5, 'of six, the left of the two middle ones');
+  same(middleIndex(strip, 2), 9, 'of two, the left one');
   same(middleIndex(strip, 7), -1);
 });
 
@@ -570,6 +570,6 @@ box.innerHTML = results.map(r =>
   '<div class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✓' : '✗') + ' ' + r.name +
   (r.ok ? '' : '<br><small>' + r.why + '</small>') + '</div>').join('');
 document.getElementById('sum').textContent =
-  results.length + ' тестов, провалено ' + bad.length;
+  results.length + ' tests, failed ' + bad.length;
 document.title = (bad.length ? '✗ ' : '✓ ') + document.title;
 window.__results = { total: results.length, failed: bad.length, bad };

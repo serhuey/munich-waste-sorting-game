@@ -4,9 +4,9 @@
     "fetched": "2026-08-27",
     "confirmed_by": "Sergei Grieg",
     "confirmed_on": "2026-10-17",
-    "note": "Состав контейнеров на Wertstoffinsel взят с этой страницы: стекло по трём цветам, отдельно Kunststoffverpackungen, отдельно Metalle. С 2027 пластик, композит и металл уходят в Gelbe Tonne, стекло остаётся на островах. confirmed_by ставит человек, прочитавший страницу."
+    "note": "The set of containers at the Wertstoffinsel is taken from this page: glass in three colours, Kunststoffverpackungen separately, Metalle separately. From 2027 plastic, composites and metal move to the Gelbe Tonne; glass stays on the islands. confirmed_by is set by the person who read the page."
   },
-  "_comment": "Места и контейнеры. Одна редакция на все времена: контейнер живёт между from и until. until не включается — контейнер с until 2027-01-01 работает по 31 декабря 2026. Так переход 1 января 2027 не требует ни выкладки, ни правки кода (KTD5).",
+  "_comment": "Places and containers. One edition for all time: a container lives between from and until. until is exclusive — a container with until 2027-01-01 works through 31 December 2026. So the switch on 1 January 2027 needs neither a deployment nor a code change (KTD5).",
   "places": [
     {
       "id": "home",

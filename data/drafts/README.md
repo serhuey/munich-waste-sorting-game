@@ -1,110 +1,110 @@
-# Как заполнять заготовки
+# How to fill in drafts
 
-Здесь лежат предметы, которые ещё не в игре. Пока файл лежит в этой папке,
-сборка его не видит вообще. Он попадает в игру только командой `promote`, и
-только если прошёл проверку.
+This folder holds objects that are not in the game yet. While a file lies in this
+folder, the build does not see it at all. It reaches the game only through the
+`promote` command, and only if it passes the check.
 
-## Проще всего — форма
+## Easiest: the form
 
 ```bash
 python3 tools/verify_ui.py
 ```
 
-Откроется `http://127.0.0.1:8765` — слева очередь, справа форма. Адресаты там
-чекбоксами, построенными из `data/places.json`, поэтому опечатку в
-идентификаторе контейнера сделать нечем. Ошибки проверки показываются под
-формой сразу, кнопка «сохранить и перенести в игру» не сработает, пока предмет
-их не пройдёт. Файлы пишутся те же самые — форма это просто редактор поверх
-JSON, а не отдельное хранилище.
+It opens `http://127.0.0.1:8765` — the queue on the left, the form on the right.
+Destinations there are checkboxes built from `data/places.json`, so there is no
+way to mistype a container id. Check errors show under the form at once, and
+the “save and move into the game” button does nothing until the object passes
+them. The files written are the same ones — the form is just an editor on top of
+the JSON, not a separate store.
 
-Форма слушает только 127.0.0.1 и наружу не смотрит.
+The form listens on 127.0.0.1 only and does not face outward.
 
-Ниже — то же самое руками, если редактор ближе.
+Below is the same by hand, if an editor suits you better.
 
-## Что делать, по шагам
+## What to do, step by step
 
-**Шаг 1. Посмотреть очередь.**
+**Step 1. Look at the queue.**
 
 ```bash
 python3 tools/drafts.py list
 ```
 
-Показывает все заготовки и чего в каждой не хватает.
+Shows every draft and what each one is missing.
 
-**Шаг 1а. Один раз — попросить машину предложить очевидное.**
+**Step 1a. Once — ask the machine to propose the obvious.**
 
 ```bash
 python3 tools/drafts.py propose
 ```
 
-Там, где адресат AWM однозначно отображается на контейнер игры (Restmüll, Papier,
-Bio, Altkleider, Sperrmüll, Problemabfall), поле `destinations` заполнится само, и
-в файле появится пометка `_destinations_proposed`. Wertstoffhof и Wertstoffinsel
-держат по нескольку контейнеров — там выбор остаётся за вами.
+Where an AWM destination maps unambiguously onto a game container (Restmüll,
+Papier, Bio, Altkleider, Sperrmüll, Problemabfall), the `destinations` field fills
+itself in and the file gets a `_destinations_proposed` note. The Wertstoffhof and
+the Wertstoffinsel hold several containers each — there the choice stays yours.
 
-Это предложение, а не сверка: подпись под ним всё равно ставите вы, открыв
-страницу. Если прочитали и не согласны — исправьте.
+This is a proposal, not a verification: you still sign it after opening the
+page. If you have read it and disagree, correct it.
 
-Про поле «код варианта»: игроку он не показывается, движку нужен, чтобы
-отличать версии предмета внутри файла. Заполняется сам из названия варианта —
-трогать его нужно, только если хочется своё имя.
+About the “variant code” field: the player never sees it; the engine needs it to
+tell versions of an object apart inside the file. It fills itself in from the
+variant's name — touch it only if you want a name of your own.
 
-**Шаг 2. Открыть один файл.** Например `data/drafts/backpapier.json`.
-Берите по одному, не пытайтесь заполнить всё сразу.
+**Step 2. Open one file.** For example `data/drafts/backpapier.json`.
+Take them one at a time; do not try to fill in everything at once.
 
-**Шаг 3. Открыть ссылку из поля `source.url`** и прочитать запись на сайте AWM.
-Именно страницу, не только то, что уже подставлено в файл: подстановка сделана
-машиной по снимку и нужна только чтобы вы не искали руками.
+**Step 3. Open the link in the `source.url` field** and read the entry on the AWM
+site. The page itself, not only what has already been filled into the file: that
+was filled in by machine from the snapshot and is there only to save you a search.
 
-**Шаг 4. Заполнить пять мест в файле.** Всё, что начинается с подчёркивания
-(`_todo`, `_awm_tip`, `_awm_notes`), — подсказки для вас, их править не нужно,
-в игру они не попадут.
+**Step 4. Fill in five places in the file.** Everything that starts with an
+underscore (`_todo`, `_awm_tip`, `_awm_notes`) is a hint for you; there is no need
+to edit it, and it never reaches the game.
 
-1. `labels.en` — английское название предмета.
-2. `variants[0].labels` — как вариант называется. Если вариант один и он
-   очевиден, напишите то же, что в названии, или короткое уточнение.
-3. `variants[0].destinations` — **куда предмет идёт в игре**. Это идентификаторы
-   контейнеров из `data/places.json`, а не адресаты AWM. Список допустимых:
+1. `labels.en` — the object's English name.
+2. `variants[0].labels` — what the variant is called. If there is one obvious
+   variant, write the same as the name, or a short qualifier.
+3. `variants[0].destinations` — **where the object goes in the game**. These are
+   container ids from `data/places.json`, not AWM's destinations. The allowed list:
    `restmuell`, `papier`, `bio`, `gelbe_tonne`,
    `pfandautomat`, `batteriebox`, `elektro_ruecknahme`,
    `glas_weiss`, `glas_gruen`, `glas_braun`, `altkleider`, `kunststoff`, `metall`,
    `elektroschrott`, `batterien`, `sperrmuell`,
    `giftmobil`, `problemstoffannahme`.
-   Если правильных мест несколько — перечисляйте все, игра засчитает любое и
-   назовёт остальные.
-4. `explanation.de` и `explanation.en` — почему так. Одно-два предложения.
-   Это **общее пояснение предмета**: что тут вообще важно и, если вариантов
-   несколько, чем они отличаются. У варианта и у части есть свои поля
-   пояснения — необязательные. Заполняйте их, когда «почему сюда» у вариантов
-   разное: у банки с залогом и без залога причины разные, и одной фразой на
-   двоих они не объясняются. Игра показывает всё, что есть, от частного к
-   общему.
-   Если по-немецки писать не хочется, напишите по-русски в поле `_note_ru`, а
-   немецкий и английский текст сделаю я.
-5. `source.verified_by` — ваше имя, `source.verified_on` — сегодняшняя дата в
-   виде `2026-08-24`.
+   If several places are right, list them all: the game accepts any of them and
+   names the others.
+4. `explanation.de` and `explanation.en` — why. One or two sentences.
+   This is the **object's general explanation**: what matters here at all and, if
+   there are several variants, how they differ. A variant and a part have
+   explanation fields of their own — optional. Fill them in when the “why here”
+   differs between variants: a can with a deposit and one without go where they
+   go for different reasons, and one sentence does not explain both. The game
+   shows everything there is, from the specific to the general.
+   If you would rather not write German, write a note in any language in the
+   `_note` field, and Claude writes the German and English text.
+5. `source.verified_by` — your name, `source.verified_on` — today's date in the
+   form `2026-08-24`.
 
-Если в файле есть блок `sources` (второй источник — норма закона), подпись
-нужна и там: этот предмет возвращают в магазин по федеральному закону, и это
-отдельное утверждение, отдельно подтверждаемое.
+If the file has a `sources` block (a second source — a legal norm), it needs a
+signature too: this object is taken back by shops under federal law, and that is
+a separate claim, confirmed separately.
 
-**Шаг 5. Перенести в игру.**
+**Step 5. Move it into the game.**
 
 ```bash
 python3 tools/drafts.py promote backpapier
 ```
 
-Не пройдёт проверку — скажет, что именно не так, и файл останется здесь.
+If it fails the check, it says what exactly is wrong and the file stays here.
 
-**Шаг 6. Убедиться, что сборка чистая.**
+**Step 6. Make sure the build is clean.**
 
 ```bash
 python3 tools/build_data.py --check
 ```
 
-## Как выглядит заполненный файл
+## What a filled-in file looks like
 
-До:
+Before:
 
 ```json
   "labels": { "de": "Backpapier", "en": "" },
@@ -116,7 +116,7 @@ python3 tools/build_data.py --check
   "source": { ..., "verified_by": "", "verified_on": "" }
 ```
 
-После:
+After:
 
 ```json
   "labels": { "de": "Backpapier", "en": "Baking paper" },
@@ -132,45 +132,46 @@ python3 tools/build_data.py --check
   "source": { ..., "verified_by": "sergei", "verified_on": "2026-08-24" }
 ```
 
-`destinations` здесь — то, что подсказывает снимок. Подтвердить его должны вы,
-открыв страницу: снимок выведен машиной и ошибается ровно там, где ошибку
-труднее всего заметить.
+`destinations` here is what the snapshot suggests. You must confirm it by opening
+the page: the snapshot is derived by machine and goes wrong exactly where a
+mistake is hardest to notice.
 
-## Стенд для разработки движка
+## A test build for engine development
 
-Пока предметы не подписаны, игру всё равно надо на чём-то отлаживать:
+While objects are unsigned, the game still needs something to be debugged on:
 
 ```bash
 python3 tools/build_data.py --fixtures
 ```
 
-Такая сборка берёт черновики без подписей, помечает каждый предмет
-`"unverified": true`, а всю сборку — `"fixture": true`. Выложить её нельзя:
-`publish.py` откажется. Это стенд, а не релиз.
+Such a build takes unsigned drafts, marks every object `"unverified": true` and
+the whole build `"fixture": true`. It cannot be published: `publish.py` refuses.
+It is a test build, not a release.
 
-## Чего делать не нужно
+## What not to do
 
-- Не заполнять `destinations_at_verification` — это слепок ответа AWM на день
-  сверки, его ставит инструмент, и по нему потом ловится изменение правил.
-- Не ставить `verified_on`, не открыв страницу. Проверка кода этого не поймает —
-  на этом месте держится вся ценность проекта.
-- Не редактировать поля с подчёркиванием.
+- Do not fill in `destinations_at_verification` — it is a snapshot of AWM's answer
+  on the day of verification; the tool sets it, and it is what later catches a
+  change in the rules.
+- Do not set `verified_on` without opening the page. No code check catches this —
+  the whole value of the project rests on it.
+- Do not edit the underscore fields.
 
-## Три вида источника
+## Three kinds of source
 
-- `awm` — запись Abfalllexikon: у неё есть ключ, и сборка сверяет её со снимком,
-  ловя изменения правил.
-- `page` — обычная страница AWM, которой в лексиконе нет: что стоит на острове,
-  что и куда переезжает в 2027. Ключа нет, вместо него название страницы.
-- `law` — норма федерального закона: приём батареек и электроники в магазине
-  держится на ней, а не на AWM.
+- `awm` — an Abfalllexikon entry: it has a key, and the build checks it against the
+  snapshot, catching rule changes.
+- `page` — an ordinary AWM page that the lexicon does not have: what stands on the
+  island, what moves where in 2027. It has no key; the page title stands in for it.
+- `law` — a norm of federal law: shops taking back batteries and electronics rests
+  on it, not on AWM.
 
-У одного предмета их может быть несколько, и каждый подписывается отдельно.
+One object may have several, and each is signed separately.
 
-## Если предмета нет в лексиконе
+## If the object is not in the lexicon
 
-Так бывает: залоговой тары в Abfalllexikon нет вообще, потому что это не мусор.
-Такая заготовка создаётся отдельно и ссылается на закон:
+It happens: deposit packaging is not in the Abfalllexikon at all, because it is
+not waste. Such a draft is created separately and cites the law:
 
 ```bash
 python3 tools/drafts.py new-law --id pfandflasche_einweg --tier 2 \
@@ -178,7 +179,7 @@ python3 tools/drafts.py new-law --id pfandflasche_einweg --tier 2 \
   --url "https://www.gesetze-im-internet.de/verpackg/__31.html"
 ```
 
-## Новая заготовка из лексикона
+## A new draft from the lexicon
 
 ```bash
 python3 tools/drafts.py new zeitung-zeitschrift-illustrierte --tier 1 --id zeitung
@@ -186,5 +187,5 @@ python3 tools/drafts.py new batterien-knopfzellen --tier 2 --id batterien \
   --law "BattG § 9" --law-url "https://www.gesetze-im-internet.de/battg/__9.html"
 ```
 
-Ключ — это поле `key` в снимке `data/verified/lexikon-*.json`. Ошибётесь в
-ключе — инструмент предложит похожие.
+The key is the `key` field in the `data/verified/lexikon-*.json` snapshot. Get the
+key wrong and the tool suggests similar ones.

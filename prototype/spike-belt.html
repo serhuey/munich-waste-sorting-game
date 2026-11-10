@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Спайк — дом и магазин</title>
+<title>Spike — home and shop</title>
 <style>
   :root{
     --restmuell:#4a4a4a; --papier:#2f6fb0; --bio:#7a5230;
@@ -35,7 +35,7 @@
   .key-hint{display:none}
   @media (hover:hover) and (pointer:fine){ .touch-hint{display:none} .key-hint{display:inline} }
 
-  /* Вкладки мест — прямо над лентой, в нижней трети экрана. */
+  /* Place tabs — right above the belt, in the bottom third of the screen. */
   #tabs{flex:0 0 auto;display:flex;gap:6px;padding:0 10px 6px;justify-content:center}
   .tab{padding:5px 12px;border-radius:8px;font-size:12px;background:#dfe4ea;
     color:var(--muted);border:1.5px solid transparent;user-select:none;white-space:nowrap}
@@ -43,7 +43,7 @@
   .tab .num{opacity:.5;margin-right:4px;display:none}
   @media (hover:hover) and (pointer:fine){ .tab .num{display:inline} }
 
-  /* Лента — один непрерывный ряд, сгруппированный по местам. */
+  /* The belt — one continuous row, grouped by place. */
   #belt{flex:0 0 auto;height:104px;position:relative;overflow:hidden;touch-action:none}
   #track{position:absolute;bottom:8px;display:flex;align-items:flex-end;will-change:transform}
   .group{display:flex;flex-direction:column;align-items:flex-start}
@@ -83,15 +83,15 @@
 <body>
 <div id="app">
   <header>
-    <span>Спайк — дом и магазин</span>
-    <span><b id="points">0</b> очк · <span id="score">0</span>/<span id="total">0</span></span>
+    <span>Spike — home and shop</span>
+    <span><b id="points">0</b> pts · <span id="score">0</span>/<span id="total">0</span></span>
   </header>
 
   <div id="field"></div>
 
   <div id="hud">
-    <span class="touch-hint">свайп — вести ленту · вкладка — прыгнуть к месту · тап по предмету — рассмотреть</span>
-    <span class="key-hint">← → контейнер · Tab место · 1–2 сразу к месту · пробел рассмотреть · ↓ сбросить</span>
+    <span class="touch-hint">swipe — move the belt · tab — jump to a place · tap the object — take a look</span>
+    <span class="key-hint">← → container · Tab place · 1–2 straight to a place · space take a look · ↓ drop</span>
   </div>
 
   <div id="tabs"></div>
@@ -105,54 +105,54 @@
 </div>
 
 <script>
-/* Места и контейнеры. Порядок мест — от частого и близкого к редкому и далёкому.
-   В спайке два места из пяти; этого достаточно, чтобы проверить непрерывную ленту. */
+/* Places and containers. Places run from frequent and near to rare and far.
+   The spike has two places of five; enough to test the continuous belt. */
 const PLACES = [
-  {id:'home', label:'Дом', bins:[
+  {id:'home', label:'Home', bins:[
     {id:'restmuell', cls:'restmuell', sym:'▮', label:'Restmüll'},
     {id:'papier',    cls:'papier',    sym:'▤', label:'Papier'},
     {id:'bio',       cls:'bio',       sym:'❦', label:'Bio'},
   ]},
-  {id:'shop', label:'Магазин', bins:[
-    {id:'automat',  cls:'automat',  sym:'↩', label:'Автомат<br>для тары'},
-    {id:'battery',  cls:'battery',  sym:'⌁', label:'Батарейки'},
-    {id:'electro',  cls:'electro',  sym:'⏻', label:'Лампы и<br>электроника'},
+  {id:'shop', label:'Shop', bins:[
+    {id:'automat',  cls:'automat',  sym:'↩', label:'Deposit<br>machine'},
+    {id:'battery',  cls:'battery',  sym:'⌁', label:'Batteries'},
+    {id:'electro',  cls:'electro',  sym:'⏻', label:'Lamps and<br>electronics'},
   ]},
 ];
 
-/* Плоский список контейнеров: по нему и ходит прицел. */
+/* A flat list of containers: the aim walks along it. */
 const BINS = [];
 PLACES.forEach((p, pi) => p.bins.forEach(b => BINS.push({...b, place:p.id, placeLabel:p.label, pi})));
 const binIndex = id => BINS.findIndex(b => b.id === id);
 const firstBinOfPlace = pi => BINS.findIndex(b => b.pi === pi);
 
 const ITEMS = [
-  {g:'📰', n:'газета', bin:'papier', fall:4200,
-   why:'Чистая бумага — в Papiertonne.'},
-  {g:'🍌', n:'кожура банана', bin:'bio', fall:4200,
-   why:'Органика — в Biotonne. Пластиковых пакетов там быть не должно, даже «компостируемых».'},
-  {g:'🪥', n:'зубная щётка', bin:'restmuell', fall:4200,
-   why:'Смешанный пластик без переработки — Restmüll.'},
-  {g:'🥚', n:'лоток от яиц', bin:'papier', fall:5200, slow:true,
-   why:'Прессованная бумажная масса — это бумага, а не Restmüll.'},
-  {g:'🧾', n:'чек из магазина', bin:'restmuell', fall:5200, slow:true,
-   why:'Термобумага в Restmüll. Осмотр не поможет: чек без фенола внешне неотличим от остальных, поэтому Umweltbundesamt советует считать худшим случаем все.'},
-  {g:'🍕', n:'коробка от пиццы', bin:'papier', fall:6000, slow:true, split:true,
-   parts:[{g:'📦', n:'чистый картон', bin:'papier'},{g:'🧀', n:'остатки еды', bin:'bio'}],
-   why:'Целиком — ошибка. Чистый картон в Papier, остатки еды в Bio: коробку надо разобрать.'},
-  {g:'🫖', n:'обёртка от чайного пакетика', bin:'restmuell', fall:6000, slow:true, inspect:true,
-   labelText:'фольгированная изнутри',
-   why:'Речь про обёртку, а не про сам пакетик. Фольгированная — композит, значит Restmüll. Бумажная без покрытия пошла бы в Papier: смотреть надо на изнанку.'},
-  {g:'🍾', n:'бутылка', bin:'automat', fall:7000, slow:true, inspect:true,
+  {g:'📰', n:'newspaper', bin:'papier', fall:4200,
+   why:'Clean paper — into the Papiertonne.'},
+  {g:'🍌', n:'banana peel', bin:'bio', fall:4200,
+   why:'Organic — into the Biotonne. No plastic bags in there, not even “compostable” ones.'},
+  {g:'🪥', n:'toothbrush', bin:'restmuell', fall:4200,
+   why:'Mixed plastic with no recycling — Restmüll.'},
+  {g:'🥚', n:'egg carton', bin:'papier', fall:5200, slow:true,
+   why:'Moulded pulp is paper, not Restmüll.'},
+  {g:'🧾', n:'till receipt', bin:'restmuell', fall:5200, slow:true,
+   why:'Thermal paper goes in Restmüll. A closer look will not help: a phenol-free receipt looks just like the rest, so the Umweltbundesamt advises treating them all as the worst case.'},
+  {g:'🍕', n:'pizza box', bin:'papier', fall:6000, slow:true, split:true,
+   parts:[{g:'📦', n:'clean cardboard', bin:'papier'},{g:'🧀', n:'food leftovers', bin:'bio'}],
+   why:'Whole is a mistake. Clean cardboard to Papier, food leftovers to Bio: the box has to be taken apart.'},
+  {g:'🫖', n:'tea bag wrapper', bin:'restmuell', fall:6000, slow:true, inspect:true,
+   labelText:'foil-lined inside',
+   why:'This is about the wrapper, not the bag itself. Foil-lined is a composite, so Restmüll. Uncoated paper would go to Papier: look at the inside.'},
+  {g:'🍾', n:'bottle', bin:'automat', fall:7000, slow:true, inspect:true,
    labelText:'Mehrweg · Pfand 0,15 €',
-   why:'На этикетке Pfand — бутылку возвращают в автомат, это не мусор, а залог.'},
-  {g:'🍾', n:'бутылка', bin:'restmuell', fall:7000, slow:true, inspect:true,
+   why:'The label says Pfand — the bottle goes back to the machine; it is not waste but a deposit.'},
+  {g:'🍾', n:'bottle', bin:'restmuell', fall:7000, slow:true, inspect:true,
    labelText:'Pfandfrei',
-   why:'Pfandfrei — залога нет, и слово ловит тех, кто читает по шаблону. Стеклянная такая пошла бы на Wertstoffinsel, но острова в спайке ещё нет — пока Restmüll.'},
-  {g:'🔋', n:'батарейка', bin:'battery', fall:6000, slow:true,
-   why:'Ни в один домашний бак нельзя. Любой магазин, торгующий батарейками, обязан принять их назад бесплатно — коробка обычно у кассы.'},
-  {g:'🔌', n:'старая зарядка', bin:'electro', fall:7000, slow:true,
-   why:'Мелкую электронику до 25 см магазины сверх порога по площади принимают без покупки нового. Wertstoffhof тоже верен, но ехать туда не обязательно.'},
+   why:'Pfandfrei — no deposit, and the word catches those who read by pattern. A glass one would go to the Wertstoffinsel, but the spike has no island yet — Restmüll for now.'},
+  {g:'🔋', n:'battery', bin:'battery', fall:6000, slow:true,
+   why:'Not into any bin at home. Any shop that sells batteries must take them back for free — the box is usually by the till.'},
+  {g:'🔌', n:'old charger', bin:'electro', fall:7000, slow:true,
+   why:'Shops above a floor-space threshold take back small electronics under 25 cm with no purchase needed. The Wertstoffhof is right too, but there is no need to drive there.'},
 ];
 
 const field = document.getElementById('field');
@@ -165,16 +165,16 @@ const scoreEl = document.getElementById('score');
 const totalEl = document.getElementById('total');
 const pointsEl = document.getElementById('points');
 
-// Очки взяты наугад — это первое, что надо крутить.
+// The points are picked at random — the first thing to tune.
 const PTS = {ok:10, okHard:25, bad:0, badHard:-15};
 
-let centers = [];              // центр каждого контейнера относительно track
+let centers = [];              // the centre of each container relative to track
 let offset = 0, animOffset = null;
 let dragging = false, startX = 0, startOffset = 0;
 let queue = [], current = null, anim = null, paused = false;
 let score = 0, answered = 0, points = 0;
 
-/* ---------- отрисовка ленты ---------- */
+/* ---------- drawing the belt ---------- */
 
 PLACES.forEach((p, pi) => {
   const g = document.createElement('div');
@@ -214,7 +214,7 @@ function syncTabs(){
 }
 function snap(){ glideTo(offsetFor(activeIndex()), 120); }
 
-/* Прокрутка анимирована: ряд едет, а не подменяется — иначе игрок теряет ориентир. */
+/* Scrolling is animated: the row travels rather than being swapped — or the player loses their bearings. */
 function glideTo(target, ms){
   cancelAnimationFrame(animOffset);
   const from = offset, t0 = performance.now();
@@ -235,7 +235,7 @@ function step(dir){
   glideTo(offsetFor(i), 110);
 }
 
-/* ---------- ввод ---------- */
+/* ---------- input ---------- */
 
 belt.addEventListener('pointerdown', e=>{
   if(paused) return;
@@ -266,9 +266,9 @@ document.addEventListener('keydown', e=>{
     return;
   }
   switch(e.key){
-    // Видимого курсора нет — прицел неподвижен, движется лента. Поэтому стрелка
-    // двигает саму ленту в названную сторону, как и свайп: ← уводит ленту влево,
-    // и под прицел приходит контейнер, который был правее. Индекс при этом растёт.
+    // There is no visible cursor — the aim is fixed and the belt moves. So an arrow
+    // moves the belt itself in the named direction, like a swipe: ← takes the belt left,
+    // and the container that was to the right comes under the aim. The index grows.
     case 'ArrowLeft':  e.preventDefault(); step(1);  break;
     case 'ArrowRight': e.preventDefault(); step(-1); break;
     case 'ArrowDown':  e.preventDefault(); hardDrop(); break;
@@ -276,7 +276,7 @@ document.addEventListener('keydown', e=>{
   }
 });
 
-/* ---------- цикл ---------- */
+/* ---------- loop ---------- */
 
 function shuffle(a){ return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]); }
 
@@ -285,7 +285,7 @@ function spawn(){
   const data = queue.shift();
   const el = document.createElement('div');
   el.className = 'item' + (data.slow ? ' slow' : '');
-  el.innerHTML = (data.inspect || data.split ? '<div class="hint">тап — рассмотреть</div>' : '')
+  el.innerHTML = (data.inspect || data.split ? '<div class="hint">tap — take a look</div>' : '')
     + '<div class="glyph">'+data.g+'</div><div class="name">'+data.n+'</div>';
   field.appendChild(el);
   current = {data, el, started:performance.now(), dur:data.fall, hard:false};
@@ -315,24 +315,24 @@ function inspect(){
   paused = true;
   current.pausedAt = performance.now();
   if(d.inspect){
-    show('Рассматриваешь',
+    show('Taking a look',
       '<div class="zoom"><div class="big">'+d.g+'</div>'
       +'<div class="label">'+d.labelText+'</div>'
-      +'<div class="cap">то, что на лету не прочитать</div></div>'
-      +'<p>Куда это?</p>', 'Понятно', resume);
+      +'<div class="cap">what cannot be read in flight</div></div>'
+      +'<p>Where does it go?</p>', 'Got it', resume);
   } else {
     const list = d.parts.map(p=>'<li>'+p.g+' '+p.n+'</li>').join('');
-    show('Предмет разбирается',
-      '<p>Внутри две разные части:</p><ul style="margin:0 0 12px 18px;font-size:13.5px">'+list+'</ul>'
-      +'<p>В полной игре части сортируются по отдельности. В спайке засчитаем по главной части.</p>',
-      'Понятно', resume);
+    show('The object comes apart',
+      '<p>Inside are two different parts:</p><ul style="margin:0 0 12px 18px;font-size:13.5px">'+list+'</ul>'
+      +'<p>In the full game the parts are sorted separately. The spike scores the main part.</p>',
+      'Got it', resume);
   }
 }
 
 function resume(){
   overlay.classList.remove('show');
-  // Цикл rAF не останавливался — он выходил рано, пока paused. Повторный
-  // вызов loop() здесь запустил бы вторую цепочку и удвоил скорость падения.
+  // The rAF loop never stopped — it returned early while paused. Calling
+  // loop() again here would start a second chain and double the fall speed.
   current.started += performance.now() - current.pausedAt;
   paused = false;
 }
@@ -355,20 +355,20 @@ function land(){
   const binName = correct.label.replace('<br>',' ');
   let verdict;
   if(ok){
-    verdict = hard ? 'Верно, и сразу — '+gained+' очков' : 'Верно — '+gained+' очков';
+    verdict = hard ? 'Right, and straight away — '+gained+' points' : 'Right — '+gained+' points';
   } else if(wrongPlace){
-    // Ошибка места важнее ошибки контейнера: сначала говорим про место.
-    verdict = 'Не то место — это не «'+chosen.placeLabel+'», а «'+correct.placeLabel+'»'
-            + (hard ? ' · досрочно, '+gained : '');
+    // A place error matters more than a container error: the place is named first.
+    verdict = 'Wrong place — not “'+chosen.placeLabel+'” but “'+correct.placeLabel+'”'
+            + (hard ? ' · early, '+gained : '');
   } else {
-    verdict = 'Место верное, контейнер нет — нужен «'+binName+'»'
-            + (hard ? ' · досрочно, '+gained : '');
+    verdict = 'Right place, wrong container — it needs “'+binName+'”'
+            + (hard ? ' · early, '+gained : '');
   }
 
   show(d.n,
     '<div class="verdict '+(ok?'ok':'bad')+'">'+verdict+'</div>'
-    + (wrongPlace ? '<p><b>'+binName+'</b> находится в месте «'+correct.placeLabel+'».</p>' : '')
-    + '<p>'+d.why+'</p>', 'Дальше', next);
+    + (wrongPlace ? '<p><b>'+binName+'</b> is at “'+correct.placeLabel+'”.</p>' : '')
+    + '<p>'+d.why+'</p>', 'Next', next);
 }
 
 function show(title, body, btn, cb){
@@ -385,11 +385,11 @@ function next(){
 
 function finish(){
   overlay.classList.remove('show');
-  show('Готово',
-    '<p>Результат: <b>'+score+'</b> из '+answered+', <b>'+points+'</b> очков.</p>'
-    +'<p>Очки растут, когда сбрасываешь досрочно и не ошибаешься. Если знаешь — не жди.</p>'
-    +'<p>В полной игре мест пять, и лента становится длиннее — но управление то же самое.</p>',
-    'Ещё раз', start);
+  show('Done',
+    '<p>Result: <b>'+score+'</b> of '+answered+', <b>'+points+'</b> points.</p>'
+    +'<p>Points grow when you drop early and make no mistakes. If you know, do not wait.</p>'
+    +'<p>The full game has five places, and the belt gets longer — but the controls are the same.</p>',
+    'Again', start);
 }
 
 function start(){

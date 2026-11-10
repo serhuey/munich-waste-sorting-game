@@ -1,11 +1,11 @@
 {
   "_todo": [
-    "открыть source.url и прочитать запись целиком",
-    "вписать destinations в каждом варианте — это адресаты игры, а не AWM",
-    "написать explanation: почему так, на de и en",
-    "заполнить labels.en",
-    "поставить source.verified_by и source.verified_on",
-    "перенести: python3 tools/drafts.py promote <id>"
+    "open source.url and read the whole entry",
+    "fill in destinations in every variant — these are the game's destinations, not AWM's",
+    "write explanation: why it goes there, in de and en",
+    "fill in labels.en",
+    "set source.verified_by and source.verified_on",
+    "promote: python3 tools/drafts.py promote <id>"
   ],
   "_awm_term": "Backpapier",
   "_awm_tip": null,
@@ -73,7 +73,7 @@
     "de": "Zwei Antworten: Karton und Rolle ins Altpapier, das Backpapier selbst in den Restmüll.",
     "en": "Two answers: box and tube to the paper bin, the baking paper itself to the residual bin."
   },
-  "_destinations_proposed": "подставлено машиной из снимка; подтвердить, открыв source.url",
+  "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url",
   "sources": [
     {
       "authority": "awm",

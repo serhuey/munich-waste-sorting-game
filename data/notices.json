@@ -1,5 +1,5 @@
 {
-  "_comment": "Сообщения со своим окном действия (R19, R20). intro — вступительный текст, который меняется вместе с правилами; notices — то, что открывается в начале каждой сессии внутри окна. Ничего не записывается на устройство.",
+  "_comment": "Messages with their own window of validity (R19, R20). intro is the opening text, which changes together with the rules; notices are what opens at the start of every session inside the window. Nothing is written to the device.",
   "_source": {
     "authority": "page",
     "reference": "Wertstoffinseln: Ab 2027 Gelbe Tonne für Kunststoff, Verbund und Metall; Glas bleibt",

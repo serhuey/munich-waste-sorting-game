@@ -96,7 +96,7 @@ re-read the new paragraph and re-sign; the build cannot see a dead link.
 
 ## Everything else that needs a signature
 
-`tools/verify_ui.py` lists drafts on the left and, under **Прочее**, the
+`tools/verify_ui.py` lists drafts on the left and, under **Other**, the
 signatures that are not drafts: the composition of places in
 `data/places.json`, items already in the game that gained an unsigned source,
 the finale and the 2027 notice. Each shows what the signature confirms, links

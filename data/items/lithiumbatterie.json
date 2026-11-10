@@ -1,10 +1,10 @@
 {
   "_todo": [
-    "это черновик, написанный машиной (Claude); человек его не сверял",
-    "открыть обе записи лексикона (Batterien, Knopfzellen и Akkus) и закон",
-    "проверить destinations, пояснения и labels",
-    "поставить verified_by и verified_on во всех трёх источниках",
-    "перенести: python3 tools/drafts.py promote lithiumbatterie"
+    "this is a draft written by machine (Claude); no person has checked it",
+    "open both lexicon entries (Batterien, Knopfzellen and Akkus) and the law",
+    "check destinations, explanations and labels",
+    "set verified_by and verified_on in all three sources",
+    "promote: python3 tools/drafts.py promote lithiumbatterie"
   ],
   "_awm_term": "Batterien, Knopfzellen",
   "_awm_tip": null,
@@ -71,7 +71,7 @@
       "verified_on": "2026-10-19"
     }
   ],
-  "_hint": "три источника: запись Batterien (куда), запись Akkus (скотч на полюса) и закон (возврат в магазин) — каждый подписывается отдельно",
+  "_hint": "three sources: the Batterien entry (where it goes), the Akkus entry (tape over the poles) and the law (shop take-back) — each is signed separately",
   "_drafted_by": "claude",
-  "_note_ru": "Литиевая батарейка — обычная Gerätebatterie (запись Batterien, Knopfzellen прямо называет Lithium). Предупреждение про скотч взято из записи Akkus, блок Hinweise: «Lithiumbatterien bitte vor Entsorgung wieder in eine Verpackung geben oder vorsorglich die Batteriepole mit Klebestreifen isolieren, da sie leicht entzündlich sind.» Поэтому источников три. Надпись варианта видна только после осмотра — так игрок ещё раз встречает предупреждение."
+  "_note": "A lithium battery is an ordinary Gerätebatterie (the Batterien, Knopfzellen entry names Lithium explicitly). The warning about tape comes from the Akkus entry, Hinweise block: «Lithiumbatterien bitte vor Entsorgung wieder in eine Verpackung geben oder vorsorglich die Batteriepole mit Klebestreifen isolieren, da sie leicht entzündlich sind.» Hence three sources. The variant's label is visible only after a closer look — so the player meets the warning once more."
 }

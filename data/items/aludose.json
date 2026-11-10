@@ -1,11 +1,11 @@
 {
   "_todo": [
-    "открыть source.url и прочитать запись целиком",
-    "вписать destinations в каждом варианте — это адресаты игры, а не AWM",
-    "написать explanation: почему так, на de и en",
-    "заполнить labels.en",
-    "поставить source.verified_by и source.verified_on",
-    "перенести: python3 tools/drafts.py promote <id>"
+    "open source.url and read the whole entry",
+    "fill in destinations in every variant — these are the game's destinations, not AWM's",
+    "write explanation: why it goes there, in de and en",
+    "fill in labels.en",
+    "set source.verified_by and source.verified_on",
+    "promote: python3 tools/drafts.py promote <id>"
   ],
   "_awm_term": "Aludose",
   "_awm_tip": null,
@@ -88,6 +88,6 @@
       "verified_on": "2026-10-17"
     }
   ],
-  "_hint": "у предмета два источника: запись AWM и норма закона для возврата в магазин — оба нужно подписать | тир 3: у варианта без залога адресат на острове, а остров открывается на третьем тире",
-  "_note_ru": "важно искать символ \"Logo der DPG\" (потом вставим картинкой)"
+  "_hint": "this object has two sources: the AWM entry and the legal norm for the shop take-back — both must be signed | tier 3: the no-deposit variant goes to the island, and the island opens at tier 3",
+  "_note": "what matters is the \"Logo der DPG\" symbol (to be added as a picture later)"
 }

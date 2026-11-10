@@ -1,5 +1,5 @@
 {
-  "_comment": "Образец формы. Файлы, чьё имя начинается с подчёркивания, в сборку не попадают. Настоящий предмет заводится только после того, как человек открыл и прочитал источник — см. docs/VERIFYING.md.",
+  "_comment": "A sample of the format. Files whose name starts with an underscore never enter the build. A real object is created only after a person has opened and read the source — see docs/VERIFYING.md.",
   "id": "_example",
   "tier": 1,
   "attrs": ["examine"],

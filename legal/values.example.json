@@ -1,5 +1,5 @@
 {
-  "_comment": "Скопируй в values.local.json и впиши реальные значения. Тот файл в .gitignore и в публичный репозиторий не попадает: адрес и телефон должны быть на сайте, но не в истории коммитов.",
+  "_comment": "Copy to values.local.json and fill in the real values. That file is in .gitignore and never reaches the public repository: the address and phone number must be on the site, but not in the commit history.",
   "STRASSE_HAUSNUMMER": "Musterstraße 1",
   "PLZ": "80331",
   "TELEFON": "+49 000 0000000",

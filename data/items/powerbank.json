@@ -1,13 +1,13 @@
 {
   "_todo": [
-    "это черновик, написанный машиной (Claude); человек его не сверял",
-    "открыть Anwendungshilfe stiftung ear (стр. 1 — «Powerbank mit Zusatzfunktionen», стр. 2 — «Powerbank ohne Zusatzfunktion»)",
-    "проверить destinations обоих вариантов, пояснения и labels",
-    "поставить verified_by и verified_on во всех трёх источниках",
-    "перенести: python3 tools/drafts.py promote powerbank"
+    "this is a draft written by machine (Claude); no person has checked it",
+    "open the stiftung ear Anwendungshilfe (p. 1 — «Powerbank mit Zusatzfunktionen», p. 2 — «Powerbank ohne Zusatzfunktion»)",
+    "check the destinations of both variants, explanations and labels",
+    "set verified_by and verified_on in all three sources",
+    "promote: python3 tools/drafts.py promote powerbank"
   ],
   "_drafted_by": "claude",
-  "_note_ru": "В лексиконе AWM пауэрбанка нет. Граница по stiftung ear: пауэрбанк без дополнительных функций — это батарея (только Batterierecht, не ElektroG), даже с индикатором заряда и несколькими разъёмами; с лампой, радио, солнечной панелью, беспроводной зарядкой, розеткой — ещё и электроприбор (ElektroG). Отсюда два варианта: простой — в батарейки, с фонариком — в электролом. Магазинный возврат: BattDG § 14 для батарей, ElektroG § 17 для приборов до 25 см.",
+  "_note": "The AWM lexicon has no power bank. The line drawn by stiftung ear: a power bank without extra functions is a battery (Batterierecht only, not ElektroG), even with a charge indicator and several sockets; with a lamp, radio, solar panel, wireless charging or a socket it is also an electrical appliance (ElektroG). Hence two variants: the plain one goes with batteries, the one with a torch goes to e-waste. Shop take-back: BattDG § 14 for batteries, ElektroG § 17 for appliances under 25 cm.",
   "id": "powerbank",
   "tier": 2,
   "attrs": [
@@ -80,5 +80,5 @@
       "verified_on": "2026-10-19"
     }
   ],
-  "_hint": "три источника: stiftung ear (граница батарея/прибор), BattDG § 14 (возврат батарей) и ElektroG § 17 (возврат приборов) — каждый подписывается отдельно"
+  "_hint": "three sources: stiftung ear (the battery/appliance line), BattDG § 14 (battery take-back) and ElektroG § 17 (appliance take-back) — each is signed separately"
 }

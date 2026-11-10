@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Выкладка собранной игры в репозиторий сайта.
+Puts the built game into the site's repository.
 
-    python3 publish.py --dry-run     # показать, что будет скопировано
-    python3 publish.py               # скопировать dist/ -> portfolio-site/muell/
+    python3 publish.py --dry-run     # show what would be copied
+    python3 publish.py               # copy dist/ -> portfolio-site/muell/
 
-Что делает: копирует содержимое dist/ в папку muell/ репозитория сайта,
-удаляя из неё файлы, которых в dist/ больше нет.
+What it does: copies the contents of dist/ into the muell/ folder of the site's
+repository, deleting files there that are no longer in dist/.
 
-Чего НЕ делает намеренно: не коммитит и не пушит. Пуш в main репозитория
-сайта публикует на живой домен без стейджинга и ревью — это действие автора,
-а не скрипта. Скрипт печатает оставшиеся шаги и на этом заканчивается.
+What it deliberately does NOT do: commit or push. A push to the site's main
+publishes to the live domain with no staging and no review — that is the
+author's act, not the script's. The script prints the remaining steps and stops.
 """
 
 import argparse, filecmp, json, os, shutil, sys
@@ -34,40 +34,40 @@ def walk(root):
 
 
 def release_problem(new, live):
-    """Почему эту сборку нельзя выложить поверх живой, или None.
+    """Why this build may not go over the live one, or None.
 
-    Один номер выпуска — одна сборка: игрок, приславший «v1.2.0», должен
-    описывать ровно то, что лежит на сервере. Поэтому другая сборка под тем же
-    номером и номер меньше живого — отказ. live — content.json с сайта или None.
+    One release number, one build: a player who reports “v1.2.0” must be
+    describing exactly what is on the server. So a different build under the same
+    number, or a number below the live one, is refused. live is the site's content.json or None.
     """
     if not new.get("release"):
-        return "в dist/ нет номера выпуска — пересобери: python3 tools/build_data.py"
+        return "dist/ has no release number — rebuild: python3 tools/build_data.py"
     if not live or not live.get("release"):
         return None
     if release_key(new["release"]) < release_key(live["release"]):
-        return "выпуск %s меньше живого %s" % (new["release"], live["release"])
+        return "release %s is below the live %s" % (new["release"], live["release"])
     if new["release"] == live["release"] and new.get("version") != live.get("version"):
-        return ("сборка изменилась, а номер выпуска тот же (%s) — подними VERSION,\n"
-                "  правила в docs/RELEASING.md" % new["release"])
+        return ("the build changed but the release number is the same (%s) — raise VERSION,\n"
+                "  the rules are in docs/RELEASING.md" % new["release"])
     return None
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dry-run", action="store_true", help="только показать план")
-    ap.add_argument("--site", default=SITE, help="путь к репозиторию portfolio-site")
+    ap.add_argument("--dry-run", action="store_true", help="only show the plan")
+    ap.add_argument("--site", default=SITE, help="path to the portfolio-site repository")
     a = ap.parse_args()
 
     if not os.path.isdir(DIST):
-        sys.exit("нет %s — сначала собери контент: python3 tools/build_data.py" % DIST)
+        sys.exit("no %s — build the content first: python3 tools/build_data.py" % DIST)
     marker = os.path.join(DIST, "content.json")
     if os.path.exists(marker) and json.load(open(marker, encoding="utf-8")).get("fixture"):
-        sys.exit("в dist/ лежит стенд с неподписанными черновиками — выкладывать нельзя.\n"
-                 "  пересобери без --fixtures: python3 tools/build_data.py")
+        sys.exit("dist/ holds a test build with unsigned drafts — it must not be published.\n"
+                 "  rebuild without --fixtures: python3 tools/build_data.py")
     if not os.path.isdir(os.path.join(a.site, ".git")):
-        sys.exit("не похоже на репозиторий сайта: %s\n"
-                 "  укажи путь через --site или PORTFOLIO_SITE" % a.site)
+        sys.exit("does not look like the site's repository: %s\n"
+                 "  give the path with --site or PORTFOLIO_SITE" % a.site)
 
     target = os.path.join(a.site, TARGET_NAME)
     live_path = os.path.join(target, "content.json")
@@ -84,18 +84,18 @@ def main():
                      if not filecmp.cmp(os.path.join(DIST, f),
                                         os.path.join(target, f), shallow=False))
 
-    for label, files in (("новые", new), ("изменены", changed), ("удаляются", gone)):
+    for label, files in (("new", new), ("changed", changed), ("removed", gone)):
         if files:
             print("%s (%d):" % (label, len(files)))
             for f in files[:20]:
                 print("   ", f)
             if len(files) > 20:
-                print("    … ещё %d" % (len(files) - 20))
+                print("    … %d more" % (len(files) - 20))
     if not (new or changed or gone):
-        print("изменений нет")
+        print("no changes")
         return 0
     if a.dry_run:
-        print("\n--dry-run: ничего не тронуто")
+        print("\n--dry-run: nothing touched")
         return 0
 
     for f in new + changed:
@@ -108,13 +108,13 @@ def main():
         while d != target and not os.listdir(d):
             os.rmdir(d); d = os.path.dirname(d)
 
-    print("\nскопировано в %s" % target)
-    print("дальше — руками, в репозитории сайта:")
+    print("\ncopied to %s" % target)
+    print("the rest by hand, in the site's repository:")
     release = json.load(open(marker, encoding="utf-8"))["release"]
     print("  1. git add %s/ && git commit -m \"muell: v%s\"" % (TARGET_NAME, release))
-    print("  2. git push origin main   # это публикует на живой домен")
-    print("  3. подожди 30–120 секунд, проверь https://sergei-grieg.de/muell/")
-    print("и в этом репозитории, если номер новый: git tag v%s && git push origin v%s" % (release, release))
+    print("  2. git push origin main   # this publishes to the live domain")
+    print("  3. wait 30–120 seconds, check https://sergei-grieg.de/muell/")
+    print("and in this repository, if the number is new: git tag v%s && git push origin v%s" % (release, release))
     return 0
 
 
