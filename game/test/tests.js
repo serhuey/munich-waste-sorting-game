@@ -69,6 +69,19 @@ test('the next change is the day the belt changes, and none after it', () => {
   same(rules.stripOn(PLACES, ahead).map(c => c.id), rules.stripOn(PLACES, d('2027-01-15')).map(c => c.id));
 });
 
+test('packaging moves home with the yellow bin; traps keep their tier', () => {
+  const pot = { id: 'becher', tier: 2, variants: [{ id: 'v', kind: 'composite', parts: [
+    { id: 'b', destinations: [{ id: 'kunststoff', until: '2027-01-01' }, { id: 'gelbe_tonne', from: '2027-01-01' }] },
+    { id: 'd', destinations: [{ id: 'metall', until: '2027-01-01' }, { id: 'gelbe_tonne', from: '2027-01-01' }] }] }] };
+  const shards = { id: 'scherben', tier: 2, variants: [{ id: 'v', destinations: ['restmuell'] }] };
+  same(rules.tierOn(pot, PLACES, d('2026-12-13')), 2, 'before the change the pot is an island object');
+  same(rules.tierOn(pot, PLACES, d('2027-01-01')), 1, 'from the change a home object');
+  same(rules.tierOn(shards, PLACES, d('2027-01-01')), 2, 'an undated trap stays where it was authored');
+  const shelf = rules.itemsOn([pot, shards], PLACES, d('2027-01-01'));
+  same(rules.itemsForTier(shelf, 1).map(i => i.id), ['becher']);
+  same(pot.tier, 2, 'the data itself is not changed');
+});
+
 test('both packaging containers leave the island, glass stays', () => {
   const after = rules.stripOn(PLACES, d('2027-01-15')).map(c => c.id);
   assert(!after.includes('kunststoff'), 'plastic leaves');

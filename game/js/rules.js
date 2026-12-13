@@ -53,6 +53,32 @@ export function stripForTier(places, date, tier) {
   return stripOn(places, date).filter(c => allowed.has(c.placeId));
 }
 
+// The tier an object is met at on a given date. The authored tier is where a
+// player first needs the object — often deliberately later than its answer
+// (broken glass is met at the island, where people wrongly carry it). Only an
+// object whose answers carry their own windows moves, and only down: with the
+// yellow bin at home a yoghurt pot is a home object, not an island one. It
+// lands at the tier where every variant can be answered on that date.
+const dated = d => typeof d === 'object' && (d.from || d.until);
+const holders = item => (item.variants || []).map(v => (v.kind === 'composite' ? v.parts || [] : [v]));
+export function tierOn(item, places, date) {
+  const slots = holders(item);
+  if (!slots.some(parts => parts.some(h => (h.destinations || []).some(dated)))) return item.tier;
+  const tierOf = new Map();
+  placesOn(places, date).forEach(p => p.containers.forEach(c => tierOf.set(c.id, p.tier)));
+  const slotTier = h => Math.min(...destinationsOn(h, date).map(id => tierOf.get(id) ?? Infinity));
+  const need = Math.max(...slots.map(parts => Math.max(...parts.map(slotTier))));
+  return Number.isFinite(need) ? Math.min(item.tier, need) : item.tier;
+}
+
+// The shelf as it stands on a date: the same objects, each at its tier on that day.
+export function itemsOn(items, places, date) {
+  return items.map(i => {
+    const tier = tierOn(i, places, date);
+    return tier === i.tier ? i : { ...i, tier };
+  });
+}
+
 export function itemsForTier(items, tier) {
   return items.filter(i => i.tier === tier);
 }

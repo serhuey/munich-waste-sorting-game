@@ -3,6 +3,14 @@
 What changed for a player, release by release. How the numbers are chosen:
 [`docs/RELEASING.md`](docs/RELEASING.md).
 
+## 1.1.1 — 2026-12-13
+
+- With the new rules, packaging is now met at home together with the yellow
+  bin: yoghurt pots, tins, shampoo bottles and the rest moved from the island
+  level to the first one (the can, which may carry a Pfand, to the shop).
+  Before, the yellow bin stood at home from the start, but nothing for it fell
+  until the island. The current rules are unchanged.
+
 ## 1.1.0 — 2026-12-13
 
 - Until 1 January 2027 the title screen offers a choice of rules: the new ones,

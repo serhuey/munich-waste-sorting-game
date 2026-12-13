@@ -278,7 +278,9 @@ function startTier(tier) {
   state.strip = rules.stripForTier(state.content.places, state.date, tier);
   belt.setStrip(state.strip);
   belt.locked = true;
-  state.queue = rules.roundFor(state.content.items, tier, state.seen);
+  // Objects at their tier on the played date: with the yellow bin at home the
+  // packaging is met at home too.
+  state.queue = rules.roundFor(rules.itemsOn(state.content.items, state.content.places, state.date), tier, state.seen);
   state.queue.forEach(i => state.seen.add(i.id));
   el('tier').textContent = tier;
   el('total').textContent = state.queue.length;

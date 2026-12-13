@@ -8,7 +8,7 @@
 // survives a reload is progress the player never had to learn, and the run is
 // short enough that starting over costs a few minutes rather than an evening.
 
-import { unlockedPlaces, itemsForTier, placesOn } from './rules.js';
+import { unlockedPlaces, itemsForTier, itemsOn, placesOn } from './rules.js';
 import { tierCleared } from './score.js';
 
 // Tier order is data, not a constant here: a place carries the tier it opens
@@ -25,7 +25,7 @@ export function tierOrder(places, date) {
 // until they are filled.
 export function isPlayable(content, date, tier) {
   const hasPlace = placesOn(content.places, date).some(p => p.tier === tier);
-  return hasPlace && itemsForTier(content.items, tier).length > 0;
+  return hasPlace && itemsForTier(itemsOn(content.items, content.places, date), tier).length > 0;
 }
 
 export function ladder(content, date) {
