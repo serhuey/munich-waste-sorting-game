@@ -11,6 +11,19 @@ export function inWindow(thing, date) {
   return true;
 }
 
+// The next day after `date` on which a place or container appears or leaves —
+// the day the belt changes. null when nothing is scheduled. The title screen
+// offers to play by that day's rules ahead of time, so a player can practise
+// before the change rather than on the morning of it.
+export function nextChange(places, date) {
+  const days = [];
+  places.forEach(p => [p, ...p.containers].forEach(x => {
+    ['from', 'until'].forEach(k => { if (x[k]) days.push(new Date(x[k] + 'T00:00:00Z')); });
+  }));
+  const ahead = days.filter(d => d > date).sort((a, b) => a - b);
+  return ahead[0] || null;
+}
+
 // Places with only the containers that stand there on the given date, in belt order.
 export function placesOn(places, date) {
   return places

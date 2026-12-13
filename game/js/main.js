@@ -32,7 +32,10 @@ const asked = params.get('date');
 const startAt = params.has('tier') ? Math.max(1, Math.min(5, parseInt(params.get('tier'), 10) || 1)) : null;
 const slow = Math.max(0.25, Math.min(20, parseFloat(params.get('slow')) || 1));
 
-const state = { content: null, date: asked ? new Date(asked + 'T12:00:00Z') : new Date(),
+// today is the calendar; date is the day whose rules the belt plays. They
+// differ only when the player chose to practise the next change ahead of time.
+const today = asked ? new Date(asked + 'T12:00:00Z') : new Date();
+const state = { content: null, today, date: today, change: null, ahead: false,
                 tier: 1, queue: [], strip: [], activePlace: null,
                 right: 0, answered: 0, points: 0, round: null, flight: null,
                 // The run outlives a tier: the header counts this tier, the run
@@ -63,6 +66,10 @@ async function boot() {
   const langs = Object.keys(state.content.i18n || {});
   i18n = createI18n(state.content.i18n, preferredLanguage(params.get('lang'), navigator.languages, langs));
   el('sky').src = skylineSprite();
+  // Before a change the player may train on the coming rules, and that is
+  // where the switch starts: practising early is the point of offering it.
+  state.change = rules.nextChange(state.content.places, state.today);
+  playAhead(!!state.change);
   applyLanguage();
   prefetchArt();
   // Offline play (sw.js) only in the installed app. Its copy of the game's files
@@ -83,7 +90,7 @@ function applyLanguage() {
   el('fixture').hidden = !state.content.fixture;
   el('fixture').textContent = t('fixture_banner');
   const notes = [];
-  if (asked) notes.push(t('clock_banner', { date: i18n.date(state.date) }));
+  if (asked || state.ahead) notes.push(t('clock_banner', { date: i18n.date(state.date) }));
   if (slow !== 1) notes.push(t('slow_banner', { n: slow }));
   el('clock').hidden = !notes.length;
   el('clock').textContent = notes.join(' · ');
@@ -172,15 +179,49 @@ function legalLinks() {
   });
 }
 
+// Which rules the belt plays: the coming ones (from the day of the change) or
+// today's. Kept in memory only, like everything else in a run.
+function playAhead(on) {
+  state.ahead = !!(on && state.change);
+  state.date = state.ahead ? new Date(state.change.getTime() + 12 * 3600000) : state.today;
+}
+
+function rulesSwitch() {
+  const box = make('div', 'rules-switch');
+  box.append(make('p', 'rules-lead', t('rules_lead', { date: i18n.date(state.change, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) })));
+  const row = make('div', 'langs');
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', t('rules_label'));
+  [[true, 'rules_new'], [false, 'rules_old']].forEach(([on, key]) => {
+    const b = make('button', 'pbtn small' + (state.ahead === on ? ' on' : ''), t(key));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', state.ahead === on);
+    // The title is rebuilt, but the player stays where they were on it.
+    b.onclick = () => {
+      const y = el('screen').scrollTop;
+      playAhead(on); applyLanguage(); showTitle();
+      el('screen').scrollTop = y;
+      const pressed = el('screen').querySelector('.rules-switch .on');
+      if (pressed) pressed.focus({ preventScroll: true });
+    };
+    row.append(b);
+  });
+  box.append(row);
+  return box;
+}
+
+// The opening text and the change message follow the calendar, not the chosen
+// rules: in December the message that the yellow bin is "now" in use would be
+// untrue, however the belt is set.
 function currentIntro() {
   const intro = (state.content.notices && state.content.notices.intro) || [];
-  const live = intro.find(n => rules.inWindow(n, state.date));
+  const live = intro.find(n => rules.inWindow(n, state.today));
   return live ? pick(live.text) : '';
 }
 
 function liveNotices() {
   const list = (state.content.notices && state.content.notices.notices) || [];
-  return list.filter(n => rules.inWindow(n, state.date));
+  return list.filter(n => rules.inWindow(n, state.today));
 }
 
 // ------------------------------------------------------------------ title
@@ -194,6 +235,7 @@ function showTitle() {
   screen.append(art, pixelHeading(t('title')), make('p', 'lead', t('subtitle')));
   const intro = currentIntro();
   if (intro) screen.append(make('p', 'intro', intro));
+  if (state.change) screen.append(rulesSwitch());
   const how = make('div', 'how');
   how.append(make('h2', null, t('how_title')));
   const list = make('ol');

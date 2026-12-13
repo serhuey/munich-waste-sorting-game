@@ -284,3 +284,5 @@ img, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
   .bin .bin-label { max-width: 92px; }
   #belt::before { width: 98px; }
 }
+.rules-switch { background: #fff; border: 3px solid var(--ink); padding: 8px 12px 6px; margin: 0 0 14px; }
+.rules-switch .rules-lead { font-size: 14px; margin: 2px 0 8px; text-align: left; }

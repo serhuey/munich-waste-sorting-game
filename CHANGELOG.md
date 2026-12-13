@@ -3,6 +3,14 @@
 What changed for a player, release by release. How the numbers are chosen:
 [`docs/RELEASING.md`](docs/RELEASING.md).
 
+## 1.1.0 — 2026-12-13
+
+- Until 1 January 2027 the title screen offers a choice of rules: the new ones,
+  with the yellow bin at home, or the current ones, with plastic and metal
+  containers at the Wertstoffinsel. The new rules are chosen by default, so a
+  player can practise before the change. From 1 January the choice disappears
+  and the new rules are the only ones.
+
 ## 1.0.0 — 2026-10-24
 
 The first numbered release, and the starting point of the count. It is the

@@ -59,6 +59,16 @@ test('the yellow bin is absent in 2026 and present in 2027', () => {
   assert(after.includes('gelbe_tonne'), 'in 2027 it must appear');
 });
 
+test('the next change is the day the belt changes, and none after it', () => {
+  same(rules.nextChange(PLACES, d('2026-12-13')), new Date('2027-01-01T00:00:00Z'));
+  same(rules.nextChange(PLACES, d('2026-12-31')), new Date('2027-01-01T00:00:00Z'), 'the eve still looks ahead');
+  same(rules.nextChange(PLACES, d('2027-01-01')), null, 'on the day itself there is nothing left to practise');
+  // Playing by that day's rules: the strip a player trains on before the switch
+  // is exactly the strip of the switch day.
+  const ahead = rules.nextChange(PLACES, d('2026-12-13'));
+  same(rules.stripOn(PLACES, ahead).map(c => c.id), rules.stripOn(PLACES, d('2027-01-15')).map(c => c.id));
+});
+
 test('both packaging containers leave the island, glass stays', () => {
   const after = rules.stripOn(PLACES, d('2027-01-15')).map(c => c.id);
   assert(!after.includes('kunststoff'), 'plastic leaves');
