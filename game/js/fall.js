@@ -156,11 +156,15 @@ export class Fall {
     this.paused = false;
   }
 
-  _tick() {
-    this.raf = requestAnimationFrame(() => this._tick());
+  // now is the frame's own time, which the browser hands to every callback of
+  // that frame. performance.now() here would be the moment the processor got
+  // round to this line: on a busy machine that wanders by several milliseconds,
+  // and an object moving two device pixels a frame would step one, then three.
+  _tick(now = performance.now()) {
+    this.raf = requestAnimationFrame(t => this._tick(t));
     if (!this.current) return;
     if (this.paused || this.leaving) return;
-    const k = (performance.now() - this.current.started) / this.current.duration;
+    const k = (now - this.current.started) / this.current.duration;
     const travel = this.field.clientHeight - 60;
     this.y = -140 + Math.min(1, k) * travel;
     this.current.el.style.transform = 'translate(-50%,' + this.y + 'px)';
@@ -190,8 +194,9 @@ export class Fall {
     const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still || (typeof document !== 'undefined' && document.hidden)) return done();
     const from = this.y, to = this.field.clientHeight + 10, ms = early ? 280 : 170, t0 = performance.now();
-    const step = () => {
-      const t = Math.min(1, (performance.now() - t0) / ms), e = t * t;
+    const step = now => {
+      // A frame's time can lie just before the moment of release.
+      const t = Math.min(1, Math.max(0, now - t0) / ms), e = t * t;
       el.style.transform = 'translate(-50%,' + (from + (to - from) * e) + 'px) scale(' + (1 - 0.45 * e) + ')';
       if (t < 1) this.raf = requestAnimationFrame(step);
       else done();

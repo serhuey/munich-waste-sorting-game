@@ -91,6 +91,25 @@ for (const f of fs.readdirSync(path.join(root, 'data/i18n')).filter(n => n.endsW
 }
 r.total += 1;
 if (unreadable.length) { r.failed += 1; r.bad.push({ name: 'every heading can be drawn in the pixel alphabet', why: unreadable.join('; ') }); }
+
+// The object stands where the frame's time puts it, however late in that frame
+// the code runs: otherwise it trembles on a busy machine.
+const { Fall } = await import('../js/fall.js');
+let nextFrame = null;
+globalThis.requestAnimationFrame = cb => { nextFrame = cb; return 1; };
+const started = performance.now();
+const falling = Object.assign(Object.create(Fall.prototype), {
+  field: { clientHeight: 360 }, paused: false, leaving: false,
+  current: { el: { style: {} }, started, duration: 1000 }
+});
+falling._tick();
+const at = ms => { nextFrame(started + ms); return falling.y; };
+const seen = [100, 200, 300].map(at);
+r.total += 1;
+if (seen.some((y, i) => Math.abs(y - (-140 + (i + 1) * 30)) > 1e-6)) {
+  r.failed += 1;
+  r.bad.push({ name: "the fall follows the frame's time, not the moment the code runs", why: seen.join(', ') });
+}
 console.log(r.total + ' tests, ' + r.failed + ' failed');
 r.bad.forEach(b => console.log('✗ ' + b.name + '\n   ' + b.why));
 process.exit(r.failed ? 1 : 0);

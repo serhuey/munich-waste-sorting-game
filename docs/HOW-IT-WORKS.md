@@ -288,6 +288,11 @@ a rule:
   Otherwise a tab left for ten seconds returns to an object that "landed" long
   ago in whatever bin was under the frame. Examining and a hidden page are
   separate holds: returning to the tab does not end an examination.
+- **Movement is drawn by the frame's time.** The browser hands every frame its
+  own time; the fall, the flight and the belt's glide use it for the picture.
+  Read from the clock instead, a position depends on how late in the frame the
+  processor got to it, and on a busy machine the object trembled. What is left
+  of a fall — the score — is still read from the clock.
 - **Every animation has a timer behind it.** The flight into the bin and the
   belt's glide finish by timer if no frame finishes them. Without that, a phone
   saving power left an object hanging over the bin with its answer never

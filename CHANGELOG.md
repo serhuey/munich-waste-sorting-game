@@ -3,6 +3,12 @@
 What changed for a player, release by release. How the numbers are chosen:
 [`docs/RELEASING.md`](docs/RELEASING.md).
 
+## 1.2.2 — 2026-12-23
+
+- The falling object and the belt move evenly on a busy machine too. Their
+  position was taken from the clock at the moment the code ran, which wanders
+  within a frame, so the object trembled. Speed and points are unchanged.
+
 ## 1.2.1 — 2026-12-23
 
 - Turning a phone upright, or narrowing the window, no longer cuts the pixel

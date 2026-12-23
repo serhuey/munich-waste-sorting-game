@@ -161,15 +161,16 @@ export class Belt {
 
     const from = this.offset, t0 = performance.now();
     const run = ++this.glides;
-    const tick = () => {
+    // By the frame's time, like the fall: see Fall._tick.
+    const tick = now => {
       if (run !== this.glides) return;
-      const k = Math.min(1, (performance.now() - t0) / ms);
+      const k = Math.min(1, Math.max(0, now - t0) / ms);
       this.offset = from + (target - from) * (1 - Math.pow(1 - k, 3));
       this.render();
       if (k < 1) this.anim = requestAnimationFrame(tick);
       else this.index = this.activeIndex();
     };
-    tick();
+    tick(t0);
     // Frames are not promised (a page saving power, a pane not painting); the
     // belt must still end up where it was sent, or the aim and the picture
     // disagree. If no frame finished the glide, a timer does.
