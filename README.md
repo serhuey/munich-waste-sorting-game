@@ -2,7 +2,7 @@
 
 A casual mobile-web game that teaches people arriving in Munich where household waste actually goes.
 
-**Status: release 1.2.2.** The game is playable end to end at [sergei-grieg.de/muell](https://sergei-grieg.de/muell/): five tiers, 106 objects, the Christmas-tree finale, German, English, Russian and Ukrainian, pixel art for every object and container, a picture card to share the result, and an installable app that plays offline. Every object, the places, the finale and the 2027 notice are signed by a person; the signature covers the sorting rule, not the Russian and Ukrainian wording, which no native speaker has proofread yet. The Impressum and Datenschutz are in place; there are no statistics. The subdomain `muell.sergei-grieg.de` is still to come. What changed in each release: [`CHANGELOG.md`](CHANGELOG.md).
+**Status: release 1.2.3.** The game is playable end to end at [sergei-grieg.de/muell](https://sergei-grieg.de/muell/): five tiers, 106 objects, the Christmas-tree finale, German, English, Russian and Ukrainian, pixel art for every object and container, a picture card to share the result, and an installable app that plays offline. Every object, the places, the finale and the 2027 notice are signed by a person; the signature covers the sorting rule, not the Russian and Ukrainian wording, which no native speaker has proofread yet. The Impressum and Datenschutz are in place; there are no statistics. The subdomain `muell.sergei-grieg.de` is still to come. What changed in each release: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Why
 

@@ -3,6 +3,12 @@
 What changed for a player, release by release. How the numbers are chosen:
 [`docs/RELEASING.md`](docs/RELEASING.md).
 
+## 1.2.3 — 2026-12-23
+
+- The yoghurt pot now says why its lid comes off even when pot and lid go into
+  the same yellow bin: a sorting plant can hardly separate them. Before, it
+  promised that each part would land in a container of its own.
+
 ## 1.2.2 — 2026-12-23
 
 - The falling object and the belt move evenly on a busy machine too. Their

@@ -22,7 +22,7 @@
       "wertstoffinsel"
     ],
     "verified_by": "Sergei Grieg",
-    "verified_on": "2026-10-17"
+    "verified_on": "2026-12-23"
   },
   "variants": [
     {
@@ -89,10 +89,10 @@
     }
   ],
   "explanation": {
-    "de": "Becher und Deckel sind zwei Materialien. Zieh den Deckel ganz ab, dann landet jedes Teil im richtigen Container. Auswaschen ist nicht nötig, leer reicht.",
-    "en": "Pot and lid are two materials. Pull the lid off completely and each part lands in the right container. No need to rinse – empty is enough.",
-    "ru": "Стаканчик и крышка — это два материала. Оторви крышку полностью, тогда каждая часть попадёт в свой контейнер. Мыть не нужно, достаточно, чтобы было пусто.",
-    "uk": "Стаканчик і кришка — це два матеріали. Відірви кришку повністю, тоді кожна частина потрапить у свій контейнер. Мити не потрібно, досить, щоб було порожньо."
+    "de": "Becher und Deckel sind zwei Materialien, und die Sortieranlage kann sie kaum voneinander trennen. Zieh den Deckel deshalb ganz ab – auch ab 2027, wenn beide in die Gelbe Tonne kommen. Auswaschen ist nicht nötig, leer reicht.",
+    "en": "Pot and lid are two materials, and a sorting plant can hardly separate them. So pull the lid off completely – from 2027 too, when both go into the yellow bin. No need to rinse – empty is enough.",
+    "ru": "Стаканчик и крышка — это два материала, и сортировочная линия почти не может их разделить. Поэтому оторви крышку полностью — и с 2027 года тоже, хотя обе части идут в жёлтый бак. Мыть не нужно, достаточно, чтобы было пусто.",
+    "uk": "Стаканчик і кришка — це два матеріали, і сортувальна лінія майже не може їх розділити. Тому відірви кришку повністю — і з 2027 року теж, хоча обидві частини йдуть у жовтий бак. Мити не потрібно, досить, щоб було порожньо."
   },
   "sources": [
     {
@@ -100,7 +100,14 @@
       "reference": "Wertstoffinseln: Das können Sie abgeben",
       "url": "https://www.awm-muenchen.de/abfall-entsorgen/abgabestellen/wertstoffinseln",
       "verified_by": "Sergei Grieg",
-      "verified_on": "2026-10-17"
+      "verified_on": "2026-12-23"
+    },
+    {
+      "authority": "page",
+      "reference": "Mülltrennung wirkt (die dualen Systeme): Gelbe Tonne — „Deckel und Folien entfernen und mit der Verpackung in die Gelbe Tonne werfen“",
+      "url": "https://www.muelltrennung-wirkt.de/de/muelltrennung/was-gehoert-in-welche-tonne/gelbe-tonne/",
+      "verified_by": "Sergei Grieg",
+      "verified_on": "2026-12-23"
     }
   ]
 }
