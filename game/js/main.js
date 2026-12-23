@@ -120,30 +120,44 @@ function languageSwitch(after) {
 // A heading in pixel capitals, broken into lines and scaled down until the
 // longest line fits — German compounds decide the layout budget (R22).
 // The page can be loaded while its window has no width yet — in a background tab,
-// say — and a heading sized against that would stay at one pixel per dot for the
-// rest of the session, so the budget never goes below a small phone's.
-function pixelHeading(text, { max = 4, width = Math.max(272, Math.min(window.innerWidth, 480) - 48), color = '#1a1c2c', shadow = '#94b0c2' } = {}) {
+// say — so the budget never goes below a small phone's.
+// width is a function, not a number: the lines are broken for the window of that
+// moment, and a phone that is turned upright gets a narrower one. fit() asks
+// again and redraws only when the answer has changed.
+const headingWidth = () => Math.max(272, Math.min(window.innerWidth, 480) - 48);
+const panelHeadingWidth = () => Math.min(window.innerWidth, 380) - 80;
+
+function pixelHeading(text, { max = 4, width = headingWidth, color = '#1a1c2c', shadow = '#94b0c2' } = {}) {
   const box = make('div', 'pheading');
   box.setAttribute('role', 'heading');
   box.setAttribute('aria-level', '1');
   box.setAttribute('aria-label', text);
   const words = String(text).split(' ');
-  for (let scale = max; scale >= 1; scale--) {
-    const lines = [];
-    let line = '';
-    const fits = s => pixelText(s, { scale }).width <= width;
-    words.forEach(w => {
-      const next = line ? line + ' ' + w : w;
-      if (fits(next) || !line) line = next; else { lines.push(line); line = w; }
-    });
-    if (line) lines.push(line);
-    if (lines.every(fits) || scale === 1) {
-      lines.forEach(l => { const c = pixelText(l, { scale, color, shadow }); c.setAttribute('aria-hidden', 'true'); box.append(c); });
-      return box;
+  let drawnFor = null;
+  box.fit = () => {
+    const budget = width();
+    if (budget === drawnFor) return;
+    drawnFor = budget;
+    box.textContent = '';
+    for (let scale = max; scale >= 1; scale--) {
+      const lines = [];
+      let line = '';
+      const fits = s => pixelText(s, { scale }).width <= budget;
+      words.forEach(w => {
+        const next = line ? line + ' ' + w : w;
+        if (fits(next) || !line) line = next; else { lines.push(line); line = w; }
+      });
+      if (line) lines.push(line);
+      if (lines.every(fits) || scale === 1) {
+        lines.forEach(l => { const c = pixelText(l, { scale, color, shadow }); c.setAttribute('aria-hidden', 'true'); box.append(c); });
+        return;
+      }
     }
-  }
+  };
+  box.fit();
   return box;
 }
+window.addEventListener('resize', () => document.querySelectorAll('.pheading').forEach(h => h.fit()));
 
 // Who made it, with the name as a link to the author's site. The sentence comes
 // from the language file; only the name is a link, wherever the language puts it.
@@ -876,7 +890,7 @@ function showPanel({ title, pixelTitle, badge, titleOk, line, lines, reasons, no
   const head = el('panel-title');
   head.textContent = '';
   head.className = titleOk === undefined ? '' : (titleOk ? 'ok' : 'bad');
-  if (pixelTitle) head.append(pixelHeading(pixelTitle, { max: 3, width: Math.min(window.innerWidth, 380) - 80 }));
+  if (pixelTitle) head.append(pixelHeading(pixelTitle, { max: 3, width: panelHeadingWidth }));
   else head.textContent = title || '';
   const badgeEl = el('panel-badge');
   badgeEl.textContent = '';

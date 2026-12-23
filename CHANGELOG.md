@@ -3,6 +3,12 @@
 What changed for a player, release by release. How the numbers are chosen:
 [`docs/RELEASING.md`](docs/RELEASING.md).
 
+## 1.2.1 — 2026-12-23
+
+- Turning a phone upright, or narrowing the window, no longer cuts the pixel
+  headings off at the edges. They were broken into lines once, for the window's
+  width when the screen opened; the long Russian and Ukrainian titles showed it.
+
 ## 1.2.0 — 2026-12-23
 
 - Russian and Ukrainian: the interface, all 106 objects with their explanations,

@@ -296,8 +296,9 @@ a rule:
   dialog or drop an object. For 350 ms after a dialog closes, the field ignores
   input, so the second tap of a double tap does not drop the next object.
 - **No stale code.** Version stamps on every address (see the build).
-- **Headings never size themselves against a zero-width window.** A page opened
-  in a background tab used to keep one-pixel headings for the whole session.
+- **Headings follow the window's width.** They are broken into lines again when
+  it changes, so turning a phone upright does not cut them off, and they never
+  size themselves against the zero width of a page opened in a background tab.
 - **Reduced motion** skips the break-apart, the flight and the calendar tear.
 
 ### Speed
