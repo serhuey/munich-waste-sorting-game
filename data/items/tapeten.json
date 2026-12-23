@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Tapeten",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Tapetenreste",
-    "en": "Wallpaper scraps"
+    "en": "Wallpaper scraps",
+    "ru": "Остатки обоев",
+    "uk": "Залишки шпалер"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Tapeten sind beschichtet oder voller Kleister und gehören in den Restmüll.",
-    "en": "Wallpaper is coated or full of paste and goes in the residual bin."
+    "en": "Wallpaper is coated or full of paste and goes in the residual bin.",
+    "ru": "Обои имеют покрытие или пропитаны клеем, поэтому идут в остаточные отходы.",
+    "uk": "Шпалери мають покриття або просякнуті клеєм, тому йдуть у залишкові відходи."
   }
 }

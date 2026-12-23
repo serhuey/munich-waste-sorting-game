@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Insektenschutzmittel",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Mückenschutzspray",
-    "en": "Mosquito repellent"
+    "en": "Mosquito repellent",
+    "ru": "Спрей для защиты от комаров",
+    "uk": "Спрей для захисту від комарів"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Vorsicht, Falle: Mückenschutz für die Haut ist kein Insektengift. Laut AWM gehört er in den Restmüll.",
-    "en": "Careful, a trap: skin repellent is not insecticide. According to AWM it goes in the residual bin."
+    "en": "Careful, a trap: skin repellent is not insecticide. According to AWM it goes in the residual bin.",
+    "ru": "Осторожно, ловушка: средство от комаров для кожи — не яд для насекомых. По данным AWM, оно идёт в остаточные отходы.",
+    "uk": "Обережно, пастка: засіб від комарів для шкіри — не отрута для комах. За даними AWM, він іде в залишкові відходи."
   }
 }

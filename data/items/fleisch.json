@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Fleisch, Wurst, Fisch",
   "_awm_tip": "auch Knochen",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Fleisch- und Wurstreste",
-    "en": "Meat and sausage scraps"
+    "en": "Meat and sausage scraps",
+    "ru": "Остатки мяса и колбасы",
+    "uk": "Залишки м’яса й ковбаси"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "bio"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "In München dürfen Fleisch, Wurst, Fisch und sogar Knochen in die Biotonne – anders als in manchen anderen Städten.",
-    "en": "In Munich meat, sausage, fish and even bones may go in the organic bin – unlike in some other cities."
+    "en": "In Munich meat, sausage, fish and even bones may go in the organic bin – unlike in some other cities.",
+    "ru": "В Мюнхене мясо, колбасу, рыбу и даже кости можно бросать в биоотходы — не то что в некоторых других городах.",
+    "uk": "У Мюнхені м’ясо, ковбасу, рибу й навіть кістки можна кидати в біовідходи — не те що в деяких інших містах."
   }
 }

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Glasscherben",
   "_awm_tip": "in kleinen Mengen",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Kaputtes Trinkglas",
-    "en": "Broken drinking glass"
+    "en": "Broken drinking glass",
+    "ru": "Разбитый стакан",
+    "uk": "Розбита склянка"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,7 +41,9 @@
   ],
   "explanation": {
     "de": "Scherben von Trinkgläsern gehören in kleinen Mengen in den Restmüll – der Glascontainer ist nur für Flaschen und Gläser aus Verpackungen.",
-    "en": "Broken drinking glass goes in the residual bin in small amounts – the glass container is for bottles and jars from packaging."
+    "en": "Broken drinking glass goes in the residual bin in small amounts – the glass container is for bottles and jars from packaging.",
+    "ru": "Осколки стаканов, если их немного, идут в остаточные отходы. Контейнер для стекла — только для бутылок и банок, то есть для упаковки.",
+    "uk": "Уламки склянок, якщо їх небагато, йдуть у залишкові відходи. Контейнер для скла — лише для пляшок і банок, тобто для упаковки."
   },
   "sources": [
     {

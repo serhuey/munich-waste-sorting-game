@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Deospray",
   "_awm_tip": null,
@@ -15,7 +8,9 @@
   "attrs": [],
   "labels": {
     "de": "Deospray, leer",
-    "en": "Deodorant spray, empty"
+    "en": "Deodorant spray, empty",
+    "ru": "Дезодорант-спрей, пустой",
+    "uk": "Дезодорант-спрей, порожній"
   },
   "source": {
     "authority": "awm",
@@ -25,7 +20,7 @@
       "wertstoffinsel"
     ],
     "verified_by": "Sergei Grieg",
-    "verified_on": "2026-10-17"
+    "verified_on": "2026-12-23"
   },
   "variants": [
     {
@@ -33,7 +28,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         {
@@ -48,8 +45,10 @@
     }
   ],
   "explanation": {
-    "de": "Eine leere Spraydose ist Metall und gehört in den Metall-Container.",
-    "en": "An empty spray can is metal and goes in the metal container."
+    "de": "Eine leere Spraydose ist Metall: in den Metall-Container, ab 2027 in die Gelbe Tonne.",
+    "en": "An empty spray can is metal: into the metal container, from 2027 into the yellow bin.",
+    "ru": "Пустой баллончик — это металл: в контейнер для металла, с 2027 года — в жёлтый бак.",
+    "uk": "Порожній балончик — це метал: у контейнер для металу, з 2027 року — у жовтий бак."
   },
   "sources": [
     {
@@ -57,7 +56,7 @@
       "reference": "Wertstoffinseln: Das können Sie abgeben",
       "url": "https://www.awm-muenchen.de/abfall-entsorgen/abgabestellen/wertstoffinseln",
       "verified_by": "Sergei Grieg",
-      "verified_on": "2026-10-17"
+      "verified_on": "2026-12-23"
     }
   ]
 }

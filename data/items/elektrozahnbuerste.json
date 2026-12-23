@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "elektrische Zahnbürste",
   "_awm_tip": null,
@@ -20,7 +13,9 @@
   ],
   "labels": {
     "de": "Elektrische Zahnbürste",
-    "en": "Electric toothbrush"
+    "en": "Electric toothbrush",
+    "ru": "Электрическая зубная щётка",
+    "uk": "Електрична зубна щітка"
   },
   "source": {
     "authority": "awm",
@@ -39,7 +34,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektro_ruecknahme",
@@ -49,7 +46,9 @@
   ],
   "explanation": {
     "de": "Mit Akku und Motor ist sie ein Elektrogerät – anders als die normale Zahnbürste, die in den Restmüll darf.",
-    "en": "With a battery and a motor it is an electrical device – unlike an ordinary toothbrush, which may go in the residual bin."
+    "en": "With a battery and a motor it is an electrical device – unlike an ordinary toothbrush, which may go in the residual bin.",
+    "ru": "С аккумулятором и мотором это электроприбор — в отличие от обычной зубной щётки, которую можно в остаточные отходы.",
+    "uk": "З акумулятором і мотором це електроприлад — на відміну від звичайної зубної щітки, яку можна в залишкові відходи."
   },
   "sources": [
     {

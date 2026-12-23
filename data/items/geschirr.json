@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Geschirr, Porzellan",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Kaputter Teller",
-    "en": "Broken plate"
+    "en": "Broken plate",
+    "ru": "Разбитая тарелка",
+    "uk": "Розбита тарілка"
   },
   "source": {
     "authority": "awm",
@@ -37,7 +32,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -46,6 +43,8 @@
   ],
   "explanation": {
     "de": "Porzellan und Keramik gehören nicht ins Altglas, sondern in den Restmüll.",
-    "en": "Porcelain and ceramics do not go in the glass container but in the residual bin."
+    "en": "Porcelain and ceramics do not go in the glass container but in the residual bin.",
+    "ru": "Фарфор и керамика идут не в стекло, а в остаточные отходы.",
+    "uk": "Порцеляна й кераміка йдуть не в скло, а в залишкові відходи."
   }
 }

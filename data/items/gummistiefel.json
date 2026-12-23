@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Gummihandschuhe, Gummistiefel",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Gummistiefel",
-    "en": "Rubber boots"
+    "en": "Rubber boots",
+    "ru": "Резиновые сапоги",
+    "uk": "Гумові чоботи"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,7 +41,9 @@
   ],
   "explanation": {
     "de": "Schuhe ja, Gummistiefel nein: Die dürfen nicht in den Altkleidercontainer und gehören in den Restmüll.",
-    "en": "Shoes yes, rubber boots no: they are not allowed in the textile container and go in the residual bin."
+    "en": "Shoes yes, rubber boots no: they are not allowed in the textile container and go in the residual bin.",
+    "ru": "Обувь — да, резиновые сапоги — нет: в контейнер для подержанной одежды их нельзя, они идут в остаточные отходы.",
+    "uk": "Взуття — так, гумові чоботи — ні: у контейнер для вживаного одягу їх не можна, вони йдуть у залишкові відходи."
   },
   "sources": [
     {

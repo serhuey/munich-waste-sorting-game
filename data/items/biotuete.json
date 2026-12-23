@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Biotüte, Bioplastik",
   "_awm_tip": "Nicht in die Biotonne: Braucht viel zu lange zum Verrotten!",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Biomüllbeutel aus Bioplastik",
-    "en": "Bioplastic compost bag"
+    "en": "Bioplastic compost bag",
+    "ru": "Пакет для биоотходов из биопластика",
+    "uk": "Пакет для біовідходів із біопластику"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Er heißt „Bio“, gehört aber nicht in die Biotonne: Bioplastik verrottet viel zu langsam. Er gehört in den Restmüll.",
-    "en": "It says ‘bio’ but does not go in the organic bin: bioplastic takes far too long to rot. It goes in the residual bin."
+    "en": "It says ‘bio’ but does not go in the organic bin: bioplastic takes far too long to rot. It goes in the residual bin.",
+    "ru": "Он называется «био», но в биоотходы ему нельзя: биопластик разлагается слишком медленно. Его место — в остаточных отходах.",
+    "uk": "Він називається «біо», але в біовідходи йому не можна: біопластик розкладається надто повільно. Його місце — у залишкових відходах."
   }
 }

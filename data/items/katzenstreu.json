@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Katzenstreu",
   "_awm_tip": null,
@@ -19,7 +12,9 @@
   ],
   "labels": {
     "de": "Katzenstreu",
-    "en": "Cat litter"
+    "en": "Cat litter",
+    "ru": "Наполнитель для кошачьего туалета",
+    "uk": "Наповнювач для котячого туалету"
   },
   "source": {
     "authority": "awm",
@@ -37,7 +32,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -46,6 +43,8 @@
   ],
   "explanation": {
     "de": "Benutzte Katzenstreu gehört in den Restmüll, nicht in die Biotonne. In die Toilette darf sie auch nicht – auch wenn das erstaunlich viele trotzdem machen.",
-    "en": "Used cat litter goes in the residual bin, not the organic bin. It mustn’t be flushed either – even though a surprising number of people do it."
+    "en": "Used cat litter goes in the residual bin, not the organic bin. It mustn’t be flushed either – even though a surprising number of people do it.",
+    "ru": "Использованный наполнитель идёт в остаточные отходы, а не в биоотходы. В унитаз его тоже нельзя, хотя так делают на удивление многие.",
+    "uk": "Використаний наповнювач іде в залишкові відходи, а не в біовідходи. В унітаз його теж не можна, хоча так робить на диво багато людей."
   }
 }

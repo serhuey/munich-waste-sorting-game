@@ -3,7 +3,7 @@
   "id": "_example",
   "tier": 1,
   "attrs": ["examine"],
-  "labels": { "de": "Beispiel", "en": "Example" },
+  "labels": { "de": "Beispiel", "en": "Example", "ru": "Пример", "uk": "Приклад" },
   "source": {
     "authority": "awm",
     "key": "kassenzettel-kassenbon",
@@ -16,18 +16,22 @@
     {
       "id": "thermo",
       "kind": "simple",
-      "labels": { "de": "weiß, Thermopapier", "en": "white, thermal paper" },
+      "labels": { "de": "weiß, Thermopapier", "en": "white, thermal paper",
+                  "ru": "белая термобумага", "uk": "білий термопапір" },
       "destinations": ["restmuell"]
     },
     {
       "id": "blau",
       "kind": "simple",
-      "labels": { "de": "blau bedruckt", "en": "printed blue" },
+      "labels": { "de": "blau bedruckt", "en": "printed blue",
+                  "ru": "с голубой печатью", "uk": "з блакитним друком" },
       "destinations": ["papier"]
     }
   ],
   "explanation": {
     "de": "Beispieltext.",
-    "en": "Example text."
+    "en": "Example text.",
+    "ru": "Текст примера.",
+    "uk": "Текст прикладу."
   }
 }

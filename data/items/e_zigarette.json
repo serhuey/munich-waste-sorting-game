@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "E-Zigarette, Vape",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   "attrs": [],
   "labels": {
     "de": "E-Zigarette",
-    "en": "E-cigarette"
+    "en": "E-cigarette",
+    "ru": "Электронная сигарета",
+    "uk": "Електронна сигарета"
   },
   "source": {
     "authority": "awm",
@@ -36,7 +31,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektro_ruecknahme",
@@ -46,7 +43,9 @@
   ],
   "explanation": {
     "de": "Eine E-Zigarette hat einen Akku und Elektronik – Elektroschrott, nie Restmüll.",
-    "en": "An e-cigarette has a battery and electronics – e-waste, never residual waste."
+    "en": "An e-cigarette has a battery and electronics – e-waste, never residual waste.",
+    "ru": "В электронной сигарете есть аккумулятор и электроника. Это электроприбор, а не остаточные отходы.",
+    "uk": "В електронній сигареті є акумулятор і електроніка. Це електроприлад, а не залишкові відходи."
   },
   "sources": [
     {

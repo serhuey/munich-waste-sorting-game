@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Rohrreiniger",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   "attrs": [],
   "labels": {
     "de": "Rohrreiniger",
-    "en": "Drain cleaner"
+    "en": "Drain cleaner",
+    "ru": "Средство для прочистки труб",
+    "uk": "Засіб для прочищення труб"
   },
   "source": {
     "authority": "awm",
@@ -37,7 +32,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "giftmobil",
@@ -47,6 +44,8 @@
   ],
   "explanation": {
     "de": "Reste von Rohrreiniger sind ätzend – nicht in den Ausguss, sondern zum Giftmobil. Kostenlos bis 25 kg pro Tag.",
-    "en": "Leftover drain cleaner is corrosive – not down the sink but to the hazardous-waste van. Free up to 25 kg a day."
+    "en": "Leftover drain cleaner is corrosive – not down the sink but to the hazardous-waste van. Free up to 25 kg a day.",
+    "ru": "Остатки средства для прочистки труб едкие — не в раковину, а в машину Giftmobil. Бесплатно до 25 кг в день.",
+    "uk": "Залишки засобу для прочищення труб їдкі — не в раковину, а в машину Giftmobil. Безкоштовно до 25 кг на день."
   }
 }

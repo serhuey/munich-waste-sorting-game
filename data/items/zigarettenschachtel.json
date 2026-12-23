@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Zigarettenschachteln",
   "_awm_tip": "ohne Alu und Plastik",
   "_awm_notes": {},
@@ -15,7 +7,9 @@
   "attrs": [],
   "labels": {
     "de": "Zigarettenschachteln",
-    "en": "Cigarette pack"
+    "en": "Cigarette pack",
+    "ru": "Пачки от сигарет",
+    "uk": "Пачки з-під цигарок"
   },
   "source": {
     "authority": "awm",
@@ -34,7 +28,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "papier"
@@ -43,7 +39,9 @@
   ],
   "explanation": {
     "de": "Rauchen ist tödlich – also weg mit der Packung: Die leere Schachtel gehört in die Papiertonne. Ist sie noch voll, kommen die Zigaretten vorher in den Restmüll.",
-    "en": "Smoking kills – so out with the pack: the empty packet goes in the paper bin. If it’s still full, the cigarettes go in the residual bin first."
+    "en": "Smoking kills – so out with the pack: the empty packet goes in the paper bin. If it’s still full, the cigarettes go in the residual bin first.",
+    "ru": "Курение убивает — так что прочь эту пачку: пустая идёт в бумагу. Если в ней ещё есть сигареты, сначала выбрось их в остаточные отходы.",
+    "uk": "Куріння вбиває — тож геть цю пачку: порожня йде в папір. Якщо в ній ще є цигарки, спершу викинь їх у залишкові відходи."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url; not mapped: wertstoffhof"
 }

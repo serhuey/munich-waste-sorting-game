@@ -23,7 +23,7 @@ import argparse, datetime, json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
-LANGS = ("de", "en")
+REFERENCE = "de"   # every other language is translated from it
 ATTRS = {"borderline", "examine", "separable"}
 # awm  — an Abfalllexikon entry, checked against the snapshot;
 # page — a separate AWM page that the lexicon does not have (for example, the
@@ -37,6 +37,18 @@ ID = re.compile(r"^[a-z0-9][a-z0-9_]*$")
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def languages(repo):
+    """The languages of the game: one per file in data/i18n/, German first.
+
+    The interface and the content take their languages from the same place. If the
+    list were written here as well, a new interface file would give a menu in the
+    new language over objects in German, and the build would call that clean.
+    """
+    d = os.path.join(repo, "data", "i18n")
+    found = {f[:-5] for f in os.listdir(d) if f.endswith(".json")} if os.path.isdir(d) else set()
+    return (REFERENCE,) + tuple(sorted(found - {REFERENCE}))
 
 
 def iso(value):
@@ -118,9 +130,10 @@ def load_i18n(repo):
     """Interface strings: data/i18n/<language>.json. -> (language dictionary, fatal errors)
 
     The reference is German: it is written first and it is longer. A third language
-    is added as one file, with no code change (R21), but only complete: a key
-    missing from one of the files is a screen where the player would see an id
-    instead of a word, and the build does not let it through.
+    is added with no code change (R21), but only complete: a key missing from one of
+    the files is a screen where the player would see an id instead of a word, and
+    the build does not let it through. The file also makes the language required of
+    the content — see languages().
     """
     d = os.path.join(repo, "data", "i18n")
     if not os.path.isdir(d):
@@ -248,10 +261,11 @@ def check_window(w, where, problems):
         problems.append("%s: from %s is not before until %s" % (where, f, u))
 
 
-def load_finale(repo, langs=LANGS):
+def load_finale(repo, langs=None):
     """The tree (R7). A route is its own dimension of the data: each has either a
     window of dates, or all year, or a mark that it is not allowed. The finale must
     be playable all year — so at least one route is open all year."""
+    langs = langs or languages(repo)
     path = os.path.join(repo, "data", "finale", "christbaum.json")
     if not os.path.exists(path):
         return None, []
@@ -291,7 +305,8 @@ def load_finale(repo, langs=LANGS):
     return data, problems
 
 
-def load_notices(repo, date, langs=LANGS):
+def load_notices(repo, date, langs=None):
+    langs = langs or languages(repo)
     path = os.path.join(repo, "data", "notices.json")
     if not os.path.exists(path):
         return None, []
@@ -363,7 +378,7 @@ def check_optional_text_map(value, where, problems, langs):
     """An optional text: empty is fine, but once started, fill it in every language.
 
     An empty object counts as absent: the form and the drafts create
-    {"de": "", "en": ""} up front, and holding such a text to account would
+    one with every language empty up front, and holding such a text to account would
     demand filling in what was decided to be left empty.
     """
     if value is None:
@@ -484,7 +499,7 @@ def reachable_containers(places, tier, date):
     return out
 
 
-def check_item(raw, stem, containers, snapshot_index, date, today, langs=LANGS,
+def check_item(raw, stem, containers, snapshot_index, date, today, langs,
                require_signature=True, places=None):
     problems = []
     item_id = raw.get("id")
@@ -556,8 +571,9 @@ def check_item(raw, stem, containers, snapshot_index, date, today, langs=LANGS,
     return problems
 
 
-def build(repo, date, today=None, langs=LANGS, fixtures=False):
+def build(repo, date, today=None, fixtures=False):
     today = today or datetime.date.today()
+    langs = languages(repo)
     report = {"included": [], "excluded": [], "warnings": [], "fatal": []}
 
     places, containers, fatal = load_places(repo)
@@ -570,6 +586,12 @@ def build(repo, date, today=None, langs=LANGS, fixtures=False):
                 "open _source.url, check it and fill in _source.confirmed_by")
     except (OSError, ValueError):
         pass
+    # Places and containers are on screen for the whole game: a missing name is
+    # not one object less but a bin without a label, so it stops the build.
+    for p in places or []:
+        check_text_map(p.get("labels"), "place %s" % p.get("id"), report["fatal"], langs)
+        for c in p.get("containers") or []:
+            check_text_map(c.get("labels"), "container %s" % c.get("id"), report["fatal"], langs)
     snap_path, snapshot = newest_snapshot(repo)
     if snapshot is None:
         report["fatal"].append("no lexicon snapshot in data/verified/ — "

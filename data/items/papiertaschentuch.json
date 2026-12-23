@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Papiertaschentuch",
   "_awm_tip": null,
   "_awm_notes": {},
@@ -15,7 +7,9 @@
   "attrs": [],
   "labels": {
     "de": "Papiertaschentuch",
-    "en": "Paper handkerchief"
+    "en": "Paper handkerchief",
+    "ru": "Бумажный платочек",
+    "uk": "Паперова хустинка"
   },
   "source": {
     "authority": "awm",
@@ -33,7 +27,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -42,7 +38,9 @@
   ],
   "explanation": {
     "de": "War es noch neu? Schade – trotzdem gehört es in den Restmüll, nicht in die Papiertonne.",
-    "en": "Was it still new? Shame – it still goes in the residual bin, not the paper bin."
+    "en": "Was it still new? Shame – it still goes in the residual bin, not the paper bin.",
+    "ru": "Он был ещё чистый? Жаль, но всё равно его место в остаточных отходах, а не в бумаге.",
+    "uk": "Вона була ще чиста? Шкода, але все одно її місце в залишкових відходах, а не в папері."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url"
 }

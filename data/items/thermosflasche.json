@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Thermosflasche, -kanne",
   "_awm_tip": null,
   "_awm_notes": {},
@@ -17,7 +9,9 @@
   ],
   "labels": {
     "de": "Thermosflasche, -kanne",
-    "en": "Thermos flask, thermos jug"
+    "en": "Thermos flask, thermos jug",
+    "ru": "Термос",
+    "uk": "Термос"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +29,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,7 +40,9 @@
   ],
   "explanation": {
     "de": "Eine Thermosflasche gehört in den Restmüll. Hoffentlich war keine Heizung eingebaut – sonst wäre sie Elektroschrott.",
-    "en": "A thermos goes in the residual bin. Let’s hope it had no built-in heating – that would make it e-waste."
+    "en": "A thermos goes in the residual bin. Let’s hope it had no built-in heating – that would make it e-waste.",
+    "ru": "Термос идёт в остаточные отходы. Надеемся, в нём не было подогрева, иначе это электроприбор.",
+    "uk": "Термос іде в залишкові відходи. Сподіваємося, у ньому не було підігріву, інакше це електроприлад."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url"
 }

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Bügeleisen",
   "_awm_tip": null,
@@ -19,7 +12,9 @@
   "attrs": [],
   "labels": {
     "de": "Bügeleisen",
-    "en": "Iron"
+    "en": "Iron",
+    "ru": "Утюг",
+    "uk": "Праска"
   },
   "source": {
     "authority": "awm",
@@ -40,7 +35,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektroschrott"
@@ -49,6 +46,8 @@
   ],
   "explanation": {
     "de": "Ein Bügeleisen ist Elektroschrott – nicht in den Restmüll.",
-    "en": "An iron is e-waste – not for the residual bin."
+    "en": "An iron is e-waste – not for the residual bin.",
+    "ru": "Утюг — это электроприбор, в остаточные отходы его нельзя.",
+    "uk": "Праска — це електроприлад, у залишкові відходи її не можна."
   }
 }

@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Brot, Backwaren",
   "_awm_tip": "\"altes\" Brot schmeckt wieder lecker, wenn man es toastet/grillt",
   "_awm_notes": {},
@@ -15,7 +7,9 @@
   "attrs": [],
   "labels": {
     "de": "Brot, Backwaren",
-    "en": "Bread, baked goods"
+    "en": "Bread, baked goods",
+    "ru": "Хлеб, выпечка",
+    "uk": "Хліб, випічка"
   },
   "source": {
     "authority": "awm",
@@ -33,7 +27,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "bio"
@@ -42,7 +38,9 @@
   ],
   "explanation": {
     "de": "Brot wirft man nicht weg – so haben wir es gelernt. Aber gegen Schimmel ist nichts zu machen: ab in die Biotonne.",
-    "en": "We were taught never to throw bread away. But once it’s mouldy, there’s nothing for it: into the organic bin."
+    "en": "We were taught never to throw bread away. But once it’s mouldy, there’s nothing for it: into the organic bin.",
+    "ru": "Хлеб не выбрасывают — так нас учили. Но с плесенью ничего не поделаешь: в биоотходы.",
+    "uk": "Хліб не викидають — так нас учили. Але з пліснявою нічого не вдієш: у біовідходи."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url"
 }

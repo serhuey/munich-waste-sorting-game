@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Elektro-/Elektronikschrott",
   "_awm_tip": null,
@@ -21,7 +14,9 @@
   ],
   "labels": {
     "de": "Fernbedienung",
-    "en": "Remote control"
+    "en": "Remote control",
+    "ru": "Пульт от телевизора",
+    "uk": "Пульт від телевізора"
   },
   "source": {
     "authority": "awm",
@@ -42,14 +37,18 @@
       "kind": "composite",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "parts": [
         {
           "id": "batterien",
           "labels": {
             "de": "Batterien",
-            "en": "Batteries"
+            "en": "Batteries",
+            "ru": "Батарейки",
+            "uk": "Батарейки"
           },
           "destinations": [
             "batteriebox",
@@ -58,14 +57,18 @@
           ],
           "explanation": {
             "de": "Batterien kommen vorher heraus und in die Sammelbox.",
-            "en": "The batteries come out first and go in the collection box."
+            "en": "The batteries come out first and go in the collection box.",
+            "ru": "Батарейки сначала вынь — им место в ящике для сбора.",
+            "uk": "Батарейки спершу вийми — їм місце у скриньці для збору."
           }
         },
         {
           "id": "geraet",
           "labels": {
             "de": "Gerät",
-            "en": "Device"
+            "en": "Device",
+            "ru": "Сам пульт",
+            "uk": "Сам пульт"
           },
           "destinations": [
             "elektro_ruecknahme",
@@ -73,7 +76,9 @@
           ],
           "explanation": {
             "de": "Das leere Gerät ist Elektroschrott. Es ist kleiner als 25 cm, also nimmt es auch der Elektrohandel zurück.",
-            "en": "The empty device is e-waste. It is under 25 cm, so electronics shops take it back too."
+            "en": "The empty device is e-waste. It is under 25 cm, so electronics shops take it back too.",
+            "ru": "Пульт без батареек — это электроприбор. Он меньше 25 см, поэтому его примет и магазин электроники.",
+            "uk": "Пульт без батарейок — це електроприлад. Він менший за 25 см, тому його прийме й магазин електроніки."
           }
         }
       ]
@@ -81,7 +86,9 @@
   ],
   "explanation": {
     "de": "Batterien, die sich herausnehmen lassen, nimmst du vor der Abgabe heraus: Gerät und Batterie gehen getrennte Wege.",
-    "en": "Batteries that can be removed come out before you hand the device in: device and battery go separate ways."
+    "en": "Batteries that can be removed come out before you hand the device in: device and battery go separate ways.",
+    "ru": "Батарейки, которые вынимаются, перед сдачей вынь: у прибора и батареек разные пути.",
+    "uk": "Батарейки, які виймаються, перед здаванням вийми: у приладу й батарейок різні шляхи."
   },
   "sources": [
     {

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Einweg-Besteck",
   "_awm_tip": "auch kompostierbares, verrottet zu langsam in der Kompostieranlage",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Einwegbesteck",
-    "en": "Disposable cutlery"
+    "en": "Disposable cutlery",
+    "ru": "Одноразовые приборы",
+    "uk": "Одноразові прибори"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Einwegbesteck ist keine Verpackung und gehört in den Restmüll – auch „kompostierbares“, weil es in der Anlage zu langsam verrottet.",
-    "en": "Disposable cutlery is not packaging and goes in the residual bin – even ‘compostable’ cutlery, which rots too slowly in the plant."
+    "en": "Disposable cutlery is not packaging and goes in the residual bin – even ‘compostable’ cutlery, which rots too slowly in the plant.",
+    "ru": "Одноразовые вилки и ложки — не упаковка, их место в остаточных отходах. «Компостируемые» тоже: на заводе они разлагаются слишком медленно.",
+    "uk": "Одноразові виделки й ложки — не упаковка, їхнє місце в залишкових відходах. «Компостовні» теж: на заводі вони розкладаються надто повільно."
   }
 }

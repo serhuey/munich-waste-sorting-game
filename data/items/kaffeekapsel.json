@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Kaffeekapseln",
   "_awm_tip": "Wieverwendbare Kaffeekapseln reduzieren die Abfallmenge",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Kaffeekapsel",
-    "en": "Coffee capsule"
+    "en": "Coffee capsule",
+    "ru": "Кофейная капсула",
+    "uk": "Кавова капсула"
   },
   "source": {
     "authority": "awm",
@@ -27,7 +22,7 @@
       "wertstoffinsel"
     ],
     "verified_by": "Sergei Grieg",
-    "verified_on": "2026-10-17"
+    "verified_on": "2026-12-23"
   },
   "variants": [
     {
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "Aluminium",
-        "en": "Aluminium"
+        "en": "Aluminium",
+        "ru": "Алюминий",
+        "uk": "Алюміній"
       },
       "destinations": [
         {
@@ -48,8 +45,10 @@
         }
       ],
       "explanation": {
-        "de": "Aluminium ist Metall – ab in den Metall-Container.",
-        "en": "Aluminium is metal – into the metal container."
+        "de": "Aluminium ist Metall: in den Metall-Container, ab 2027 in die Gelbe Tonne.",
+        "en": "Aluminium is metal: into the metal container, from 2027 into the yellow bin.",
+        "ru": "Алюминий — это металл: в контейнер для металла, с 2027 года — в жёлтый бак.",
+        "uk": "Алюміній — це метал: у контейнер для металу, з 2027 року — у жовтий бак."
       }
     },
     {
@@ -57,7 +56,9 @@
       "kind": "simple",
       "labels": {
         "de": "Kunststoff",
-        "en": "Plastic"
+        "en": "Plastic",
+        "ru": "Пластик",
+        "uk": "Пластик"
       },
       "destinations": [
         {
@@ -70,14 +71,18 @@
         }
       ],
       "explanation": {
-        "de": "Kunststoffkapseln kommen in den Kunststoff-Container.",
-        "en": "Plastic capsules go in the plastic container."
+        "de": "Kunststoffkapseln kommen in den Kunststoff-Container, ab 2027 in die Gelbe Tonne.",
+        "en": "Plastic capsules go in the plastic container, from 2027 in the yellow bin.",
+        "ru": "Пластиковые капсулы идут в контейнер для пластиковой упаковки, с 2027 года — в жёлтый бак.",
+        "uk": "Пластикові капсули йдуть у контейнер для пластикової упаковки, з 2027 року — у жовтий бак."
       }
     }
   ],
   "explanation": {
     "de": "Das Material der Kapsel entscheidet über den Container. Ab 2027 kommen beide in die Gelbe Tonne.",
-    "en": "The capsule's material decides the container. From 2027 both go in the yellow bin."
+    "en": "The capsule's material decides the container. From 2027 both go in the yellow bin.",
+    "ru": "Контейнер зависит от материала капсулы. С 2027 года и те и другие идут в жёлтый бак.",
+    "uk": "Контейнер залежить від матеріалу капсули. З 2027 року і ті, і ті йдуть у жовтий бак."
   },
   "sources": [
     {
@@ -85,7 +90,7 @@
       "reference": "Wertstoffinseln: Das können Sie abgeben",
       "url": "https://www.awm-muenchen.de/abfall-entsorgen/abgabestellen/wertstoffinseln",
       "verified_by": "Sergei Grieg",
-      "verified_on": "2026-10-17"
+      "verified_on": "2026-12-23"
     }
   ]
 }

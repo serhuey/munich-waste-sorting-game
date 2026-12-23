@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Elektrokabel, Ladekabel",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   "attrs": [],
   "labels": {
     "de": "Ladekabel",
-    "en": "Charging cable"
+    "en": "Charging cable",
+    "ru": "Зарядный кабель",
+    "uk": "Зарядний кабель"
   },
   "source": {
     "authority": "awm",
@@ -37,7 +32,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektro_ruecknahme",
@@ -47,7 +44,9 @@
   ],
   "explanation": {
     "de": "Kabel enthalten Kupfer und gehören nicht in den Restmüll. Geräte bis 25 cm nimmt jeder Laden mit mehr als 400 m² Elektro-Verkaufsfläche zurück – ohne dass du etwas Neues kaufst.",
-    "en": "Cables contain copper and do not belong in the residual bin. Any shop with more than 400 m² of electronics floor space takes back devices up to 25 cm – no purchase needed."
+    "en": "Cables contain copper and do not belong in the residual bin. Any shop with more than 400 m² of electronics floor space takes back devices up to 25 cm – no purchase needed.",
+    "ru": "В кабелях есть медь, в остаточные отходы их нельзя. Приборы до 25 см принимает любой магазин, где под электротовары отведено больше 400 м², — и покупать ничего не нужно.",
+    "uk": "У кабелях є мідь, у залишкові відходи їх не можна. Прилади до 25 см приймає будь-який магазин, де під електротовари відведено понад 400 м², — і купувати нічого не потрібно."
   },
   "sources": [
     {

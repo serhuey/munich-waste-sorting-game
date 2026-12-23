@@ -21,9 +21,10 @@ sees today. Then, by hand:
    container ids from `data/places.json` — not AWM's routes. AWM offers a
    Wertstoffhof for almost everything; the game names the container a person
    actually walks to.
-3. **Write `explanation` in German and English.** The reason, not the rule. When
-   several destinations are correct, say so — the game shows the others even
-   after a correct answer (R8).
+3. **Write `explanation` in every language of the game** (one per file in
+   `data/i18n/`). German first: the others are translated from it. The reason, not
+   the rule. When several destinations are correct, say so — the game shows the
+   others even after a correct answer (R8).
 
    There are three places a reason can live, and they answer different
    questions. The item's is required and says what the whole thing teaches —
@@ -32,7 +33,8 @@ sees today. Then, by hand:
    composite item may carry one too, saying why that piece goes where it goes.
    The game shows whichever exist, from the most specific to the most general.
    Only the item's is mandatory; write the others when the object earns them.
-4. **Fill `labels.en`**, and the variant labels if there is more than one.
+4. **Fill `labels` in the other languages**, and the variant labels if there is
+   more than one.
 5. **Sign it:** `verified_by` and `verified_on`.
 
 ```bash
@@ -90,16 +92,17 @@ implementing EU regulations, and their old addresses on gesetze-im-internet.de
 return 404 (checked 14 October 2026): the Batteriegesetz by the
 Batterierecht-Durchführungsgesetz — retailer take-back is now **BattDG § 14** —
 and the Verpackungsgesetz by the Verpackungsrecht-Durchführungsgesetz — the
-deposit on single-use drinks packaging is now **VerpackDG § 46**. New drafts cite
-the new norms. Signed items that still cite `VerpackG § 31` need a person to
-re-read the new paragraph and re-sign; the build cannot see a dead link.
+deposit on single-use drinks packaging is now **VerpackDG § 46**. Every signed
+item cites the new norms (checked 11 November 2026), and so do new drafts. If a
+norm is replaced again, a person has to re-read the new paragraph and re-sign;
+the build cannot see a dead link.
 
 ## Everything else that needs a signature
 
 `tools/verify_ui.py` lists drafts on the left and, under **Other**, the
 signatures that are not drafts: the composition of places in
-`data/places.json`, items already in the game that gained an unsigned source,
-the finale and the 2027 notice. Each shows what the signature confirms, links
+`data/places.json`, items already in the game that gained an unsigned source or
+whose text changed after the signature, the finale and the 2027 notice. Each shows what the signature confirms, links
 the source and writes the name and date into the same fields the build checks.
 
 ## Drafts written by machine
@@ -111,11 +114,22 @@ says, and it is wrong in the way any draft can be wrong: nobody has read the pag
 on its behalf. Treat it exactly like a draft you created yourself — open the
 source, check every destination and sentence, then sign. Where a person had
 already signed a source and the machine added to the draft afterwards, the draft
-says so in `_changed_after_signature`.
+says so in `_changed_after_signature`. The same note marks a signed item in the
+game whose text was changed later. It does not take the item out of the build,
+but the form lists it until it is signed again; signing removes the note.
 
 The finale (`data/finale/christbaum.json`) and the 2027 notice
 (`data/notices.json`) follow the same rule: unsigned, they appear only in a
 `--fixtures` build.
+
+### The tree, every December
+
+AWM publishes the new dates in December on its
+[collection page](https://www.awm-muenchen.de/abfall-entsorgen/abgabestellen/christbaumentsorgung)
+and on the poster linked there. Change `season`, `scenes` and the `windows` in
+the finale file (`until` is the day after the last one). Do not take dates from
+the city's page: it prints no year, and in December 2026 it still showed those
+of the year before. The weekdays give it away — a school day on a Saturday.
 
 ## When AWM changes something
 

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Fernseher, Flachbildschirm, Monitor",
   "_awm_tip": null,
@@ -19,7 +12,9 @@
   "attrs": [],
   "labels": {
     "de": "Fernseher",
-    "en": "Television"
+    "en": "Television",
+    "ru": "Телевизор",
+    "uk": "Телевізор"
   },
   "source": {
     "authority": "awm",
@@ -40,7 +35,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektroschrott"
@@ -49,6 +46,8 @@
   ],
   "explanation": {
     "de": "Bildschirme enthalten Quecksilber, Blei und Cadmium. Deshalb gehören sie zum Elektroschrott.",
-    "en": "Screens contain mercury, lead and cadmium. That’s why they belong with the e-waste."
+    "en": "Screens contain mercury, lead and cadmium. That’s why they belong with the e-waste.",
+    "ru": "В экранах есть ртуть, свинец и кадмий. Поэтому их сдают к электроприборам.",
+    "uk": "В екранах є ртуть, свинець і кадмій. Тому їх здають до електроприладів."
   }
 }

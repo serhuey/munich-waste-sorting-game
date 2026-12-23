@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Briefumschläge, Kuverts",
   "_awm_tip": "Das Sichtfenster muss nicht entfernt werden",
@@ -15,7 +8,9 @@
   "attrs": [],
   "labels": {
     "de": "Briefumschlag mit Fenster",
-    "en": "Window envelope"
+    "en": "Window envelope",
+    "ru": "Конверт с окошком",
+    "uk": "Конверт із віконцем"
   },
   "source": {
     "authority": "awm",
@@ -34,7 +29,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "papier"
@@ -43,6 +40,8 @@
   ],
   "explanation": {
     "de": "Briefumschläge gehören ins Altpapier. Das Sichtfenster musst du nicht herauslösen.",
-    "en": "Envelopes go in the paper bin. You do not have to remove the window."
+    "en": "Envelopes go in the paper bin. You do not have to remove the window.",
+    "ru": "Конверты идут в бумагу. Окошко вырезать не нужно.",
+    "uk": "Конверти йдуть у папір. Віконце вирізати не потрібно."
   }
 }

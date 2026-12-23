@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Leuchtstoffröhren, Neonröhren, UV-Röhren",
   "_awm_tip": null,
@@ -20,7 +13,9 @@
   ],
   "labels": {
     "de": "Energiesparlampe",
-    "en": "Energy-saving bulb"
+    "en": "Energy-saving bulb",
+    "ru": "Энергосберегающая лампа",
+    "uk": "Енергоощадна лампа"
   },
   "source": {
     "authority": "awm",
@@ -40,7 +35,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektroschrott",
@@ -51,7 +48,9 @@
   ],
   "explanation": {
     "de": "Energiesparlampen enthalten Quecksilber: weder Restmüll noch Altglas. Trotzdem sind sie kein Fall für die Problemstoffannahme – rechtlich sind sie Elektro-Altgeräte und kommen am Wertstoffhof zu den Elektrogeräten. Auch das Giftmobil und der Handel nehmen sie an.",
-    "en": "Energy-saving bulbs contain mercury: neither residual waste nor bottle glass. Still, they are not for the hazardous-waste desk – legally they are old electrical equipment and go with the electrical devices at the recycling centre. The van and shops take them too."
+    "en": "Energy-saving bulbs contain mercury: neither residual waste nor bottle glass. Still, they are not for the hazardous-waste desk – legally they are old electrical equipment and go with the electrical devices at the recycling centre. The van and shops take them too.",
+    "ru": "В энергосберегающих лампах есть ртуть: им не место ни в остаточных отходах, ни в стекле. Но и в пункт приёма опасных отходов их не несут: по закону это старые электроприборы, и в пункте приёма (Wertstoffhof) они идут к электроприборам. Их принимают также машина Giftmobil и магазины.",
+    "uk": "В енергоощадних лампах є ртуть: їм не місце ні в залишкових відходах, ні в склі. Але й у пункт приймання небезпечних відходів їх не несуть: за законом це старі електроприлади, і в пункті приймання (Wertstoffhof) вони йдуть до електроприладів. Їх приймають також машина Giftmobil і магазини."
   },
   "sources": [
     {

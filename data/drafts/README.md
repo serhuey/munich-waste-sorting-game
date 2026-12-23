@@ -60,7 +60,7 @@ was filled in by machine from the snapshot and is there only to save you a searc
 underscore (`_todo`, `_awm_tip`, `_awm_notes`) is a hint for you; there is no need
 to edit it, and it never reaches the game.
 
-1. `labels.en` — the object's English name.
+1. `labels` — the object's name in the other languages: `en`, `ru`, `uk`.
 2. `variants[0].labels` — what the variant is called. If there is one obvious
    variant, write the same as the name, or a short qualifier.
 3. `variants[0].destinations` — **where the object goes in the game**. These are
@@ -72,7 +72,8 @@ to edit it, and it never reaches the game.
    `giftmobil`, `problemstoffannahme`.
    If several places are right, list them all: the game accepts any of them and
    names the others.
-4. `explanation.de` and `explanation.en` — why. One or two sentences.
+4. `explanation` — why, in every language: `de`, `en`, `ru`, `uk`. One or two
+   sentences.
    This is the **object's general explanation**: what matters here at all and, if
    there are several variants, how they differ. A variant and a part have
    explanation fields of their own — optional. Fill them in when the “why here”
@@ -80,7 +81,7 @@ to edit it, and it never reaches the game.
    go for different reasons, and one sentence does not explain both. The game
    shows everything there is, from the specific to the general.
    If you would rather not write German, write a note in any language in the
-   `_note` field, and Claude writes the German and English text.
+   `_note` field, and Claude writes the texts in all four.
 5. `source.verified_by` — your name, `source.verified_on` — today's date in the
    form `2026-08-24`.
 
@@ -175,8 +176,8 @@ not waste. Such a draft is created separately and cites the law:
 
 ```bash
 python3 tools/drafts.py new-law --id pfandflasche_einweg --tier 2 \
-  --term "Einwegflasche mit Pfand (PET)" --reference "VerpackG § 31" \
-  --url "https://www.gesetze-im-internet.de/verpackg/__31.html"
+  --term "Einwegflasche mit Pfand (PET)" --reference "VerpackDG § 46" \
+  --url "https://www.gesetze-im-internet.de/verpackdg/__46.html"
 ```
 
 ## A new draft from the lexicon
@@ -184,7 +185,7 @@ python3 tools/drafts.py new-law --id pfandflasche_einweg --tier 2 \
 ```bash
 python3 tools/drafts.py new zeitung-zeitschrift-illustrierte --tier 1 --id zeitung
 python3 tools/drafts.py new batterien-knopfzellen --tier 2 --id batterien \
-  --law "BattG § 9" --law-url "https://www.gesetze-im-internet.de/battg/__9.html"
+  --law "BattDG § 14" --law-url "https://www.gesetze-im-internet.de/battdg/__14.html"
 ```
 
 The key is the `key` field in the `data/verified/lexikon-*.json` snapshot. Get the

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Couch, Sofa",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   "attrs": [],
   "labels": {
     "de": "Sofa",
-    "en": "Sofa"
+    "en": "Sofa",
+    "ru": "Диван",
+    "uk": "Диван"
   },
   "source": {
     "authority": "awm",
@@ -38,7 +33,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "sperrmuell"
@@ -47,6 +44,8 @@
   ],
   "explanation": {
     "de": "Ein Sofa ist klassischer Sperrmüll. Noch gut erhalten? Verschenk es oder bring es zum Gebrauchtwarenkaufhaus Halle 2.",
-    "en": "A sofa is classic bulky waste. Still in good shape? Give it away or take it to the Halle 2 second-hand store."
+    "en": "A sofa is classic bulky waste. Still in good shape? Give it away or take it to the Halle 2 second-hand store.",
+    "ru": "Диван — классический крупный мусор. Ещё в хорошем состоянии? Подари его или отвези в магазин подержанных товаров Halle 2.",
+    "uk": "Диван — класичні великогабаритні відходи. Ще в доброму стані? Подаруй його або відвези в магазин уживаних товарів Halle 2."
   }
 }

@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Aludose",
   "_awm_tip": null,
   "_awm_notes": {},
@@ -17,7 +9,9 @@
   ],
   "labels": {
     "de": "Aludose",
-    "en": "Aluminum can"
+    "en": "Aluminum can",
+    "ru": "Алюминиевая банка",
+    "uk": "Алюмінієва банка"
   },
   "source": {
     "authority": "awm",
@@ -35,14 +29,18 @@
       "kind": "simple",
       "labels": {
         "de": "Einwegpfand 0,25 €",
-        "en": "Single-use deposit €0.25"
+        "en": "Single-use deposit €0.25",
+        "ru": "Залог 0,25 € (Einwegpfand)",
+        "uk": "Застава 0,25 € (Einwegpfand)"
       },
       "destinations": [
         "pfandautomat"
       ],
       "explanation": {
         "de": "Dosen mit Pfandzeichen bringst du zum Automaten für Pfandflaschen und -dosen zurück.",
-        "en": "A can with the deposit mark goes back to the machine that takes deposit bottles and cans."
+        "en": "A can with the deposit mark goes back to the machine that takes deposit bottles and cans.",
+        "ru": "Банки со знаком залога верни в автомат, который принимает бутылки и банки.",
+        "uk": "Банки зі знаком застави поверни в автомат, який приймає пляшки й банки."
       }
     },
     {
@@ -50,7 +48,9 @@
       "kind": "simple",
       "labels": {
         "de": "Pfandfrei",
-        "en": "No deposit"
+        "en": "No deposit",
+        "ru": "Без залога (Pfandfrei)",
+        "uk": "Без застави (Pfandfrei)"
       },
       "destinations": [
         {
@@ -64,13 +64,17 @@
       ],
       "explanation": {
         "de": "Dosen ohne Pfandzeichen oder mit der Aufschrift „Pfandfrei“ wirfst du in den Metall-Container auf der Wertstoffinsel. Ab 2027 kommen sie mit dem übrigen Metall in die Gelbe Tonne.",
-        "en": "A can without the deposit mark, or marked ‘Pfandfrei’, goes into the metal container at the recycling island. From 2027 it goes, with the rest of the metal, into the yellow bin."
+        "en": "A can without the deposit mark, or marked ‘Pfandfrei’, goes into the metal container at the recycling island. From 2027 it goes, with the rest of the metal, into the yellow bin.",
+        "ru": "Банки без знака залога или с надписью Pfandfrei выбрасывай в контейнер для металла на острове вторсырья. С 2027 года они вместе с остальным металлом идут в жёлтый бак.",
+        "uk": "Банки без знака застави або з написом Pfandfrei викидай у контейнер для металу на острові вторсировини. З 2027 року вони разом з іншим металом ідуть у жовтий бак."
       }
     }
   ],
   "explanation": {
     "de": "Entscheidend ist das DPG-Pfandlogo auf der Dose – nicht das Material.",
-    "en": "What decides is the DPG deposit logo on the can – not the material."
+    "en": "What decides is the DPG deposit logo on the can – not the material.",
+    "ru": "Решает знак залога DPG на банке, а не материал.",
+    "uk": "Вирішує знак застави DPG на банці, а не матеріал."
   },
   "sources": [
     {

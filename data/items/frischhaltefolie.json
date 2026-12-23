@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Frischhaltefolie",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   ],
   "labels": {
     "de": "Frischhaltefolie",
-    "en": "Cling film"
+    "en": "Cling film",
+    "ru": "Пищевая плёнка",
+    "uk": "Харчова плівка"
   },
   "source": {
     "authority": "awm",
@@ -36,35 +31,45 @@
       "kind": "composite",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "parts": [
         {
           "id": "verpackung",
           "labels": {
             "de": "Karton und Papprolle",
-            "en": "Box and cardboard tube"
+            "en": "Box and cardboard tube",
+            "ru": "Коробка и картонная втулка",
+            "uk": "Коробка й картонна втулка"
           },
           "destinations": [
             "papier"
           ],
           "explanation": {
             "de": "Karton und Papprolle sind Pappe – ab ins Altpapier.",
-            "en": "The box and the cardboard tube are paperboard – into the paper bin."
+            "en": "The box and the cardboard tube are paperboard – into the paper bin.",
+            "ru": "Коробка и втулка сделаны из картона — их в бумагу.",
+            "uk": "Коробка й втулка зроблені з картону — їх у папір."
           }
         },
         {
           "id": "folie",
           "labels": {
             "de": "Folie",
-            "en": "Film"
+            "en": "Film",
+            "ru": "Плёнка",
+            "uk": "Плівка"
           },
           "destinations": [
             "restmuell"
           ],
           "explanation": {
             "de": "Frischhaltefolie gehört laut AWM in den Restmüll.",
-            "en": "According to AWM cling film goes in the residual bin."
+            "en": "According to AWM cling film goes in the residual bin.",
+            "ru": "По данным AWM, пищевая плёнка идёт в остаточные отходы.",
+            "uk": "За даними AWM, харчова плівка йде в залишкові відходи."
           }
         }
       ]
@@ -72,7 +77,9 @@
   ],
   "explanation": {
     "de": "Die Folie ist Plastik, aber keine Verpackung, sondern ein Haushaltsprodukt – der Kunststoff-Container und ab 2027 die Gelbe Tonne nehmen nur Verpackungen. Also: Folie in den Restmüll, Karton und Rolle ins Altpapier.",
-    "en": "The film is plastic, but not packaging – it is a household product, and the plastic container, like the yellow bin from 2027, takes packaging only. So: film in the residual bin, box and tube in the paper bin."
+    "en": "The film is plastic, but not packaging – it is a household product, and the plastic container, like the yellow bin from 2027, takes packaging only. So: film in the residual bin, box and tube in the paper bin.",
+    "ru": "Плёнка пластиковая, но это не упаковка, а товар для дома. Контейнер для пластика, а с 2027 года и жёлтый бак принимают только упаковку. Итак: плёнку в остаточные отходы, коробку и втулку в бумагу.",
+    "uk": "Плівка пластикова, але це не упаковка, а товар для дому. Контейнер для пластику, а з 2027 року й жовтий бак приймають лише упаковку. Отже: плівку в залишкові відходи, коробку й втулку в папір."
   },
   "sources": [
     {

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Mikrowelle",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   "attrs": [],
   "labels": {
     "de": "Mikrowelle",
-    "en": "Microwave"
+    "en": "Microwave",
+    "ru": "Микроволновка",
+    "uk": "Мікрохвильовка"
   },
   "source": {
     "authority": "awm",
@@ -38,7 +33,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektroschrott"
@@ -47,6 +44,8 @@
   ],
   "explanation": {
     "de": "Die Mikrowelle gehört zum Elektroschrott am Wertstoffhof.",
-    "en": "The microwave goes with the e-waste at the recycling centre."
+    "en": "The microwave goes with the e-waste at the recycling centre.",
+    "ru": "Микроволновку сдают к электроприборам в пункте приёма (Wertstoffhof).",
+    "uk": "Мікрохвильовку здають до електроприладів у пункті приймання (Wertstoffhof)."
   }
 }

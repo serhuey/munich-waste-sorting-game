@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Servietten",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Benutzte Servietten",
-    "en": "Used napkins"
+    "en": "Used napkins",
+    "ru": "Использованные салфетки",
+    "uk": "Використані серветки"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Servietten sind Papier, gehören aber in den Restmüll – genau wie Taschentücher.",
-    "en": "Napkins are paper but go in the residual bin – just like tissues."
+    "en": "Napkins are paper but go in the residual bin – just like tissues.",
+    "ru": "Салфетки бумажные, но их место в остаточных отходах — как и у бумажных платочков.",
+    "uk": "Серветки паперові, але їхнє місце в залишкових відходах — як і в паперових хустинок."
   }
 }

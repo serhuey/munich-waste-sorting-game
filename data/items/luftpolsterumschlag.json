@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Luftpolsterumschläge, Versandtaschen mit Innenfutter",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Luftpolsterumschlag",
-    "en": "Padded envelope"
+    "en": "Padded envelope",
+    "ru": "Конверт с пузырчатой плёнкой",
+    "uk": "Конверт із бульбашковою плівкою"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Außen Papier, innen Plastikpolster: Der Luftpolsterumschlag gehört in den Restmüll.",
-    "en": "Paper outside, plastic padding inside: the padded envelope goes in the residual bin."
+    "en": "Paper outside, plastic padding inside: the padded envelope goes in the residual bin.",
+    "ru": "Снаружи бумага, внутри пластиковая прослойка: такой конверт идёт в остаточные отходы.",
+    "uk": "Зовні папір, усередині пластиковий прошарок: такий конверт іде в залишкові відходи."
   }
 }

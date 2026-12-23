@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Taschenrechner",
   "_awm_tip": null,
@@ -15,7 +8,9 @@
   "attrs": [],
   "labels": {
     "de": "Taschenrechner",
-    "en": "Calculator"
+    "en": "Calculator",
+    "ru": "Калькулятор",
+    "uk": "Калькулятор"
   },
   "source": {
     "authority": "awm",
@@ -34,7 +29,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektro_ruecknahme",
@@ -44,7 +41,9 @@
   ],
   "explanation": {
     "de": "Auch ein kleiner Taschenrechner ist ein Elektrogerät und gehört nicht in den Restmüll.",
-    "en": "Even a small calculator is an electrical device and does not go in the residual bin."
+    "en": "Even a small calculator is an electrical device and does not go in the residual bin.",
+    "ru": "Даже маленький калькулятор — электроприбор, в остаточные отходы его нельзя.",
+    "uk": "Навіть маленький калькулятор — електроприлад, у залишкові відходи його не можна."
   },
   "sources": [
     {

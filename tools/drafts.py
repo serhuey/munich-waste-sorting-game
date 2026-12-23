@@ -31,11 +31,16 @@ spec.loader.exec_module(bd)
 TODO = [
     "open source.url and read the whole entry",
     "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
+    "write explanation: why it goes there, in every language",
+    "fill in labels in every language",
     "set source.verified_by and source.verified_on",
     "promote: python3 tools/drafts.py promote <id>",
 ]
+
+
+def texts(german=""):
+    """A text in every language of the game, empty except for the German."""
+    return {lang: german if lang == bd.REFERENCE else "" for lang in bd.languages(REPO)}
 
 
 def snapshot_index():
@@ -69,13 +74,13 @@ def cmd_new_law(a):
         "id": a.id,
         "tier": a.tier,
         "attrs": a.attrs.split(",") if a.attrs else [],
-        "labels": {"de": a.term, "en": ""},
+        "labels": texts(a.term),
         "source": law_source(a.reference, a.url),
         "variants": [
             {"id": "standard", "kind": "simple",
-             "labels": {"de": "", "en": ""}, "destinations": []}
+             "labels": texts(), "destinations": []}
         ],
-        "explanation": {"de": "", "en": ""},
+        "explanation": texts(),
     }
     write_draft(a.id, draft, a.force)
     print("draft: data/drafts/%s.json   (%s, %s)" % (a.id, a.term, a.reference))
@@ -98,7 +103,7 @@ def cmd_new(a):
         "id": item_id,
         "tier": a.tier,
         "attrs": a.attrs.split(",") if a.attrs else [],
-        "labels": {"de": entry["term"], "en": ""},
+        "labels": texts(entry["term"]),
         "source": {
             "authority": "awm",
             "key": entry["key"],
@@ -109,9 +114,9 @@ def cmd_new(a):
         },
         "variants": [
             {"id": "standard", "kind": "simple",
-             "labels": {"de": "", "en": ""}, "destinations": []}
+             "labels": texts(), "destinations": []}
         ],
-        "explanation": {"de": "", "en": ""},
+        "explanation": texts(),
     }
     if a.law:
         draft["sources"] = [law_source(a.law, a.law_url or "")]
@@ -222,7 +227,7 @@ def cmd_promote(a):
         sys.exit("\n".join(fatal))
     _, index = snapshot_index()
     today = datetime.date.today()
-    problems = bd.check_item(raw, a.id, containers, index, today, today)
+    problems = bd.check_item(raw, a.id, containers, index, today, today, bd.languages(REPO))
     if problems:
         print("not promoting, the object fails the check:")
         for p in problems:
@@ -253,7 +258,7 @@ def main():
     nl.add_argument("--id", required=True)
     nl.add_argument("--tier", type=int, required=True)
     nl.add_argument("--term", required=True, help="the German name")
-    nl.add_argument("--reference", required=True, help="the norm: VerpackG § 31 or similar")
+    nl.add_argument("--reference", required=True, help="the norm: VerpackDG § 46 or similar")
     nl.add_argument("--url", required=True)
     nl.add_argument("--attrs", default="")
     nl.add_argument("--force", action="store_true")

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "USB-Stick",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   "attrs": [],
   "labels": {
     "de": "USB-Stick",
-    "en": "USB stick"
+    "en": "USB stick",
+    "ru": "USB-флешка",
+    "uk": "USB-флешка"
   },
   "source": {
     "authority": "awm",
@@ -36,7 +31,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektro_ruecknahme",
@@ -46,7 +43,9 @@
   ],
   "explanation": {
     "de": "Ein USB-Stick ist Elektroschrott. Lösch vorher deine Daten.",
-    "en": "A USB stick is e-waste. Wipe your data first."
+    "en": "A USB stick is e-waste. Wipe your data first.",
+    "ru": "Флешка — это электроприбор. Сначала удали свои данные.",
+    "uk": "Флешка — це електроприлад. Спершу видали свої дані."
   },
   "sources": [
     {

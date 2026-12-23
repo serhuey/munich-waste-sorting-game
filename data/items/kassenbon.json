@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Kassenzettel, Kassenbon",
   "_awm_tip": "Die blauen zum Altpapier, die weißen (aus Thermopapier) zum Restmüll",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Kassenbon",
-    "en": "Till receipt"
+    "en": "Till receipt",
+    "ru": "Кассовый чек",
+    "uk": "Касовий чек"
   },
   "source": {
     "authority": "awm",
@@ -37,14 +32,18 @@
       "kind": "simple",
       "labels": {
         "de": "Blaues Papier",
-        "en": "Blue paper"
+        "en": "Blue paper",
+        "ru": "Голубая бумага",
+        "uk": "Блакитний папір"
       },
       "destinations": [
         "papier"
       ],
       "explanation": {
         "de": "Der blaue Bon ist normales Papier und gehört ins Altpapier.",
-        "en": "The blue receipt is ordinary paper and goes in the paper bin."
+        "en": "The blue receipt is ordinary paper and goes in the paper bin.",
+        "ru": "Голубой чек — это обычная бумага, ему место в баке для бумаги.",
+        "uk": "Блакитний чек — це звичайний папір, йому місце в баку для паперу."
       }
     },
     {
@@ -52,19 +51,25 @@
       "kind": "simple",
       "labels": {
         "de": "Weißes Thermopapier",
-        "en": "White thermal paper"
+        "en": "White thermal paper",
+        "ru": "Белая термобумага",
+        "uk": "Білий термопапір"
       },
       "destinations": [
         "restmuell"
       ],
       "explanation": {
         "de": "Der weiße Bon ist Thermopapier und gehört in den Restmüll. Das wissen die wenigsten – jetzt gehörst du dazu.",
-        "en": "The white receipt is thermal paper and goes in the residual bin. Hardly anyone knows this – now you do."
+        "en": "The white receipt is thermal paper and goes in the residual bin. Hardly anyone knows this – now you do.",
+        "ru": "Белый чек напечатан на термобумаге, его место в остаточных отходах. Это мало кто знает — теперь и ты в их числе.",
+        "uk": "Білий чек надруковано на термопапері, його місце в залишкових відходах. Це мало хто знає — тепер і ти серед них."
       }
     }
   ],
   "explanation": {
     "de": "Laut AWM entscheidet die Farbe: blaue Bons ins Altpapier, weiße aus Thermopapier in den Restmüll.",
-    "en": "According to AWM the colour decides: blue receipts go in the paper bin, white thermal ones in the residual bin."
+    "en": "According to AWM the colour decides: blue receipts go in the paper bin, white thermal ones in the residual bin.",
+    "ru": "По данным AWM, решает цвет: голубые чеки в бумагу, белые из термобумаги — в остаточные отходы.",
+    "uk": "За даними AWM, вирішує колір: блакитні чеки в папір, білі з термопаперу — у залишкові відходи."
   }
 }

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Glasflaschen",
   "_awm_tip": "Blaues und rotes Glas gehört in Container für Grünglas. Honiggläser nur ausgespült entosrgen.",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Glasflasche",
-    "en": "Glass bottle"
+    "en": "Glass bottle",
+    "ru": "Стеклянная бутылка",
+    "uk": "Скляна пляшка"
   },
   "source": {
     "authority": "awm",
@@ -35,14 +30,18 @@
       "kind": "simple",
       "labels": {
         "de": "Weißglas – farblos",
-        "en": "Clear glass"
+        "en": "Clear glass",
+        "ru": "Бесцветное стекло",
+        "uk": "Безбарвне скло"
       },
       "destinations": [
         "glas_weiss"
       ],
       "explanation": {
         "de": "Farbloses Glas kommt in den Weißglas-Container.",
-        "en": "Colourless glass goes in the clear-glass container."
+        "en": "Colourless glass goes in the clear-glass container.",
+        "ru": "Бесцветное стекло идёт в контейнер для бесцветного стекла.",
+        "uk": "Безбарвне скло йде в контейнер для безбарвного скла."
       }
     },
     {
@@ -50,14 +49,18 @@
       "kind": "simple",
       "labels": {
         "de": "Grünglas",
-        "en": "Green glass"
+        "en": "Green glass",
+        "ru": "Зелёное стекло",
+        "uk": "Зелене скло"
       },
       "destinations": [
         "glas_gruen"
       ],
       "explanation": {
         "de": "Grünes Glas kommt in den Grünglas-Container.",
-        "en": "Green glass goes in the green-glass container."
+        "en": "Green glass goes in the green-glass container.",
+        "ru": "Зелёное стекло идёт в контейнер для зелёного стекла.",
+        "uk": "Зелене скло йде в контейнер для зеленого скла."
       }
     },
     {
@@ -65,14 +68,18 @@
       "kind": "simple",
       "labels": {
         "de": "Braunglas",
-        "en": "Brown glass"
+        "en": "Brown glass",
+        "ru": "Коричневое стекло",
+        "uk": "Коричневе скло"
       },
       "destinations": [
         "glas_braun"
       ],
       "explanation": {
         "de": "Braunes Glas kommt in den Braunglas-Container.",
-        "en": "Brown glass goes in the brown-glass container."
+        "en": "Brown glass goes in the brown-glass container.",
+        "ru": "Коричневое стекло идёт в контейнер для коричневого стекла.",
+        "uk": "Коричневе скло йде в контейнер для коричневого скла."
       }
     },
     {
@@ -80,20 +87,26 @@
       "kind": "simple",
       "labels": {
         "de": "Blaues Glas",
-        "en": "Blue glass"
+        "en": "Blue glass",
+        "ru": "Синее стекло",
+        "uk": "Синє скло"
       },
       "destinations": [
         "glas_gruen"
       ],
       "explanation": {
         "de": "Blaues, rotes oder anderes farbiges Glas gehört zum Grünglas – es gibt keinen eigenen Container dafür.",
-        "en": "Blue, red or any other coloured glass belongs with the green glass – there is no container of its own."
+        "en": "Blue, red or any other coloured glass belongs with the green glass – there is no container of its own.",
+        "ru": "Синее, красное и другое цветное стекло идёт к зелёному: отдельного контейнера для него нет.",
+        "uk": "Синє, червоне та інше кольорове скло йде до зеленого: окремого контейнера для нього немає."
       }
     }
   ],
   "explanation": {
     "de": "Die Farbe des Glases entscheidet. Den Deckel musst du nicht abschrauben.",
-    "en": "The colour of the glass decides. You do not have to unscrew the lid."
+    "en": "The colour of the glass decides. You do not have to unscrew the lid.",
+    "ru": "Решает цвет стекла. Крышку откручивать не нужно.",
+    "uk": "Вирішує колір скла. Кришку відкручувати не потрібно."
   },
   "sources": [
     {

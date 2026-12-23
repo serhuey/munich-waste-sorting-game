@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Lattenrost",
   "_awm_tip": null,
@@ -15,7 +8,9 @@
   "attrs": [],
   "labels": {
     "de": "Lattenrost",
-    "en": "Slatted bed base"
+    "en": "Slatted bed base",
+    "ru": "Реечное основание кровати",
+    "uk": "Рейкова основа ліжка"
   },
   "source": {
     "authority": "awm",
@@ -34,7 +29,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "sperrmuell"
@@ -43,6 +40,8 @@
   ],
   "explanation": {
     "de": "Ein Lattenrost passt in keine Tonne – also ist er Sperrmüll.",
-    "en": "A slatted base fits no bin – so it is bulky waste."
+    "en": "A slatted base fits no bin – so it is bulky waste.",
+    "ru": "Реечное основание не влезет ни в один бак — значит, это крупный мусор.",
+    "uk": "Рейкова основа не влізе в жоден бак — отже, це великогабаритні відходи."
   }
 }

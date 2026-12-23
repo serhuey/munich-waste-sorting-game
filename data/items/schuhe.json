@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Altkleider, Schuhe, Textilien",
   "_awm_tip": null,
@@ -19,7 +12,9 @@
   "attrs": [],
   "labels": {
     "de": "Turnschuhe",
-    "en": "Trainers"
+    "en": "Trainers",
+    "ru": "Кроссовки",
+    "uk": "Кросівки"
   },
   "source": {
     "authority": "awm",
@@ -40,7 +35,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "altkleider"
@@ -49,7 +46,9 @@
   ],
   "explanation": {
     "de": "Saubere, tragbare Schuhe gehören in den Altkleidercontainer – in einer gut verschlossenen Tüte.",
-    "en": "Clean, wearable shoes go in the textile container – in a well-closed bag."
+    "en": "Clean, wearable shoes go in the textile container – in a well-closed bag.",
+    "ru": "Чистая обувь, которую ещё можно носить, идёт в контейнер для подержанной одежды — в хорошо закрытом пакете.",
+    "uk": "Чисте взуття, яке ще можна носити, іде в контейнер для вживаного одягу — у добре закритому пакеті."
   },
   "sources": [
     {

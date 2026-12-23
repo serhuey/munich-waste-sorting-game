@@ -2,7 +2,7 @@
 
 A casual mobile-web game that teaches people arriving in Munich where household waste actually goes.
 
-**Status: release 1.1.1.** The game is playable end to end at [sergei-grieg.de/muell](https://sergei-grieg.de/muell/): five tiers, 106 objects, the Christmas-tree finale, German and English, pixel art for every object and container, a picture card to share the result, and an installable app that plays offline. Every object, the places, the finale and the 2027 notice are signed by a person. The Impressum and Datenschutz are in place; there are no statistics. The subdomain `muell.sergei-grieg.de` is still to come. What changed in each release: [`CHANGELOG.md`](CHANGELOG.md).
+**Status: release 1.2.0.** The game is playable end to end at [sergei-grieg.de/muell](https://sergei-grieg.de/muell/): five tiers, 106 objects, the Christmas-tree finale, German, English, Russian and Ukrainian, pixel art for every object and container, a picture card to share the result, and an installable app that plays offline. Every object, the places, the finale and the 2027 notice are signed by a person; the signature covers the sorting rule, not the Russian and Ukrainian wording, which no native speaker has proofread yet. The Impressum and Datenschutz are in place; there are no statistics. The subdomain `muell.sergei-grieg.de` is still to come. What changed in each release: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Why
 
@@ -170,8 +170,8 @@ nothing in data, and a file of the wrong size. `game/test/sprites.html` shows
 every picture on one sheet. Import `art/palette.gpl` into Pixelorama to draw with
 the colours already in use.
 
-Further handles: `?finale=1` goes straight to the tree, `?lang=en` picks a
-language, `?slow=4` stretches every fall.
+Further handles: `?finale=1` goes straight to the tree, `?lang=ru` picks a
+language (`de`, `en`, `ru`, `uk`), `?slow=4` stretches every fall.
 
 Data and tool tests:
 

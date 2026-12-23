@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Kühlschrank, Tiefkühltruhe",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   "attrs": [],
   "labels": {
     "de": "Kühlschrank",
-    "en": "Fridge"
+    "en": "Fridge",
+    "ru": "Холодильник",
+    "uk": "Холодильник"
   },
   "source": {
     "authority": "awm",
@@ -36,7 +31,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektroschrott"
@@ -45,6 +42,8 @@
   ],
   "explanation": {
     "de": "Ein Kühlschrank ist Elektroschrott. Beschädige den Kühlkreislauf nicht, sonst entweicht Kältemittel. Der Wertstoffhof nimmt ein Kühlgerät pro Tag und Haushalt, leer und sauber.",
-    "en": "A fridge is e-waste. Don’t damage the cooling circuit or refrigerant escapes. The recycling centre takes one fridge per household per day, empty and clean."
+    "en": "A fridge is e-waste. Don’t damage the cooling circuit or refrigerant escapes. The recycling centre takes one fridge per household per day, empty and clean.",
+    "ru": "Холодильник — это электроприбор. Не повреди контур охлаждения, иначе вытечет хладагент. Пункт приёма (Wertstoffhof) берёт один холодильник в день от семьи, пустой и чистый.",
+    "uk": "Холодильник — це електроприлад. Не пошкодь контур охолодження, інакше витече холодоагент. Пункт приймання (Wertstoffhof) бере один холодильник на день від родини, порожній і чистий."
   }
 }

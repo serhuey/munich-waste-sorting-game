@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Teelichter",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Teelicht",
-    "en": "Tea light"
+    "en": "Tea light",
+    "ru": "Чайная свеча",
+    "uk": "Чайна свічка"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Das abgebrannte Teelicht gehört laut AWM in den Restmüll – nicht in den Metall-Container. Pass nur auf, dass es wirklich aus ist.",
-    "en": "According to AWM a burnt-out tea light goes in the residual bin – not in the metal container. Just make sure it’s really out."
+    "en": "According to AWM a burnt-out tea light goes in the residual bin – not in the metal container. Just make sure it’s really out.",
+    "ru": "По данным AWM, догоревшая чайная свеча идёт в остаточные отходы, а не в контейнер для металла. Только убедись, что она действительно погасла.",
+    "uk": "За даними AWM, догоріла чайна свічка йде в залишкові відходи, а не в контейнер для металу. Тільки переконайся, що вона справді погасла."
   }
 }

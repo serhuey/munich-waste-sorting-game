@@ -52,7 +52,7 @@ Munich does not work like the rest of Germany, and some of those differences wil
 - KD7. **Data is split into a verified layer and an authored layer.** The verified layer comes from AWM and is diffed automatically; the authored layer is the hand-picked game items that reference it. Without the split the diff is decorative and the content is unprovable. Governs R13, R14, R15.
 - KD8. **Rules, the set of places and the contents of each place live as data, separate from game logic.** It is the only way to survive 1 January 2027 without a rewrite — and that switch moves a container between places rather than merely changing addresses. Governs R13, R18, R21.
 - KD9. **Architectural generality never surfaces in the product** (session-settled: user-approved — chosen over an explicit city picker). Governs R13.
-- KD10. **German and English at launch; Ukrainian and Turkish in a later language beat** (session-settled: user-directed — chosen over all four at once: proofreading Turkish and Ukrainian needs native speakers, which is an external dependency on the critical path). Governs R21.
+- KD10. **German and English at launch; Ukrainian and Turkish in a later language beat** (session-settled: user-directed — chosen over all four at once: proofreading Turkish and Ukrainian needs native speakers, which is an external dependency on the critical path). Governs R21. **Amended 23 December 2026 (session-settled: user-directed): Russian and Ukrainian added in 1.2.0, ahead of the proofreading.** Both are translated from the signed German texts, with the terms of AWM's own Russian and Ukrainian sorting leaflets (October 2026); no native speaker has gone through them yet. Turkish stays for later.
 - KD11. **The game neither inflates penalties nor narrows correct routes.** A false threat of a fine on a correct answer destroys trust faster than any other error. Governs R7, R17.
 - KD12. **Accessibility never relies on colour.** Glass sorted by colour is the one place in the system where colour carries the address, and green-versus-brown is the pair colour-blind players distinguish worst. Governs R12.
 - KD13. **The mandatory legal minimum is unconditionally in the release; there is no analytics.** Publishing without an Impressum and a Datenschutzerklärung is unlawful whether or not anything is measured, and nothing is measured. Governs R26.
@@ -91,7 +91,7 @@ Munich does not work like the rest of Germany, and some of those differences wil
 
 **Localisation and legibility**
 
-- R21. Interface strings and rule content are separate; adding a language requires no code change. The first release ships German and English.
+- R21. Interface strings and rule content are separate; adding a language requires no code change. The first release ships German and English; 1.2.0 adds Russian and Ukrainian.
 - R22. Interface labels — place tabs, container names, explanations — are legible on a phone held at arm's length. This constraint is verified together with localisation: long German place names and a minimum type size compete for the same screen width. It does not apply to the labels on items under R4, whose illegibility in flight is deliberate.
 
 **Sharing and legal minimum**
@@ -200,7 +200,7 @@ Worked example: a pizza box is one item with two variants. Clean is a simple var
 
 **Deferred for later**
 
-- Ukrainian and Turkish.
+- Turkish.
 - Coverage beyond five places and one finale.
 - A separate practice mode for separable items outside a normal run.
 - Additional finales.
@@ -217,14 +217,14 @@ Worked example: a pizza box is one item with two variants. Clean is a simple var
 
 ### Dependencies / Assumptions
 
-- Shop take-back rests on federal law rather than on AWM, so it needs its own source: the Batteriegesetz obliges every retailer selling batteries to accept them back free of charge, and the ElektroG obliges retailers above a sales-floor threshold — 400 m² generally, 800 m² for food retailers selling electrical goods — to accept old lamps and small electronics up to 25 cm without a purchase. These are the two rules behind the shop as a place, and they are verified against legislation, not against the Abfalllexikon.
+- Shop take-back rests on federal law rather than on AWM, so it needs its own source: the Batterierecht-Durchführungsgesetz (BattDG § 14) obliges every retailer selling batteries to accept them back free of charge, and the ElektroG obliges retailers above a sales-floor threshold — 400 m² generally, 800 m² for food retailers selling electrical goods — to accept old lamps and small electronics up to 25 cm without a purchase. These are the two rules behind the shop as a place, and they are verified against legislation, not against the Abfalllexikon.
 - AWM remains a publicly available source of truth. The Abfalllexikon index page is served without JavaScript and holds roughly 700–1000 entries of the form "term → destinations"; some entries have their own detail pages.
 - The Abfalllexikon is a database, and databases enjoy separate protection in Germany (§87a UrhG): individual facts are not protected, systematic extraction of a substantial part may be. The snapshot stores classification and links rather than AWM's prose. Asking AWM for permission before wide publication is worth doing on its own merits.
-- The Christmas tree has several disposal routes. 2026 edition: Wertstoffhöfe accept up to 20 shredded trees free of charge year-round and are named the first address; open Sammelstellen accept a whole stripped tree from 7 January to 4 February; collection arranged by a building manager is chargeable and runs 19 January to 27 February on request.
-- AWM's seasonal tree page is published only in season, so the first release ships the 2026 edition labelled per R16, and the next edition is verified in December 2026.
+- The Christmas tree has several disposal routes. 2027 edition: Wertstoffhöfe accept up to 20 shredded trees free of charge year-round and are named the first address; open Sammelstellen accept a whole stripped tree from 7 January to 5 February; schools and nurseries on 7–8 and 11–13 January; collection arranged by a building manager is chargeable and runs 20 January to 28 February on request.
+- AWM's seasonal tree page is published only in season, so 1.0.0 shipped the 2026 edition labelled per R16, 1.2.0 carries the 2027 edition, and the next one is due in December 2027.
 - The Gelbe Tonne arrives on 1 January 2027 as announced. Bins are distributed in waves from November 2026, outer districts before dense central blocks, and the yellow bin is not mandatory.
 - AWM will publish the final list of items whose place changes before December 2026. The mechanism in R18 does not depend on that list.
-- Native Ukrainian and Turkish proofreaders are available by December 2026; otherwise the language beat slips. This does not affect the January release.
+- Native proofreaders: Russian and Ukrainian shipped in 1.2.0 without one, so the reading is still owed; Turkish waits for its proofreader.
 - An Impressum under §5 DDG requires a ladungsfähige Anschrift; a PO box does not qualify. The address is chosen and arranged in advance so it never blocks publication.
 - **Implementation is expected to be delegated to an agent, which makes content — not code — the project's binding constraint.** Mechanics, layout, data layers and localisation delegate well. Verifying each item against AWM does not delegate at all: an agent will confidently invent a sorting rule, and municipal accuracy is the whole point of this product. R15 exists precisely as that barrier. Tuning feel — fall speeds, the weight of an early drop, the reward curve — also stays with a human: it is dialled in by playing, not by specifying.
 - A spike covering the first two places has been built and played: the loop holds attention, the continuous belt with place tabs works one-handed, and the fall speeds and reward numbers were set arbitrarily and need tuning. It lives at `prototype/spike-belt.html`.

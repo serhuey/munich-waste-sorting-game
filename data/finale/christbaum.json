@@ -1,14 +1,21 @@
 {
-  "_comment": "The finale (R7, R16, R17). Season 2025/26 is the latest published one. Dates come from the city's page and the AWM press release of 29.12.2025; the amount of the fine is not officially stated anywhere, so the game does not state it either — only the city's wording about a Bußgeldverfahren.",
+  "_comment": "The finale (R7, R16, R17). Dates of the 2026/27 season come from AWM's collection page and its poster (Christbaumsammelstellen_Plakat_A4.pdf), read on 2026-12-23. The city's page prints no year, and that day it still carried the dates of 2025/26: it names 9 January for the schools, a Saturday in 2027. The amount of the fine is not officially stated anywhere, so the game does not state it either — only the city's wording about a Bußgeldverfahren.",
   "_drafted_by": "claude",
-  "season": "2025/26",
+  "season": "2026/27",
   "sources": [
     {
       "authority": "page",
-      "reference": "Christbäume richtig entsorgen (Stadt München)",
+      "reference": "Christbaumentsorgung (AWM) — the dates of 2027: collection points 7.01.–5.02., schools 7./8.01. and 11.–13.01.",
+      "url": "https://www.awm-muenchen.de/abfall-entsorgen/abgabestellen/christbaumentsorgung",
+      "verified_by": "Sergei Grieg",
+      "verified_on": "2026-12-23"
+    },
+    {
+      "authority": "page",
+      "reference": "Christbäume richtig entsorgen (Stadt München) — for the Bußgeldverfahren only; its dates are still last season's",
       "url": "https://stadt.muenchen.de/infos/christbaeume-richtig-entsorgen.html",
       "verified_by": "Sergei Grieg",
-      "verified_on": "2026-10-17"
+      "verified_on": "2026-12-23"
     },
     {
       "authority": "awm",
@@ -18,7 +25,7 @@
         "wertstoffhof"
       ],
       "verified_by": "Sergei Grieg",
-      "verified_on": "2026-10-17"
+      "verified_on": "2026-12-23"
     }
   ],
   "more_url": "https://www.awm-muenchen.de/christbaum",
@@ -27,59 +34,75 @@
       "id": "stern",
       "labels": {
         "de": "Stern",
-        "en": "Star"
+        "en": "Star",
+        "ru": "Звезда",
+        "uk": "Зірка"
       }
     },
     {
       "id": "kugel",
       "labels": {
         "de": "Christbaumkugel",
-        "en": "Bauble"
+        "en": "Bauble",
+        "ru": "Ёлочный шар",
+        "uk": "Ялинкова куля"
       }
     },
     {
       "id": "kugel_gold",
       "labels": {
         "de": "Christbaumkugel",
-        "en": "Bauble"
+        "en": "Bauble",
+        "ru": "Ёлочный шар",
+        "uk": "Ялинкова куля"
       }
     },
     {
       "id": "lametta",
       "labels": {
         "de": "Lametta",
-        "en": "Tinsel"
+        "en": "Tinsel",
+        "ru": "Дождик",
+        "uk": "Дощик"
       }
     },
     {
       "id": "lichter",
       "labels": {
         "de": "Lichterkette",
-        "en": "Fairy lights"
+        "en": "Fairy lights",
+        "ru": "Гирлянда",
+        "uk": "Гірлянда"
       }
     },
     {
       "id": "kerze",
       "labels": {
         "de": "Kerzenhalter",
-        "en": "Candle holder"
+        "en": "Candle holder",
+        "ru": "Подсвечник",
+        "uk": "Свічник"
       }
     },
     {
       "id": "netz",
       "labels": {
         "de": "Plastiknetz",
-        "en": "Plastic net"
+        "en": "Plastic net",
+        "ru": "Пластиковая сетка",
+        "uk": "Пластикова сітка"
       }
     }
   ],
   "strip_reason": {
     "de": "Mit Kugeln, Lametta und Kerzenhaltern lässt sich ein Baum nicht kompostieren. Abgeben darfst du nur den nackten Baum – ohne Schmuck und ohne Plastik.",
-    "en": "With baubles, tinsel and candle holders a tree can’t be composted. You may only hand in the bare tree – no decorations and no plastic."
+    "en": "With baubles, tinsel and candle holders a tree can’t be composted. You may only hand in the bare tree – no decorations and no plastic.",
+    "ru": "Ёлку с шарами, дождиком и подсвечниками нельзя компостировать. Сдавать можно только голое дерево — без украшений и без пластика.",
+    "uk": "Ялинку з кулями, дощиком і свічниками не можна компостувати. Здавати можна лише голе дерево — без прикрас і без пластику."
   },
   "scenes": [
-    "2026-01-08",
-    "2026-02-20"
+    "2027-01-08",
+    "2027-02-20"
   ],
   "routes": [
     {
@@ -87,49 +110,61 @@
       "year_round": true,
       "labels": {
         "de": "Wertstoffhof",
-        "en": "Recycling centre"
+        "en": "Recycling centre",
+        "ru": "Пункт приёма (Wertstoffhof)",
+        "uk": "Пункт приймання (Wertstoffhof)"
       },
       "rule": {
-        "de": "Die elf Wertstoffhöfe nehmen Christbäume das ganze Jahr an.",
-        "en": "The eleven recycling centres take Christmas trees all year round."
+        "de": "Die Wertstoffhöfe nehmen Christbäume das ganze Jahr an.",
+        "en": "The recycling centres take Christmas trees all year round.",
+        "ru": "Пункты приёма (Wertstoffhof) берут ёлки круглый год.",
+        "uk": "Пункти приймання (Wertstoffhof) беруть ялинки цілий рік."
       }
     },
     {
       "id": "sammelstelle",
       "windows": [
         {
-          "from": "2026-01-07",
-          "until": "2026-02-05"
+          "from": "2027-01-07",
+          "until": "2027-02-06"
         }
       ],
       "labels": {
         "de": "Christbaum-Sammelstelle",
-        "en": "Tree collection point"
+        "en": "Tree collection point",
+        "ru": "Место сбора ёлок",
+        "uk": "Місце збору ялинок"
       },
       "rule": {
         "de": "Die öffentlichen Sammelstellen gibt es nur im Januar und Anfang Februar – dann rund um die Uhr. Angenommen werden nur ganze, komplett abgeschmückte Bäume.",
-        "en": "The public collection points exist only in January and early February – then around the clock. Whole, fully stripped trees only."
+        "en": "The public collection points exist only in January and early February – then around the clock. Whole, fully stripped trees only.",
+        "ru": "Общественные места сбора работают только в январе и начале февраля — зато круглосуточно. Берут только целые ёлки, с которых сняты все украшения.",
+        "uk": "Громадські місця збору працюють лише в січні й на початку лютого — зате цілодобово. Беруть лише цілі ялинки, з яких знято всі прикраси."
       }
     },
     {
       "id": "schule",
       "windows": [
         {
-          "from": "2026-01-07",
-          "until": "2026-01-10"
+          "from": "2027-01-07",
+          "until": "2027-01-09"
         },
         {
-          "from": "2026-01-12",
-          "until": "2026-01-14"
+          "from": "2027-01-11",
+          "until": "2027-01-14"
         }
       ],
       "labels": {
         "de": "Schule oder Kita",
-        "en": "School or nursery"
+        "en": "School or nursery",
+        "ru": "Школа или детский сад",
+        "uk": "Школа або дитячий садок"
       },
       "rule": {
         "de": "Ausgewählte Schulen und Kitas nehmen Bäume nur an wenigen Januartagen an, jeweils 8 bis 17 Uhr.",
-        "en": "Selected schools and nurseries take trees only on a few days in January, 8 am to 5 pm."
+        "en": "Selected schools and nurseries take trees only on a few days in January, 8 am to 5 pm.",
+        "ru": "Некоторые школы и детские сады берут ёлки лишь в отдельные дни января, с 8 до 17 часов.",
+        "uk": "Деякі школи й дитячі садки беруть ялинки лише в окремі дні січня, з 8 до 17 години."
       }
     },
     {
@@ -137,11 +172,15 @@
       "illegal": true,
       "labels": {
         "de": "Straßenrand oder Wald",
-        "en": "Roadside or woods"
+        "en": "Roadside or woods",
+        "ru": "Обочина или лес",
+        "uk": "Узбіччя або ліс"
       },
       "rule": {
         "de": "Christbäume darfst du nur an den offiziellen Stellen abgeben. Alles andere ist wilde Müllablagerung – dafür droht ein Bußgeldverfahren.",
-        "en": "You may only leave trees at the official places. Anything else is illegal dumping – and can lead to fine proceedings."
+        "en": "You may only leave trees at the official places. Anything else is illegal dumping – and can lead to fine proceedings.",
+        "ru": "Сдавать ёлки можно только в официальных местах. Всё остальное — незаконная свалка, за неё могут завести дело о штрафе.",
+        "uk": "Здавати ялинки можна лише в офіційних місцях. Усе інше — незаконне звалище, за нього можуть відкрити справу про штраф."
       }
     }
   ]

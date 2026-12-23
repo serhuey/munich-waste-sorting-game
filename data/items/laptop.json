@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Computer, Laptop, Notebook, Tablet",
   "_awm_tip": null,
@@ -20,7 +13,9 @@
   "attrs": [],
   "labels": {
     "de": "Laptop",
-    "en": "Laptop"
+    "en": "Laptop",
+    "ru": "Ноутбук",
+    "uk": "Ноутбук"
   },
   "source": {
     "authority": "awm",
@@ -42,7 +37,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektroschrott"
@@ -51,6 +48,8 @@
   ],
   "explanation": {
     "de": "Computer enthalten Edelmetalle und Schadstoffe – also Elektroschrott. Lösch vorher deine Daten. Funktioniert er noch, freut sich das Gebrauchtwarenkaufhaus Halle 2.",
-    "en": "Computers contain precious metals and pollutants – so: e-waste. Wipe your data first. If it still works, the Halle 2 second-hand store will be glad of it."
+    "en": "Computers contain precious metals and pollutants – so: e-waste. Wipe your data first. If it still works, the Halle 2 second-hand store will be glad of it.",
+    "ru": "В компьютерах есть драгоценные металлы и вредные вещества, поэтому их сдают к электроприборам. Сначала удали свои данные. Если ноутбук ещё работает, ему будут рады в магазине подержанных товаров Halle 2.",
+    "uk": "У комп’ютерах є дорогоцінні метали й шкідливі речовини, тому їх здають до електроприладів. Спершу видали свої дані. Якщо ноутбук ще працює, йому зрадіють у магазині вживаних товарів Halle 2."
   }
 }

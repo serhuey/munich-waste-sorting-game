@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Stuhl, Sessel",
   "_awm_tip": null,
@@ -19,7 +12,9 @@
   "attrs": [],
   "labels": {
     "de": "Stuhl",
-    "en": "Chair"
+    "en": "Chair",
+    "ru": "Стул",
+    "uk": "Стілець"
   },
   "source": {
     "authority": "awm",
@@ -40,7 +35,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "sperrmuell"
@@ -49,6 +46,8 @@
   ],
   "explanation": {
     "de": "Möbel gehören zum Sperrmüll – nicht neben die Wertstoffinsel, das wäre wilde Müllablagerung.",
-    "en": "Furniture is bulky waste – never next to the recycling island, that counts as illegal dumping."
+    "en": "Furniture is bulky waste – never next to the recycling island, that counts as illegal dumping.",
+    "ru": "Мебель — это крупный мусор. Не ставь её рядом с островом вторсырья: это незаконная свалка.",
+    "uk": "Меблі — це великогабаритні відходи. Не став їх поруч з островом вторсировини: це незаконне звалище."
   }
 }

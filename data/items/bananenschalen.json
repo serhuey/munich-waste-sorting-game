@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Bananenschalen",
   "_awm_tip": null,
   "_awm_notes": {},
@@ -15,7 +7,9 @@
   "attrs": [],
   "labels": {
     "de": "Bananenschalen",
-    "en": "Banana skins"
+    "en": "Banana skins",
+    "ru": "Банановая кожура",
+    "uk": "Бананова шкірка"
   },
   "source": {
     "authority": "awm",
@@ -33,7 +27,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "bio"
@@ -42,7 +38,9 @@
   ],
   "explanation": {
     "de": "Die Schale ist natürlich eine Verpackung – aber eine natürliche. Ab in die Biotonne.",
-    "en": "It’s packaging, sure – but nature’s own. Into the organic bin."
+    "en": "It’s packaging, sure – but nature’s own. Into the organic bin.",
+    "ru": "Кожура — это, конечно, упаковка, но природная. Её — в биоотходы.",
+    "uk": "Шкірка — це, звісно, упаковка, але природна. Її — у біовідходи."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url"
 }

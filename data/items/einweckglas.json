@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Einweckgläser",
   "_awm_tip": null,
@@ -15,7 +8,9 @@
   "attrs": [],
   "labels": {
     "de": "Einmachglas",
-    "en": "Preserving jar"
+    "en": "Preserving jar",
+    "ru": "Стеклянная банка для заготовок",
+    "uk": "Скляна банка для консервування"
   },
   "source": {
     "authority": "awm",
@@ -33,7 +28,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "glas_weiss"
@@ -42,7 +39,9 @@
   ],
   "explanation": {
     "de": "Farblose Gläser gehören in den Weißglas-Container. Leer reicht, ausspülen musst du nicht.",
-    "en": "Clear jars go in the clear-glass container. Empty is enough, no need to rinse."
+    "en": "Clear jars go in the clear-glass container. Empty is enough, no need to rinse.",
+    "ru": "Бесцветные банки идут в контейнер для бесцветного стекла. Достаточно, чтобы банка была пустой, мыть её не нужно.",
+    "uk": "Безбарвні банки йдуть у контейнер для безбарвного скла. Досить, щоб банка була порожня, мити її не потрібно."
   },
   "sources": [
     {

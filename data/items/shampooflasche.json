@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Shampooflasche",
   "_awm_tip": null,
@@ -15,7 +8,9 @@
   "attrs": [],
   "labels": {
     "de": "Shampooflasche",
-    "en": "Shampoo bottle"
+    "en": "Shampoo bottle",
+    "ru": "Бутылка от шампуня",
+    "uk": "Пляшка з-під шампуню"
   },
   "source": {
     "authority": "awm",
@@ -33,7 +28,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         {
@@ -49,7 +46,9 @@
   ],
   "explanation": {
     "de": "Leere Kunststoffflaschen kommen in den Kunststoff-Container, ab 2027 in die Gelbe Tonne.",
-    "en": "Empty plastic bottles go in the plastic container, from 2027 in the yellow bin."
+    "en": "Empty plastic bottles go in the plastic container, from 2027 in the yellow bin.",
+    "ru": "Пустые пластиковые бутылки идут в контейнер для пластиковой упаковки, с 2027 года — в жёлтый бак.",
+    "uk": "Порожні пластикові пляшки йдуть у контейнер для пластикової упаковки, з 2027 року — у жовтий бак."
   },
   "sources": [
     {

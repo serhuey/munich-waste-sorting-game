@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Laborglas, Rauchglas, Bleiglas, Kristallglas",
   "_awm_tip": "Nicht im Glascontainer entsorgen. Das sind spezielle Glassorten, die sich mit Normalglas nicht recyclen lassen",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Kristallglas",
-    "en": "Crystal glass"
+    "en": "Crystal glass",
+    "ru": "Хрусталь",
+    "uk": "Кришталь"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Kristall- und Bleiglas schmilzt anders als Flaschenglas und verdirbt die Schmelze. Es gehört in den Restmüll, nie in den Glascontainer.",
-    "en": "Crystal and lead glass melts differently from bottle glass and spoils the batch. It goes in the residual bin, never in the glass container."
+    "en": "Crystal and lead glass melts differently from bottle glass and spoils the batch. It goes in the residual bin, never in the glass container.",
+    "ru": "Хрусталь и свинцовое стекло плавятся не так, как бутылочное, и портят всю плавку. Их место в остаточных отходах, а не в контейнере для стекла.",
+    "uk": "Кришталь і свинцеве скло плавляться не так, як пляшкове, і псують усю плавку. Їхнє місце в залишкових відходах, а не в контейнері для скла."
   }
 }

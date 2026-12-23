@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Joghurtbecher",
   "_awm_tip": "Mehrweggläser für Joghurt reduzieren die Abfallmenge",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Joghurtbecher",
-    "en": "Yoghurt pot"
+    "en": "Yoghurt pot",
+    "ru": "Стаканчик от йогурта",
+    "uk": "Стаканчик з-під йогурту"
   },
   "source": {
     "authority": "awm",
@@ -35,14 +30,18 @@
       "kind": "composite",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "parts": [
         {
           "id": "becher",
           "labels": {
             "de": "Becher",
-            "en": "Pot"
+            "en": "Pot",
+            "ru": "Стаканчик",
+            "uk": "Стаканчик"
           },
           "destinations": [
             {
@@ -56,14 +55,18 @@
           ],
           "explanation": {
             "de": "Der leere Becher ist Kunststoff: in den Kunststoff-Container, ab 2027 in die Gelbe Tonne.",
-            "en": "The empty pot is plastic: into the plastic container, from 2027 into the yellow bin."
+            "en": "The empty pot is plastic: into the plastic container, from 2027 into the yellow bin.",
+            "ru": "Пустой стаканчик пластиковый: в контейнер для пластиковой упаковки, с 2027 года — в жёлтый бак.",
+            "uk": "Порожній стаканчик пластиковий: у контейнер для пластикової упаковки, з 2027 року — у жовтий бак."
           }
         },
         {
           "id": "deckel",
           "labels": {
             "de": "Aludeckel",
-            "en": "Aluminium lid"
+            "en": "Aluminium lid",
+            "ru": "Крышка из фольги",
+            "uk": "Кришка з фольги"
           },
           "destinations": [
             {
@@ -77,7 +80,9 @@
           ],
           "explanation": {
             "de": "Der Deckel ist Aluminium, also Metall: in den Metall-Container, ab 2027 ebenfalls in die Gelbe Tonne.",
-            "en": "The lid is aluminium, so metal: into the metal container, from 2027 into the yellow bin as well."
+            "en": "The lid is aluminium, so metal: into the metal container, from 2027 into the yellow bin as well.",
+            "ru": "Крышка алюминиевая, то есть металл: в контейнер для металла, с 2027 года — тоже в жёлтый бак.",
+            "uk": "Кришка алюмінієва, тобто метал: у контейнер для металу, з 2027 року — теж у жовтий бак."
           }
         }
       ]
@@ -85,7 +90,9 @@
   ],
   "explanation": {
     "de": "Becher und Deckel sind zwei Materialien. Zieh den Deckel ganz ab, dann landet jedes Teil im richtigen Container. Auswaschen ist nicht nötig, leer reicht.",
-    "en": "Pot and lid are two materials. Pull the lid off completely and each part lands in the right container. No need to rinse – empty is enough."
+    "en": "Pot and lid are two materials. Pull the lid off completely and each part lands in the right container. No need to rinse – empty is enough.",
+    "ru": "Стаканчик и крышка — это два материала. Оторви крышку полностью, тогда каждая часть попадёт в свой контейнер. Мыть не нужно, достаточно, чтобы было пусто.",
+    "uk": "Стаканчик і кришка — це два матеріали. Відірви кришку повністю, тоді кожна частина потрапить у свій контейнер. Мити не потрібно, досить, щоб було порожньо."
   },
   "sources": [
     {

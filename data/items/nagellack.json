@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Nagellack und -entferner",
   "_awm_tip": null,
@@ -20,7 +13,9 @@
   ],
   "labels": {
     "de": "Nagellack und Entferner",
-    "en": "Nail polish and remover"
+    "en": "Nail polish and remover",
+    "ru": "Лак для ногтей и жидкость для снятия",
+    "uk": "Лак для нігтів і рідина для зняття"
   },
   "source": {
     "authority": "awm",
@@ -39,7 +34,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "giftmobil",
@@ -49,6 +46,8 @@
   ],
   "explanation": {
     "de": "Nagellack und Entferner enthalten Lösemittel. Beides gehört zum Giftmobil oder zur Problemstoffannahme am Wertstoffhof.",
-    "en": "Nail polish and remover contain solvents. They go to the hazardous-waste van or the hazardous desk at the recycling centre."
+    "en": "Nail polish and remover contain solvents. They go to the hazardous-waste van or the hazardous desk at the recycling centre.",
+    "ru": "В лаке для ногтей и в жидкости для его снятия есть растворители. И то и другое сдают в машину Giftmobil или в пункт приёма опасных отходов на территории Wertstoffhof.",
+    "uk": "У лаку для нігтів і в рідині для його зняття є розчинники. І те, і те здають у машину Giftmobil або в пункт приймання небезпечних відходів на території Wertstoffhof."
   }
 }

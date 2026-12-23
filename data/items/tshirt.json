@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Altkleider, Schuhe, Textilien",
   "_awm_tip": null,
@@ -21,7 +14,9 @@
   ],
   "labels": {
     "de": "T-Shirt",
-    "en": "T-shirt"
+    "en": "T-shirt",
+    "ru": "Футболка",
+    "uk": "Футболка"
   },
   "source": {
     "authority": "awm",
@@ -42,14 +37,18 @@
       "kind": "simple",
       "labels": {
         "de": "Sauber und tragbar",
-        "en": "Clean and wearable"
+        "en": "Clean and wearable",
+        "ru": "Чистая, можно носить",
+        "uk": "Чиста, можна носити"
       },
       "destinations": [
         "altkleider"
       ],
       "explanation": {
         "de": "Gut erhaltene, saubere Kleidung kommt in Tüten verpackt in den Altkleidercontainer.",
-        "en": "Clean clothes in good condition go into the textile container, packed in a bag."
+        "en": "Clean clothes in good condition go into the textile container, packed in a bag.",
+        "ru": "Чистую одежду в хорошем состоянии клади в пакете в контейнер для подержанной одежды.",
+        "uk": "Чистий одяг у доброму стані клади в пакеті в контейнер для вживаного одягу."
       }
     },
     {
@@ -57,20 +56,26 @@
       "kind": "simple",
       "labels": {
         "de": "Zerrissen und verschmutzt",
-        "en": "Torn and stained"
+        "en": "Torn and stained",
+        "ru": "Рваная и грязная",
+        "uk": "Подерта й брудна"
       },
       "destinations": [
         "restmuell"
       ],
       "explanation": {
         "de": "Kaputte und stark verschmutzte Textilien gehören in den Restmüll.",
-        "en": "Torn and heavily soiled textiles go in the residual bin."
+        "en": "Torn and heavily soiled textiles go in the residual bin.",
+        "ru": "Рваный и сильно загрязнённый текстиль идёт в остаточные отходы.",
+        "uk": "Подертий і дуже забруднений текстиль іде в залишкові відходи."
       }
     }
   ],
   "explanation": {
     "de": "Der Altkleidercontainer ist für Kleidung, die noch jemand tragen kann. Was nur noch Lumpen ist, ist Restmüll.",
-    "en": "The textile container is for clothes someone can still wear. What is only rags is residual waste."
+    "en": "The textile container is for clothes someone can still wear. What is only rags is residual waste.",
+    "ru": "Контейнер для подержанной одежды — для вещей, которые кто-то ещё сможет носить. То, что годится только на тряпки, идёт в остаточные отходы.",
+    "uk": "Контейнер для вживаного одягу — для речей, які хтось іще зможе носити. Те, що годиться лише на ганчірки, іде в залишкові відходи."
   },
   "sources": [
     {

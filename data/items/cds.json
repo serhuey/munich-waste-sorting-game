@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "CDs, CD-ROM, DVD",
   "_awm_tip": null,
@@ -21,7 +14,9 @@
   ],
   "labels": {
     "de": "CD",
-    "en": "CD"
+    "en": "CD",
+    "ru": "Компакт-диск",
+    "uk": "Компакт-диск"
   },
   "source": {
     "authority": "awm",
@@ -42,7 +37,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -51,6 +48,8 @@
   ],
   "explanation": {
     "de": "Einzelne CDs und DVDs gehören in den Restmüll, größere Mengen zum Wertstoffhof.",
-    "en": "Single CDs and DVDs go in the residual bin, larger amounts to the recycling centre."
+    "en": "Single CDs and DVDs go in the residual bin, larger amounts to the recycling centre.",
+    "ru": "Отдельные CD и DVD идут в остаточные отходы, а если их много — в пункт приёма (Wertstoffhof).",
+    "uk": "Окремі CD і DVD йдуть у залишкові відходи, а якщо їх багато — у пункт приймання (Wertstoffhof)."
   }
 }

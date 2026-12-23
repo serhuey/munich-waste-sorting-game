@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Toaster",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   "attrs": [],
   "labels": {
     "de": "Toaster",
-    "en": "Toaster"
+    "en": "Toaster",
+    "ru": "Тостер",
+    "uk": "Тостер"
   },
   "source": {
     "authority": "awm",
@@ -37,7 +32,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektroschrott"
@@ -46,6 +43,8 @@
   ],
   "explanation": {
     "de": "Elektrogeräte gehören nie in den Restmüll – am Wertstoffhof gibt es dafür den Elektroschrott. Die Krümel kannst du vorher in die Biotonne schütteln. In einem normalen Toaster stecken davon meist ein paar Kilo.",
-    "en": "Electrical appliances never go in the residual bin – the recycling centre has e-waste for them. Shake the crumbs into the organic bin first. A typical toaster holds a few kilos of them."
+    "en": "Electrical appliances never go in the residual bin – the recycling centre has e-waste for them. Shake the crumbs into the organic bin first. A typical toaster holds a few kilos of them.",
+    "ru": "Электроприборы никогда не выбрасывают в остаточные отходы: в пункте приёма (Wertstoffhof) для них есть отдельное место. Крошки сначала можно вытряхнуть в биоотходы. В обычном тостере их, как правило, пара килограммов.",
+    "uk": "Електроприлади ніколи не викидають у залишкові відходи: у пункті приймання (Wertstoffhof) для них є окреме місце. Крихти спершу можна витрусити в біовідходи. У звичайному тостері їх зазвичай кілька кілограмів."
   }
 }

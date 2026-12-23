@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "LED-Lampen",
   "_awm_tip": null,
@@ -20,7 +13,9 @@
   "attrs": [],
   "labels": {
     "de": "LED-Lampe",
-    "en": "LED bulb"
+    "en": "LED bulb",
+    "ru": "Светодиодная лампа",
+    "uk": "Світлодіодна лампа"
   },
   "source": {
     "authority": "awm",
@@ -40,7 +35,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektro_ruecknahme",
@@ -51,7 +48,9 @@
   ],
   "explanation": {
     "de": "LED-Lampen enthalten Elektronik und dürfen nicht in den Restmüll. Der Elektrohandel nimmt sie zurück.",
-    "en": "LED bulbs contain electronics and must not go in the residual bin. Electronics shops take them back."
+    "en": "LED bulbs contain electronics and must not go in the residual bin. Electronics shops take them back.",
+    "ru": "В светодиодных лампах есть электроника, в остаточные отходы их нельзя. Их принимают магазины электроники.",
+    "uk": "У світлодіодних лампах є електроніка, у залишкові відходи їх не можна. Їх приймають магазини електроніки."
   },
   "sources": [
     {

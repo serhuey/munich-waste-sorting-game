@@ -304,14 +304,14 @@ class GateTest(unittest.TestCase):
 
     LAW = {
         "authority": "law",
-        "reference": "BattG § 9 Abs. 1",
-        "url": "https://www.gesetze-im-internet.de/battg/__9.html",
+        "reference": "BattDG § 14 Abs. 1",
+        "url": "https://www.gesetze-im-internet.de/battdg/__14.html",
         "verified_by": "sergei",
         "verified_on": "2026-08-20",
     }
 
     def test_law_only_source_is_accepted(self):
-        self.item(id="pfandflasche", source=dict(self.LAW, reference="VerpackG § 31"))
+        self.item(id="pfandflasche", source=dict(self.LAW, reference="VerpackDG § 46"))
         _, report = self.build()
         self.assertEqual(report["included"], ["pfandflasche"], report["excluded"])
 
@@ -472,10 +472,37 @@ class GateTest(unittest.TestCase):
         self.assertIsNone(content)
         self.assertTrue(any("no key tier" in f for f in report["fatal"]), report["fatal"])
 
-    def test_a_third_language_needs_only_a_file(self):
+    def add_french(self):
         self.write("data/i18n/fr.json", {"play": "Jouer", "tier": "Niveau {n}"})
-        content, _ = self.build()
-        self.assertEqual(sorted(content["i18n"]), ["de", "en", "fr"])
+        places = bd.load_json(os.path.join(self.repo, "data", "places.json"))
+        for p in places["places"]:
+            for holder in [p] + p["containers"]:
+                holder["labels"]["fr"] = "fr"
+        self.write("data/places.json", places)
+
+    def test_a_third_language_needs_only_text(self):
+        self.add_french()
+        fr = {"de": "x", "en": "x", "fr": "x"}
+        self.item(labels=fr, explanation=fr,
+                  variants=[dict(ITEM["variants"][0], labels=fr)])
+        content, report = self.build()
+        self.assertEqual(list(content["i18n"]), ["de", "en", "fr"])
+        self.assertEqual(report["included"], ["pizzakarton"], report["excluded"])
+
+    def test_a_new_interface_language_is_required_of_the_objects(self):
+        # Otherwise the game would show a French menu over German objects.
+        self.add_french()
+        self.item()
+        _, report = self.build()
+        self.assertEqual(report["included"], [])
+        self.assertIn("labels: no text in language fr", report["excluded"][0][1])
+        self.assertIn("explanation: no text in language fr", report["excluded"][0][1])
+
+    def test_a_container_without_a_name_in_one_language_stops_the_build(self):
+        self.write("data/i18n/fr.json", {"play": "Jouer", "tier": "Niveau {n}"})
+        content, report = self.build()
+        self.assertIsNone(content)
+        self.assertIn("container papier: no text in language fr", report["fatal"])
 
     def test_a_placeholder_that_differs_between_languages_is_fatal(self):
         self.write("data/i18n/en.json", {"play": "Play", "tier": "Level {level}"})

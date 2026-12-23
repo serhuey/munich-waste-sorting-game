@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Batterien, Knopfzellen",
   "_awm_tip": null,
@@ -19,7 +12,9 @@
   "attrs": [],
   "labels": {
     "de": "Batterien",
-    "en": "Batteries"
+    "en": "Batteries",
+    "ru": "Батарейки",
+    "uk": "Батарейки"
   },
   "source": {
     "authority": "awm",
@@ -38,7 +33,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "batteriebox",
@@ -49,7 +46,9 @@
   ],
   "explanation": {
     "de": "Batterien gehören nie in den Restmüll. Jedes Geschäft, das Batterien verkauft, hat eine Sammelbox – meist gleich am Eingang.",
-    "en": "Batteries never go in the residual bin. Every shop that sells batteries has a collection box, usually right by the entrance."
+    "en": "Batteries never go in the residual bin. Every shop that sells batteries has a collection box, usually right by the entrance.",
+    "ru": "Батарейкам никогда не место в остаточных отходах. В каждом магазине, где их продают, есть ящик для сбора — обычно прямо у входа.",
+    "uk": "Батарейкам ніколи не місце в залишкових відходах. У кожному магазині, де їх продають, є скринька для збору — зазвичай просто біля входу."
   },
   "sources": [
     {

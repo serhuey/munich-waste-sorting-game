@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Arzneimittel, Medikamente",
   "_awm_tip": null,
@@ -21,7 +14,9 @@
   ],
   "labels": {
     "de": "Alte Medikamente",
-    "en": "Old medicines"
+    "en": "Old medicines",
+    "ru": "Старые лекарства",
+    "uk": "Старі ліки"
   },
   "source": {
     "authority": "awm",
@@ -41,7 +36,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell",
@@ -52,6 +49,8 @@
   ],
   "explanation": {
     "de": "In München dürfen Medikamente in den Restmüll – er wird verbrannt. Giftmobil und Wertstoffhof nehmen sie auch. Aber nie in die Toilette oder ins Waschbecken!",
-    "en": "In Munich medicines may go in the residual bin – it is incinerated. The van and the recycling centre take them too. But never down the toilet or sink!"
+    "en": "In Munich medicines may go in the residual bin – it is incinerated. The van and the recycling centre take them too. But never down the toilet or sink!",
+    "ru": "В Мюнхене лекарства можно выбрасывать в остаточные отходы: их сжигают. Машина Giftmobil и пункт приёма (Wertstoffhof) их тоже берут. Но никогда не в унитаз и не в раковину!",
+    "uk": "У Мюнхені ліки можна викидати в залишкові відходи: їх спалюють. Машина Giftmobil і пункт приймання (Wertstoffhof) їх теж беруть. Але ніколи не в унітаз і не в раковину!"
   }
 }

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Regale",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   "attrs": [],
   "labels": {
     "de": "Regal",
-    "en": "Shelf"
+    "en": "Shelf",
+    "ru": "Стеллаж",
+    "uk": "Стелаж"
   },
   "source": {
     "authority": "awm",
@@ -38,7 +33,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "sperrmuell"
@@ -47,6 +44,8 @@
   ],
   "explanation": {
     "de": "Möbel sind Sperrmüll: am Wertstoffhof bis 2 m³ am Tag kostenlos.",
-    "en": "Furniture is bulky waste: up to 2 m³ a day free at the recycling centre."
+    "en": "Furniture is bulky waste: up to 2 m³ a day free at the recycling centre.",
+    "ru": "Мебель — это крупный мусор: пункт приёма (Wertstoffhof) берёт до 2 м³ в день бесплатно.",
+    "uk": "Меблі — це великогабаритні відходи: пункт приймання (Wertstoffhof) бере до 2 м³ на день безкоштовно."
   }
 }

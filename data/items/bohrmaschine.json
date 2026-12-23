@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Bohrmaschine",
   "_awm_tip": null,
@@ -21,7 +14,9 @@
   ],
   "labels": {
     "de": "Akku-Bohrmaschine",
-    "en": "Cordless drill"
+    "en": "Cordless drill",
+    "ru": "Аккумуляторная дрель",
+    "uk": "Акумуляторний дриль"
   },
   "source": {
     "authority": "awm",
@@ -42,14 +37,18 @@
       "kind": "composite",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "parts": [
         {
           "id": "akku",
           "labels": {
             "de": "Akku",
-            "en": "Battery pack"
+            "en": "Battery pack",
+            "ru": "Аккумулятор",
+            "uk": "Акумулятор"
           },
           "destinations": [
             "batterien",
@@ -58,21 +57,27 @@
           ],
           "explanation": {
             "de": "Den Akku nimmst du ab – er kommt zu den Batterien.",
-            "en": "The battery pack comes off – it goes with the batteries."
+            "en": "The battery pack comes off – it goes with the batteries.",
+            "ru": "Аккумулятор сними — он идёт к батарейкам.",
+            "uk": "Акумулятор зніми — він іде до батарейок."
           }
         },
         {
           "id": "geraet",
           "labels": {
             "de": "Gerät",
-            "en": "Drill"
+            "en": "Drill",
+            "ru": "Сама дрель",
+            "uk": "Сам дриль"
           },
           "destinations": [
             "elektroschrott"
           ],
           "explanation": {
             "de": "Die Maschine selbst ist Elektroschrott.",
-            "en": "The drill itself is e-waste."
+            "en": "The drill itself is e-waste.",
+            "ru": "Сама дрель — это электроприбор.",
+            "uk": "Сам дриль — це електроприлад."
           }
         }
       ]
@@ -80,7 +85,9 @@
   ],
   "explanation": {
     "de": "Ein abnehmbarer Akku wird vor der Abgabe herausgenommen: Gerät und Akku werden getrennt verwertet.",
-    "en": "A removable battery comes out before you hand the device in: device and battery are recycled separately."
+    "en": "A removable battery comes out before you hand the device in: device and battery are recycled separately.",
+    "ru": "Съёмный аккумулятор перед сдачей вынимают: прибор и аккумулятор перерабатывают отдельно.",
+    "uk": "Знімний акумулятор перед здаванням виймають: прилад і акумулятор переробляють окремо."
   },
   "sources": [
     {

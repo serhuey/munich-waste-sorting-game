@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Handy, Smartphone",
   "_awm_tip": null,
@@ -19,7 +12,9 @@
   "attrs": [],
   "labels": {
     "de": "Handy",
-    "en": "Mobile phone"
+    "en": "Mobile phone",
+    "ru": "Мобильный телефон",
+    "uk": "Мобільний телефон"
   },
   "source": {
     "authority": "awm",
@@ -39,7 +34,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektro_ruecknahme",
@@ -49,7 +46,9 @@
   ],
   "explanation": {
     "de": "Ein Handy steckt voller wertvoller und giftiger Stoffe. Es ist kleiner als 25 cm, also nimmt es der Elektrohandel zurück. Lösch vorher deine Daten.",
-    "en": "A phone is full of valuable and toxic materials. It is under 25 cm, so electronics shops must take it back. Wipe your data first."
+    "en": "A phone is full of valuable and toxic materials. It is under 25 cm, so electronics shops must take it back. Wipe your data first.",
+    "ru": "В телефоне полно ценных и ядовитых веществ. Он меньше 25 см, поэтому его примет магазин электроники. Сначала удали свои данные.",
+    "uk": "У телефоні повно цінних і отруйних речовин. Він менший за 25 см, тому його прийме магазин електроніки. Спершу видали свої дані."
   },
   "sources": [
     {

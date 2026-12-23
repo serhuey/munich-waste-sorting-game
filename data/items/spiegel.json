@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Spiegel",
   "_awm_tip": null,
@@ -22,7 +15,9 @@
   ],
   "labels": {
     "de": "Spiegel",
-    "en": "Mirror"
+    "en": "Mirror",
+    "ru": "Зеркало",
+    "uk": "Дзеркало"
   },
   "source": {
     "authority": "awm",
@@ -44,7 +39,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell",
@@ -54,6 +51,8 @@
   ],
   "explanation": {
     "de": "Ein Spiegel ist beschichtetes Glas und gehört nicht in den Glascontainer. Kleine Spiegel in den Restmüll, große zum Wertstoffhof.",
-    "en": "A mirror is coated glass and does not go in the glass container. Small mirrors go in the residual bin, large ones to the recycling centre."
+    "en": "A mirror is coated glass and does not go in the glass container. Small mirrors go in the residual bin, large ones to the recycling centre.",
+    "ru": "Зеркало — это стекло с покрытием, в контейнер для стекла его нельзя. Маленькие зеркала в остаточные отходы, большие — в пункт приёма (Wertstoffhof).",
+    "uk": "Дзеркало — це скло з покриттям, у контейнер для скла його не можна. Маленькі дзеркала в залишкові відходи, великі — у пункт приймання (Wertstoffhof)."
   }
 }

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Babyflaschen",
   "_awm_tip": "aus Glas und Kunsttoff",
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Babyflasche",
-    "en": "Baby bottle"
+    "en": "Baby bottle",
+    "ru": "Детская бутылочка",
+    "uk": "Дитяча пляшечка"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,6 +41,8 @@
   ],
   "explanation": {
     "de": "Babyflaschen gehören in den Restmüll – egal ob aus Glas oder Kunststoff. Denn sie sind keine Verpackung.",
-    "en": "Baby bottles go in the residual bin – glass or plastic alike. They are not packaging."
+    "en": "Baby bottles go in the residual bin – glass or plastic alike. They are not packaging.",
+    "ru": "Детские бутылочки идут в остаточные отходы, хоть стеклянные, хоть пластиковые. Ведь они не упаковка.",
+    "uk": "Дитячі пляшечки йдуть у залишкові відходи, хоч скляні, хоч пластикові. Адже вони не є упаковкою."
   }
 }

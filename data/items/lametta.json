@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Lametta",
   "_awm_tip": null,
@@ -21,7 +14,9 @@
   ],
   "labels": {
     "de": "Lametta",
-    "en": "Tinsel"
+    "en": "Tinsel",
+    "ru": "Ёлочный дождик",
+    "uk": "Ялинковий дощик"
   },
   "source": {
     "authority": "awm",
@@ -41,14 +36,18 @@
       "kind": "simple",
       "labels": {
         "de": "Kunststoff oder Alu",
-        "en": "Plastic or aluminium"
+        "en": "Plastic or aluminium",
+        "ru": "Пластик или алюминий",
+        "uk": "Пластик або алюміній"
       },
       "destinations": [
         "restmuell"
       ],
       "explanation": {
         "de": "Heutiges Lametta aus Kunststoff oder Aluminium gehört in den Restmüll.",
-        "en": "Today's tinsel, made of plastic or aluminium, goes in the residual bin."
+        "en": "Today's tinsel, made of plastic or aluminium, goes in the residual bin.",
+        "ru": "Современный дождик из пластика или алюминия идёт в остаточные отходы.",
+        "uk": "Сучасний дощик із пластику або алюмінію йде в залишкові відходи."
       }
     },
     {
@@ -56,7 +55,9 @@
       "kind": "simple",
       "labels": {
         "de": "Alt, aus Blei",
-        "en": "Old, made of lead"
+        "en": "Old, made of lead",
+        "ru": "Старый, из свинца",
+        "uk": "Старий, зі свинцю"
       },
       "destinations": [
         "giftmobil",
@@ -64,12 +65,16 @@
       ],
       "explanation": {
         "de": "Altes Bleilametta ist giftig und gehört zum Giftmobil oder zum Wertstoffhof.",
-        "en": "Old lead tinsel is toxic and goes to the hazardous-waste van or the recycling centre."
+        "en": "Old lead tinsel is toxic and goes to the hazardous-waste van or the recycling centre.",
+        "ru": "Старый свинцовый дождик ядовит: его сдают в машину Giftmobil или в пункт приёма (Wertstoffhof).",
+        "uk": "Старий свинцевий дощик отруйний: його здають у машину Giftmobil або в пункт приймання (Wertstoffhof)."
       }
     }
   ],
   "explanation": {
     "de": "Lass nie Lametta am Christbaum hängen – sonst landet es im Kompost.",
-    "en": "Never leave tinsel on the Christmas tree – otherwise it ends up in the compost."
+    "en": "Never leave tinsel on the Christmas tree – otherwise it ends up in the compost.",
+    "ru": "Никогда не оставляй дождик на ёлке, иначе он попадёт в компост.",
+    "uk": "Ніколи не лишай дощик на ялинці, інакше він потрапить у компост."
   }
 }

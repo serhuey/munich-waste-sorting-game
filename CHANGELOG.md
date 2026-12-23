@@ -3,6 +3,22 @@
 What changed for a player, release by release. How the numbers are chosen:
 [`docs/RELEASING.md`](docs/RELEASING.md).
 
+## 1.2.0 — 2026-12-23
+
+- Russian and Ukrainian: the interface, all 106 objects with their explanations,
+  the places, the notices and the finale. The game opens in the browser's
+  language, and the title screen switches between all four.
+- Five packaging objects — the empty spray can, the drinks carton, the coffee
+  capsule, the crown cap, the plastic bag — now say in their explanation that
+  they go into the yellow bin from 2027. With the new rules the yellow bin
+  counted as right while the text below it still named the old container.
+- The Christmas-tree finale plays the 2026/27 season: collection points from
+  7 January to 5 February 2027, schools and nurseries on 7–8 and 11–13 January.
+- The notice shown from 1 January says that the plastic and metal containers are
+  being removed bit by bit. Before, it said they were already gone.
+- On phones up to 400 pixels wide the place tabs take less room, so an object
+  has more height to fall through.
+
 ## 1.1.1 — 2026-12-13
 
 - With the new rules, packaging is now met at home together with the yellow

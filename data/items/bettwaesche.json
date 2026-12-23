@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Bettwäsche",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   "attrs": [],
   "labels": {
     "de": "Bettwäsche",
-    "en": "Bed linen"
+    "en": "Bed linen",
+    "ru": "Постельное бельё",
+    "uk": "Постільна білизна"
   },
   "source": {
     "authority": "awm",
@@ -36,7 +31,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "altkleider"
@@ -45,7 +42,9 @@
   ],
   "explanation": {
     "de": "Brauchbare Bettwäsche gehört wie Kleidung in den Altkleidercontainer – in einer Tüte.",
-    "en": "Usable bed linen goes in the textile container like clothing – in a bag."
+    "en": "Usable bed linen goes in the textile container like clothing – in a bag.",
+    "ru": "Бельё, которое ещё послужит, кладут, как и одежду, в контейнер для подержанной одежды — в пакете.",
+    "uk": "Білизну, яка ще послужить, кладуть, як і одяг, у контейнер для вживаного одягу — у пакеті."
   },
   "sources": [
     {

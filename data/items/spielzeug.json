@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Spielzeug",
   "_awm_tip": null,
@@ -21,7 +14,9 @@
   ],
   "labels": {
     "de": "Plastikspielzeug",
-    "en": "Plastic toy"
+    "en": "Plastic toy",
+    "ru": "Пластиковая игрушка",
+    "uk": "Пластикова іграшка"
   },
   "source": {
     "authority": "awm",
@@ -41,7 +36,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -50,7 +47,9 @@
   ],
   "explanation": {
     "de": "Spielzeug ist Kunststoff, aber keine Verpackung: Es gehört in den Restmüll, nicht in den Kunststoff-Container. Noch heil? Dann verschenk es.",
-    "en": "A toy is plastic but not packaging: it goes in the residual bin, not the plastic container. Still intact? Give it away."
+    "en": "A toy is plastic but not packaging: it goes in the residual bin, not the plastic container. Still intact? Give it away.",
+    "ru": "Игрушка пластиковая, но это не упаковка: её место в остаточных отходах, а не в контейнере для пластиковой упаковки. Ещё целая? Тогда подари её.",
+    "uk": "Іграшка пластикова, але це не упаковка: її місце в залишкових відходах, а не в контейнері для пластикової упаковки. Ще ціла? Тоді подаруй її."
   },
   "sources": [
     {

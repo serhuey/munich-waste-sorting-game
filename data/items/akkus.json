@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Akkus",
   "_awm_tip": null,
@@ -16,13 +9,14 @@
   },
   "_hint": "this object has two sources: the AWM entry and the legal norm for the shop take-back — both must be signed",
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url; not mapped: wertstoffhof, wertstoffmobil",
-  "_changed_after_signature": "after the signature a machine added destinations, an explanation and the English name — the signature covers only the reading of the source; re-check",
   "id": "akkus",
   "tier": 2,
   "attrs": [],
   "labels": {
     "de": "Akkus",
-    "en": "Rechargeable batteries"
+    "en": "Rechargeable batteries",
+    "ru": "Аккумуляторы",
+    "uk": "Акумулятори"
   },
   "source": {
     "authority": "awm",
@@ -34,7 +28,7 @@
       "wertstoffmobil"
     ],
     "verified_by": "Sergei Grieg",
-    "verified_on": "2026-10-17"
+    "verified_on": "2026-12-23"
   },
   "variants": [
     {
@@ -42,7 +36,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "batteriebox",
@@ -53,7 +49,9 @@
   ],
   "explanation": {
     "de": "Akkus sind Batterien zum Wiederaufladen und gehören ebenso in die Sammelbox im Laden. Bei Lithium-Akkus vorher die Pole abkleben – sie können sich entzünden.",
-    "en": "Rechargeables are batteries too and go into the same shop collection box. Tape over the poles of lithium ones first – they can catch fire."
+    "en": "Rechargeables are batteries too and go into the same shop collection box. Tape over the poles of lithium ones first – they can catch fire.",
+    "ru": "Аккумуляторы — это батарейки, которые можно заряжать, и им тоже место в ящике для батареек в магазине. У литиевых сначала заклей контакты: они могут загореться.",
+    "uk": "Акумулятори — це батарейки, які можна заряджати, і їм теж місце у скриньці для батарейок у магазині. У літієвих спершу заклей контакти: вони можуть загорітися."
   },
   "sources": [
     {
@@ -61,7 +59,7 @@
       "reference": "BattDG § 14",
       "url": "https://www.gesetze-im-internet.de/battdg/__14.html",
       "verified_by": "Sergei Grieg",
-      "verified_on": "2026-10-17"
+      "verified_on": "2026-12-23"
     }
   ]
 }

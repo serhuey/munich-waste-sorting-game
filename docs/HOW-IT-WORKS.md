@@ -68,7 +68,7 @@ ships.
 
 Five places, one per tier, in the order a newcomer meets them: home, the shop,
 the recycling island, the recycling centre, the hazardous drop-off. Each has
-containers with an id, labels in German and English, and optional `from` /
+containers with an id, labels in every language of the game, and optional `from` /
 `until` dates. `until` is exclusive.
 
 The **1 January 2027 switch** is nothing but dates in this file: the yellow bin
@@ -141,9 +141,23 @@ rules it describes. `notices` open on every session start inside their window
 
 ### Interface strings — `data/i18n/`
 
-One file per language, German as the reference. A third language is one more
-file and no code. The build refuses a bundle where any key or `{placeholder}`
-differs from German.
+One file per language, German as the reference: `de`, `en`, `ru`, `uk`. The
+build refuses a bundle where any key or `{placeholder}` differs from German.
+
+**These files also decide which languages the content must have.** The build
+reads the list from this folder, so a new file makes its language required of
+every object, place, notice and finale text: an object without it is left out
+and named, a container without it stops the build. Until 1.2.0 the list was
+written a second time in the build script, and a new interface file alone would
+have given a translated menu over German objects without a warning.
+
+A new language is therefore text and no code, with one exception: headings are
+drawn in the game's own pixel alphabet (`GLYPHS` in `game/js/pixel.js`), which
+holds Latin and Cyrillic. A character it lacks is drawn as `?`; `run.mjs` checks
+every heading of every language for that. Turkish needs its own letters there.
+
+The signature on an object covers the sorting rule. Translations are made from
+the signed German text and carry no signature of their own.
 
 ---
 
@@ -163,10 +177,10 @@ What it refuses, item by item, with the reason printed:
 - a destination that does not exist, or that is not yet on the belt at the
   object's tier;
 - a composite variant without `separable`, several variants without `examine`,
-  nested parts, missing languages.
+  nested parts, a text missing in one of the languages.
 
 Fatal for the whole build: no places, a broken ladder, no snapshot, a language
-file out of step with German, a `VERSION` that is not `MAJOR.MINOR.PATCH`.
+file out of step with German, a place or container unnamed in one language, a `VERSION` that is not `MAJOR.MINOR.PATCH`.
 
 `--fixtures` relaxes exactly one thing — signatures — and marks everything it
 let through as `unverified`. A signed item that later gained an unsigned source
@@ -357,9 +371,10 @@ python3 tools/awm_lexikon.py diff --latest       # what changed since the last o
 
 The form lists drafts on the left. Each shows the source link, destinations as
 checkboxes built from `places.json` — a container that does not exist cannot be
-chosen — explanations in both languages, and a signature. Under **Other** are
+chosen — explanations in every language, and a signature. Under **Other** are
 the signatures that are not drafts: the composition of places, items in the
-game that gained an unsigned source, the finale and the notices. The full
+game that gained an unsigned source or whose text changed after the signature,
+the finale and the notices. The full
 procedure is in [`VERIFYING.md`](VERIFYING.md).
 
 ---
@@ -384,7 +399,7 @@ URL handles for development — none of them changes a rule:
 | `?tier=3` | Start at a tier |
 | `?finale=1` | Go straight to the tree |
 | `?slow=4` | Every fall four times slower |
-| `?lang=en` | Choose the language |
+| `?lang=ru` | Choose the language: `de`, `en`, `ru`, `uk` |
 
 With any handle present, the engine's parts are reachable from the console as
 `window.__game`.

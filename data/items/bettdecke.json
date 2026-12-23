@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Bettdecken",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   ],
   "labels": {
     "de": "Bettdecke",
-    "en": "Duvet"
+    "en": "Duvet",
+    "ru": "Одеяло",
+    "uk": "Ковдра"
   },
   "source": {
     "authority": "awm",
@@ -37,7 +32,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell",
@@ -47,6 +44,8 @@
   ],
   "explanation": {
     "de": "Eine Bettdecke darf in den Restmüll, wenn sie hineinpasst – sonst bringst du sie zum Wertstoffhof.",
-    "en": "A duvet may go in the residual bin if it fits – otherwise take it to the recycling centre."
+    "en": "A duvet may go in the residual bin if it fits – otherwise take it to the recycling centre.",
+    "ru": "Одеяло можно выбросить в остаточные отходы, если оно туда помещается. Если нет — отвези его в пункт приёма (Wertstoffhof).",
+    "uk": "Ковдру можна викинути в залишкові відходи, якщо вона туди вміщується. Якщо ні — відвези її в пункт приймання (Wertstoffhof)."
   }
 }

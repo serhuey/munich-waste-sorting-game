@@ -3,7 +3,7 @@
     "url": "https://www.awm-muenchen.de/abfall-entsorgen/abgabestellen/wertstoffinseln",
     "fetched": "2026-08-27",
     "confirmed_by": "Sergei Grieg",
-    "confirmed_on": "2026-10-17",
+    "confirmed_on": "2026-12-23",
     "note": "The set of containers at the Wertstoffinsel is taken from this page: glass in three colours, Kunststoffverpackungen separately, Metalle separately. From 2027 plastic, composites and metal move to the Gelbe Tonne; glass stays on the islands. confirmed_by is set by the person who read the page."
   },
   "_comment": "Places and containers. One edition for all time: a container lives between from and until. until is exclusive — a container with until 2027-01-01 works through 31 December 2026. So the switch on 1 January 2027 needs neither a deployment nor a code change (KTD5).",
@@ -11,57 +11,57 @@
     {
       "id": "home",
       "tier": 1,
-      "labels": { "de": "Zuhause", "en": "At home" },
+      "labels": { "de": "Zuhause", "en": "At home", "ru": "Дома", "uk": "Вдома" },
       "containers": [
-        { "id": "restmuell", "glyph": "▬", "pattern": "solid",  "labels": { "de": "Restmülltonne", "en": "Residual waste" } },
-        { "id": "papier",    "glyph": "▤", "pattern": "lines",  "labels": { "de": "Papiertonne",   "en": "Paper" } },
-        { "id": "bio",       "glyph": "❦", "pattern": "dots",   "labels": { "de": "Biotonne",      "en": "Organic waste" } },
+        { "id": "restmuell", "glyph": "▬", "pattern": "solid",  "labels": { "de": "Restmülltonne", "en": "Residual waste", "ru": "Остаточные отходы", "uk": "Залишкові відходи" } },
+        { "id": "papier",    "glyph": "▤", "pattern": "lines",  "labels": { "de": "Papiertonne",   "en": "Paper", "ru": "Бумага", "uk": "Папір" } },
+        { "id": "bio",       "glyph": "❦", "pattern": "dots",   "labels": { "de": "Biotonne",      "en": "Organic waste", "ru": "Биоотходы", "uk": "Біовідходи" } },
         { "id": "gelbe_tonne", "glyph": "◈", "pattern": "grid", "from": "2027-01-01",
-          "labels": { "de": "Gelbe Tonne", "en": "Yellow bin" } }
+          "labels": { "de": "Gelbe Tonne", "en": "Yellow bin", "ru": "Жёлтый бак", "uk": "Жовтий бак" } }
       ]
     },
     {
       "id": "shop",
       "tier": 2,
-      "labels": { "de": "Im Laden", "en": "At the shop" },
+      "labels": { "de": "Im Laden", "en": "At the shop", "ru": "Магазин", "uk": "Магазин" },
       "containers": [
-        { "id": "pfandautomat",     "glyph": "⭗", "pattern": "rings",  "labels": { "de": "Pfandautomat",        "en": "Deposit machine" } },
-        { "id": "batteriebox",      "glyph": "⊞", "pattern": "checks", "labels": { "de": "Batteriebox",         "en": "Battery box" } },
-        { "id": "elektro_ruecknahme", "glyph": "⌁", "pattern": "zigzag", "labels": { "de": "Rücknahme Elektro", "en": "Electronics take-back" } }
+        { "id": "pfandautomat",     "glyph": "⭗", "pattern": "rings",  "labels": { "de": "Pfandautomat",        "en": "Deposit machine", "ru": "Автомат для залоговой тары", "uk": "Автомат для заставної тари" } },
+        { "id": "batteriebox",      "glyph": "⊞", "pattern": "checks", "labels": { "de": "Batteriebox",         "en": "Battery box", "ru": "Ящик для батареек", "uk": "Скринька для батарейок" } },
+        { "id": "elektro_ruecknahme", "glyph": "⌁", "pattern": "zigzag", "labels": { "de": "Rücknahme Elektro", "en": "Electronics take-back", "ru": "Приём электроники", "uk": "Приймання електроніки" } }
       ]
     },
     {
       "id": "wertstoffinsel",
       "tier": 3,
-      "labels": { "de": "Wertstoffinsel", "en": "Recycling island" },
+      "labels": { "de": "Wertstoffinsel", "en": "Recycling island", "ru": "Остров вторсырья", "uk": "Острів вторсировини" },
       "containers": [
-        { "id": "glas_weiss", "glyph": "○", "pattern": "none",   "labels": { "de": "Weißglas",  "en": "Clear glass" } },
-        { "id": "glas_gruen", "glyph": "△", "pattern": "hatch",  "labels": { "de": "Grünglas",  "en": "Green glass" } },
-        { "id": "glas_braun", "glyph": "□", "pattern": "cross",  "labels": { "de": "Braunglas", "en": "Brown glass" } },
-        { "id": "altkleider", "glyph": "✂", "pattern": "weave",  "labels": { "de": "Altkleidercontainer", "en": "Textiles" } },
+        { "id": "glas_weiss", "glyph": "○", "pattern": "none",   "labels": { "de": "Weißglas",  "en": "Clear glass", "ru": "Бесцветное стекло", "uk": "Безбарвне скло" } },
+        { "id": "glas_gruen", "glyph": "△", "pattern": "hatch",  "labels": { "de": "Grünglas",  "en": "Green glass", "ru": "Зелёное стекло", "uk": "Зелене скло" } },
+        { "id": "glas_braun", "glyph": "□", "pattern": "cross",  "labels": { "de": "Braunglas", "en": "Brown glass", "ru": "Коричневое стекло", "uk": "Коричневе скло" } },
+        { "id": "altkleider", "glyph": "✂", "pattern": "weave",  "labels": { "de": "Altkleidercontainer", "en": "Textiles", "ru": "Подержанная одежда", "uk": "Вживаний одяг" } },
         { "id": "kunststoff", "glyph": "◇", "pattern": "grid", "until": "2027-01-01",
-          "labels": { "de": "Kunststoffverpackungen", "en": "Plastic packaging" } },
+          "labels": { "de": "Kunststoffverpackungen", "en": "Plastic packaging", "ru": "Пластиковая упаковка", "uk": "Пластикова упаковка" } },
         { "id": "metall", "glyph": "⬡", "pattern": "scales", "until": "2027-01-01",
-          "labels": { "de": "Metalle", "en": "Metals" } }
+          "labels": { "de": "Metalle", "en": "Metals", "ru": "Металл", "uk": "Метал" } }
       ]
     },
     {
       "id": "wertstoffhof",
       "tier": 4,
-      "labels": { "de": "Wertstoffhof", "en": "Recycling centre" },
+      "labels": { "de": "Wertstoffhof", "en": "Recycling centre", "ru": "Пункт приёма", "uk": "Пункт приймання" },
       "containers": [
-        { "id": "elektroschrott", "glyph": "⌘", "pattern": "grid",   "labels": { "de": "Elektroschrott", "en": "Electronic waste" } },
-        { "id": "batterien",      "glyph": "⊟", "pattern": "checks", "labels": { "de": "Batterien",      "en": "Batteries" } },
-        { "id": "sperrmuell",     "glyph": "▣", "pattern": "solid",  "labels": { "de": "Sperrmüll",      "en": "Bulky waste" } }
+        { "id": "elektroschrott", "glyph": "⌘", "pattern": "grid",   "labels": { "de": "Elektroschrott", "en": "Electronic waste", "ru": "Электроприборы", "uk": "Електроприлади" } },
+        { "id": "batterien",      "glyph": "⊟", "pattern": "checks", "labels": { "de": "Batterien",      "en": "Batteries", "ru": "Батарейки", "uk": "Батарейки" } },
+        { "id": "sperrmuell",     "glyph": "▣", "pattern": "solid",  "labels": { "de": "Sperrmüll",      "en": "Bulky waste", "ru": "Крупный мусор", "uk": "Великогабаритні відходи" } }
       ]
     },
     {
       "id": "problemabfall",
       "tier": 5,
-      "labels": { "de": "Problemabfall", "en": "Hazardous drop-off" },
+      "labels": { "de": "Problemabfall", "en": "Hazardous drop-off", "ru": "Опасные отходы", "uk": "Небезпечні відходи" },
       "containers": [
-        { "id": "giftmobil",           "glyph": "☣", "pattern": "hatch", "labels": { "de": "Giftmobil",              "en": "Hazardous waste van" } },
-        { "id": "problemstoffannahme", "glyph": "⚗", "pattern": "cross", "labels": { "de": "Problemstoffannahme",    "en": "Hazardous waste desk" } }
+        { "id": "giftmobil",           "glyph": "☣", "pattern": "hatch", "labels": { "de": "Giftmobil",              "en": "Hazardous waste van", "ru": "Машина Giftmobil", "uk": "Машина Giftmobil" } },
+        { "id": "problemstoffannahme", "glyph": "⚗", "pattern": "cross", "labels": { "de": "Problemstoffannahme",    "en": "Hazardous waste desk", "ru": "Приём опасных отходов", "uk": "Приймання небезпечних відходів" } }
       ]
     }
   ]

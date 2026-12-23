@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_hint": "the source is a legal norm; the AWM lexicon has no such entry",
   "id": "pfandflasche_einweg",
@@ -13,7 +6,9 @@
   "attrs": [],
   "labels": {
     "de": "Plastikflasche mit Pfand",
-    "en": "Plastic bottle with deposit"
+    "en": "Plastic bottle with deposit",
+    "ru": "Пластиковая бутылка с залогом",
+    "uk": "Пластикова пляшка із заставою"
   },
   "source": {
     "authority": "law",
@@ -28,7 +23,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "pfandautomat"
@@ -37,6 +34,8 @@
   ],
   "explanation": {
     "de": "Das Pfandzeichen bedeutet mindestens 25 Cent. Jeder Laden, der Einwegflaschen aus diesem Material verkauft, muss sie zurücknehmen – auch wenn du sie woanders gekauft hast. Kleine Läden unter 200 m² müssen nur die Marken zurücknehmen, die sie selbst verkaufen.",
-    "en": "The deposit logo means at least 25 cents. Any shop that sells single-use bottles of that material must take them back – even if you bought yours elsewhere. Small shops under 200 m² only have to take the brands they sell."
+    "en": "The deposit logo means at least 25 cents. Any shop that sells single-use bottles of that material must take them back – even if you bought yours elsewhere. Small shops under 200 m² only have to take the brands they sell.",
+    "ru": "Знак залога означает минимум 25 центов. Любой магазин, который продаёт одноразовые бутылки из такого материала, обязан их принять, даже если куплено в другом месте. Маленькие магазины до 200 м² обязаны принимать только те марки, которые продают сами.",
+    "uk": "Знак застави означає щонайменше 25 центів. Кожен магазин, який продає одноразові пляшки з такого матеріалу, зобов’язаний їх прийняти, навіть якщо куплено деінде. Маленькі магазини до 200 м² зобов’язані приймати лише ті марки, які продають самі."
   }
 }

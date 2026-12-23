@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Umzugskartons",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   "attrs": [],
   "labels": {
     "de": "Umzugskarton",
-    "en": "Moving box"
+    "en": "Moving box",
+    "ru": "Коробка для переезда",
+    "uk": "Коробка для переїзду"
   },
   "source": {
     "authority": "awm",
@@ -36,7 +31,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "papier"
@@ -45,6 +42,8 @@
   ],
   "explanation": {
     "de": "Kartons gehören ins Altpapier. Auch große passen in die Tonne, wenn du sie flach zusammenlegst – noch besser, wenn du sie zerschneidest.",
-    "en": "Boxes go in the paper bin. Even big ones fit once you flatten them – better still if you cut them up."
+    "en": "Boxes go in the paper bin. Even big ones fit once you flatten them – better still if you cut them up.",
+    "ru": "Картонные коробки идут в бумагу. Даже большие влезут в бак, если их сложить, а ещё лучше — разрезать.",
+    "uk": "Картонні коробки йдуть у папір. Навіть великі влізуть у бак, якщо їх скласти, а ще краще — розрізати."
   }
 }

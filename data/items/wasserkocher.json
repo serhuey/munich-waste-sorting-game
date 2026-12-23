@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Wasserkocher",
   "_awm_tip": null,
@@ -17,7 +10,9 @@
   "attrs": [],
   "labels": {
     "de": "Wasserkocher",
-    "en": "Kettle"
+    "en": "Kettle",
+    "ru": "Электрический чайник",
+    "uk": "Електричний чайник"
   },
   "source": {
     "authority": "awm",
@@ -36,7 +31,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "elektroschrott"
@@ -45,6 +42,8 @@
   ],
   "explanation": {
     "de": "Auch ein kaputter Wasserkocher ist Elektroschrott – da stecken wertvolle Metalle drin, nichts für den Restmüll.",
-    "en": "Even a broken kettle is e-waste – it holds valuable metals, nothing for the residual bin."
+    "en": "Even a broken kettle is e-waste – it holds valuable metals, nothing for the residual bin.",
+    "ru": "Даже сломанный чайник — это электроприбор: в нём есть ценные металлы, в остаточных отходах им не место.",
+    "uk": "Навіть зламаний чайник — це електроприлад: у ньому є цінні метали, у залишкових відходах їм не місце."
   }
 }

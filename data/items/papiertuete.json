@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Papiertüte",
   "_awm_tip": null,
   "_awm_notes": {},
@@ -15,7 +7,9 @@
   "attrs": [],
   "labels": {
     "de": "Papiertüte",
-    "en": "Paper bag"
+    "en": "Paper bag",
+    "ru": "Бумажный пакет",
+    "uk": "Паперовий пакет"
   },
   "source": {
     "authority": "awm",
@@ -34,7 +28,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "papier"
@@ -43,7 +39,9 @@
   ],
   "explanation": {
     "de": "Papiertüten gehören in die Papiertonne. Moment mal – bist du sicher, dass das keine Louis-Vuitton-Tüte ist?",
-    "en": "Paper bags go in the paper bin. Hold on – are you sure that’s not a Louis Vuitton bag?"
+    "en": "Paper bags go in the paper bin. Hold on – are you sure that’s not a Louis Vuitton bag?",
+    "ru": "Бумажные пакеты идут в бумагу. Погоди-ка, это точно не пакет от Louis Vuitton?",
+    "uk": "Паперові пакети йдуть у папір. Чекай-но, це точно не пакет від Louis Vuitton?"
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url; not mapped: wertstoffhof"
 }

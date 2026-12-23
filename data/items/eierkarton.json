@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Eierkartons, Eierschachteln",
   "_awm_tip": null,
   "_awm_notes": {},
@@ -15,7 +7,9 @@
   "attrs": [],
   "labels": {
     "de": "Eierkartons, Eierschachteln",
-    "en": "Egg cartons, egg boxes"
+    "en": "Egg cartons, egg boxes",
+    "ru": "Упаковки от яиц",
+    "uk": "Упаковки від яєць"
   },
   "source": {
     "authority": "awm",
@@ -34,7 +28,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "papier"
@@ -43,7 +39,9 @@
   ],
   "explanation": {
     "de": "Eierkartons aus Pappe gehören in die Papiertonne. Durchsichtige aus Plastik wären eine ganz andere Geschichte.",
-    "en": "Cardboard egg boxes go in the paper bin. Clear plastic ones would be a different story."
+    "en": "Cardboard egg boxes go in the paper bin. Clear plastic ones would be a different story.",
+    "ru": "Картонные упаковки от яиц идут в бумагу. С прозрачными из пластика была бы совсем другая история.",
+    "uk": "Картонні упаковки від яєць ідуть у папір. З прозорими з пластику була б зовсім інша історія."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url; not mapped: wertstoffhof"
 }

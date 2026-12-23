@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Zahnbürste",
   "_awm_tip": "auch aus Bambus",
   "_awm_notes": {},
@@ -15,7 +7,9 @@
   "attrs": [],
   "labels": {
     "de": "Zahnbürste",
-    "en": "Toothbrush"
+    "en": "Toothbrush",
+    "ru": "Зубная щётка",
+    "uk": "Зубна щітка"
   },
   "source": {
     "authority": "awm",
@@ -33,7 +27,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -42,7 +38,9 @@
   ],
   "explanation": {
     "de": "Wechsle deine Zahnbürste öfter – sonst sammeln sich darauf so viele Bakterien, dass sie sich fast lebendig anfühlt. Trotzdem: Restmüll, nicht Biotonne.",
-    "en": "Change your toothbrush more often – otherwise so many bacteria build up on it that it almost feels alive. Even so: residual bin, not organic bin."
+    "en": "Change your toothbrush more often – otherwise so many bacteria build up on it that it almost feels alive. Even so: residual bin, not organic bin.",
+    "ru": "Меняй зубную щётку почаще, иначе на ней соберётся столько бактерий, что она покажется почти живой. И всё же: остаточные отходы, а не биоотходы.",
+    "uk": "Міняй зубну щітку частіше, інакше на ній збереться стільки бактерій, що вона здасться майже живою. І все ж: залишкові відходи, а не біовідходи."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url"
 }

@@ -1,12 +1,4 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_awm_term": "Coffee-to-go-Becher, Pappbecher, Einwegbecher, Pappteller",
   "_awm_tip": null,
   "_awm_notes": {
@@ -17,7 +9,9 @@
   "attrs": [],
   "labels": {
     "de": "Coffee-to-go-Becher, Pappbecher, Einwegbecher, Pappteller",
-    "en": "Takeaway coffee cups, paper cups, disposable cups, paper plates"
+    "en": "Takeaway coffee cups, paper cups, disposable cups, paper plates",
+    "ru": "Стаканчик от кофе, бумажный или одноразовый стакан, картонная тарелка",
+    "uk": "Стаканчик з-під кави, паперовий або одноразовий стакан, картонна тарілка"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +29,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -44,7 +40,9 @@
   ],
   "explanation": {
     "de": "Ab in die Restmülltonne, nicht in die Papiertonne – auch wenn du ein geniales Gedicht auf den Pappteller geschrieben hast.",
-    "en": "Into the residual bin, not the paper bin – even if you’ve written a brilliant poem on the paper plate."
+    "en": "Into the residual bin, not the paper bin – even if you’ve written a brilliant poem on the paper plate.",
+    "ru": "Их — в остаточные отходы, а не в бумагу. Даже если на картонной тарелке записано твоё гениальное стихотворение.",
+    "uk": "Їх — у залишкові відходи, а не в папір. Навіть якщо на картонній тарілці записано твій геніальний вірш."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url"
 }

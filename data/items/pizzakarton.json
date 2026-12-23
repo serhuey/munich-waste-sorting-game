@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Pizzakarton",
   "_awm_tip": null,
@@ -19,7 +12,9 @@
   ],
   "labels": {
     "de": "Pizzakarton",
-    "en": "Pizza box"
+    "en": "Pizza box",
+    "ru": "Коробка от пиццы",
+    "uk": "Коробка з-під піци"
   },
   "source": {
     "authority": "awm",
@@ -38,35 +33,45 @@
       "kind": "composite",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "parts": [
         {
           "id": "karton",
           "labels": {
             "de": "Karton",
-            "en": "Box"
+            "en": "Box",
+            "ru": "Картон",
+            "uk": "Картон"
           },
           "destinations": [
             "papier"
           ],
           "explanation": {
             "de": "Der Karton selbst gehört ins Altpapier.",
-            "en": "The box itself goes in the paper bin."
+            "en": "The box itself goes in the paper bin.",
+            "ru": "Сама коробка идёт в бумагу.",
+            "uk": "Сама коробка йде в папір."
           }
         },
         {
           "id": "reste",
           "labels": {
             "de": "Essensreste",
-            "en": "Leftovers"
+            "en": "Leftovers",
+            "ru": "Остатки еды",
+            "uk": "Залишки їжі"
           },
           "destinations": [
             "bio"
           ],
           "explanation": {
             "de": "Essensreste gehören in die Biotonne.",
-            "en": "Food leftovers go in the organic bin."
+            "en": "Food leftovers go in the organic bin.",
+            "ru": "Остатки еды идут в биоотходы.",
+            "uk": "Залишки їжі йдуть у біовідходи."
           }
         }
       ]
@@ -74,7 +79,9 @@
   ],
   "explanation": {
     "de": "Ein Pizzakarton, zwei Antworten: Reste in die Biotonne, den Karton ins Altpapier.",
-    "en": "One pizza box, two answers: leftovers in the organic bin, the box in the paper bin."
+    "en": "One pizza box, two answers: leftovers in the organic bin, the box in the paper bin.",
+    "ru": "Коробка одна, ответов два: остатки в биоотходы, картон в бумагу.",
+    "uk": "Коробка одна, відповідей дві: залишки в біовідходи, картон у папір."
   },
   "sources": [
     {

@@ -62,7 +62,8 @@ def validate(item_id, raw):
     today = datetime.date.today()
     # places must be passed: otherwise the form would miss a destination out of
     # reach at the tier, the build would not — and the person would learn of it only after signing.
-    return bd.check_item(raw, item_id, containers, index, today, today, places=places)
+    return bd.check_item(raw, item_id, containers, index, today, today,
+                         bd.languages(REPO), places=places)
 
 
 def state():
@@ -77,6 +78,7 @@ def state():
                       "problems": len(validate(name, raw))})
     return {
         "places": places or [],
+        "langs": bd.languages(REPO),
         "queue": queue,
         "in_game": len([f for f in os.listdir(ITEMS) if f.endswith(".json")
                         and not f.startswith("_")]) if os.path.isdir(ITEMS) else 0,
@@ -105,6 +107,7 @@ def promote(item_id):
 PLACES_FILE = os.path.join(REPO, "data", "places.json")
 FINALE_FILE = os.path.join(REPO, "data", "finale", "christbaum.json")
 NOTICES_FILE = os.path.join(REPO, "data", "notices.json")
+CHANGED = "_changed_after_signature"
 
 
 def _write_json(path, data):
@@ -146,14 +149,16 @@ def other_entries():
     src = bd.load_json(PLACES_FILE).get("_source") or {}
     out.append({"id": "places", "title": "Places and containers", "file": PLACES_FILE,
                 "slots": [["_source"]], "signed": bool((src.get("confirmed_by") or "").strip())})
-    # objects in the game with at least one unsigned source
+    # objects in the game with at least one unsigned source, or with a text that
+    # changed after the signature: the old name is still there, but it stands
+    # under words its owner has not read
     for name in sorted(os.listdir(ITEMS)) if os.path.isdir(ITEMS) else []:
         if not name.endswith(".json") or name.startswith("_"):
             continue
         raw = bd.load_json(os.path.join(ITEMS, name))
         slots = [["source"]] + [["sources", i] for i in range(len(raw.get("sources") or []))]
         unsigned = [sl for sl in slots if not (_at(raw, sl).get("verified_by") or "").strip()]
-        if unsigned:
+        if unsigned or raw.get(CHANGED):
             out.append({"id": "item:" + raw["id"], "title": "In the game: " + _de(raw.get("labels")),
                         "file": os.path.join(ITEMS, name), "slots": slots, "signed": False})
     for path, title in ((FINALE_FILE, "Finale: the tree"), (NOTICES_FILE, "The 2027 notice")):
@@ -162,7 +167,7 @@ def other_entries():
         raw = bd.load_json(path)
         slots = ([["sources", i] for i in range(len(raw.get("sources") or []))]
                  if path == FINALE_FILE else [["_source"]])
-        signed = all((_at(raw, sl).get("verified_by") or "").strip() for sl in slots)
+        signed = not raw.get(CHANGED) and all((_at(raw, sl).get("verified_by") or "").strip() for sl in slots)
         out.append({"id": "finale" if path == FINALE_FILE else "notices", "title": title,
                     "file": path, "slots": slots, "signed": signed})
     return out
@@ -182,6 +187,11 @@ def other_detail(entry_id):
     raw = bd.load_json(entry["file"])
     names = _container_names()
     summary, hints = [], []
+    if raw.get(CHANGED):
+        hints.append(raw[CHANGED])
+        hints.append("signed before the change: " + "; ".join(
+            "%s, %s" % (_at(raw, sl).get("verified_by") or "nobody", _at(raw, sl).get("verified_on") or "no date")
+            for sl in entry["slots"]))
     if entry_id == "places":
         hints.append(raw["_source"].get("note") or "")
         for p in raw["places"]:
@@ -189,25 +199,27 @@ def other_detail(entry_id):
                            + ((" until " + c["until"]) if c.get("until") else "") for c in p["containers"])
             summary.append("Tier %s · %s: %s" % (p["tier"], _de(p["labels"]), cs))
     elif entry_id.startswith("item:"):
-        if raw.get("_changed_after_signature"):
-            hints.append(raw["_changed_after_signature"])
         for v in raw["variants"]:
             for h in (v.get("parts") or [v]):
                 label = _de(h.get("labels")) or _de(raw.get("labels"))
                 summary.append("%s → %s" % (label, _dests(h, names)))
-        summary.append("Explanation: " + _de(raw.get("explanation")))
+        # Every text the player sees, at every level: a change may sit in one
+        # variant only, and a signature covers what was shown here.
+        for name, h in _explained(raw):
+            summary += _every_language(name, h["explanation"])
     elif entry_id == "finale":
         summary.append("Season " + raw.get("season", ""))
         for r in raw["routes"]:
             when = ("all year" if r.get("year_round") else "not allowed" if r.get("illegal")
                     else "; ".join(_window(w) for w in r.get("windows") or []))
-            summary.append("%s — %s. %s" % (_de(r["labels"]), when, _de(r.get("rule"))))
+            summary.append("%s — %s" % (_de(r["labels"]), when))
+            summary += _every_language(_de(r["labels"]), r.get("rule"))
         summary.append("Scenes: " + ", ".join(raw.get("scenes") or []))
     elif entry_id == "notices":
         for n in raw.get("intro") or []:
-            summary.append("Intro %s: %s" % (_window(n), _de(n["text"])))
+            summary += _every_language("Intro %s" % _window(n), n["text"])
         for n in raw.get("notices") or []:
-            summary.append("Notice %s: %s" % (_window(n), _de(n["text"])))
+            summary += _every_language("Notice %s" % _window(n), n["text"])
     sources = []
     for sl in entry["slots"]:
         src = _at(raw, sl)
@@ -215,10 +227,28 @@ def other_detail(entry_id):
             sources.append({"slot": sl, "authority": "page", "reference": "The places and their containers",
                             "url": src.get("url"), "verified_by": src.get("confirmed_by", ""),
                             "verified_on": src.get("confirmed_on", "")})
+        elif raw.get(CHANGED):
+            # An earlier signature is not carried over: it has to be given again.
+            sources.append(dict(src, slot=sl, verified_by="", verified_on=""))
         else:
             sources.append(dict(src, slot=sl))
     return {"id": entry_id, "title": entry["title"], "summary": summary,
             "hints": [h for h in hints if h], "sources": sources}
+
+
+def _every_language(name, texts):
+    """One line per language: a signature covers the words that were shown."""
+    return ["%s, %s: %s" % (name, lang, texts[lang]) for lang in bd.languages(REPO)
+            if ((texts or {}).get(lang) or "").strip()]
+
+
+def _explained(raw):
+    """The object, its variants and their parts — those that carry an explanation."""
+    out = [("Explanation", raw)]
+    for v in raw["variants"]:
+        out.append(("Explanation for “%s”" % _de(v.get("labels")), v))
+        out += [("Explanation for “%s”" % _de(p.get("labels")), p) for p in v.get("parts") or []]
+    return [(name, h) for name, h in out if h.get("explanation")]
 
 
 def other_save(entry_id, body):
@@ -241,6 +271,14 @@ def other_save(entry_id, body):
         os.replace(tmp, PLACES_FILE)
         return {"ok": True, "problems": other_problems(entry_id)}
     raw = bd.load_json(entry["file"])
+    if raw.get(CHANGED):
+        # All of it or nothing: the fields arrive empty, and writing them half
+        # filled would erase the earlier signature and drop the object from the game.
+        given = [s for s in body.get("sources") or []
+                 if (s.get("verified_by") or "").strip() and (s.get("verified_on") or "").strip()]
+        if len(given) < len(entry["slots"]):
+            return {"ok": False, "problems": ["confirm every source first — nothing has been written"]}
+        del raw[CHANGED]            # the new signature covers the changed text
     for s in body.get("sources") or []:
         src = _at(raw, s["slot"])
         src["verified_by"], src["verified_on"] = s.get("verified_by", ""), s.get("verified_on", "")
@@ -306,7 +344,7 @@ small.help{display:block;font-size:11px;opacity:.5;margin-top:2px}
 input[type=text],textarea,select{width:100%;padding:7px 9px;border:1px solid var(--line);
   border-radius:6px;font:inherit;background:transparent;color:inherit}
 textarea{min-height:56px;resize:vertical}
-.row{display:flex;gap:12px}.row>*{flex:1}
+.row{display:flex;flex-wrap:wrap;gap:0 12px}.row>*{flex:1 1 170px}
 .box{border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:12px}
 .box.quiet{border-style:dashed;opacity:.85}
 .hint{background:#8881;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:13px}
@@ -391,7 +429,8 @@ async function openOther(id) {
       const r = await api('/api/other/' + id, {sources: d.sources.map(x => ({slot: x.slot, verified_by: x.verified_by || '', verified_on: x.verified_on || ''}))});
       S = await api('/api/state'); renderQueue();
       showProblems(r.problems);
-      flash(r.problems.length ? 'saved, but the build is not happy yet — see below' : 'saved and signed', r.problems.length > 0);
+      flash(!r.ok ? 'not saved — see below'
+        : r.problems.length ? 'saved, but the build is not happy yet — see below' : 'saved and signed', !r.ok || r.problems.length > 0);
     }}, 'save signatures'), msg]));
   m.append(el('div', {id: 'problems'}));
   showProblems(d.problems);
@@ -423,6 +462,12 @@ async function openItem(id) {
   renderQueue();
   render();
 }
+
+// The languages come from the server, which reads them from data/i18n/ — the
+// same list the build checks the texts against.
+const emptyTexts = () => Object.fromEntries(S.langs.map(l => [l, '']));
+const translations = () => S.langs.filter(l => l !== 'de');
+const languageName = l => new Intl.DisplayNames(['en'], {type: 'language'}).of(l);
 
 function allContainers() {
   const out = [];
@@ -460,31 +505,31 @@ function textField(obj, key, title, opts = {}) {
 
 // An optional explanation: for a variant, how it differs from its neighbour;
 // for a part, why it goes exactly there. An empty field must not turn into an
-// empty object: the gate would rightly demand both languages of it.
+// empty object: the gate would rightly demand every language of it.
 function optionalReason(holder, title) {
   const box = el('div', {class: 'box quiet'});
   box.append(el('div', {class: 'place'}, title));
   const sync = () => {
     const e = holder.explanation;
-    if (e && !(e.de || '').trim() && !(e.en || '').trim()) delete holder.explanation;
+    if (e && !Object.values(e).some(s => (s || '').trim())) delete holder.explanation;
   };
   const field = lang => {
     const t = el('textarea', {rows: 2});
     t.value = (holder.explanation || {})[lang] || '';
     t.addEventListener('input', () => {
-      holder.explanation = holder.explanation || {de: '', en: ''};
+      holder.explanation = holder.explanation || emptyTexts();
       holder.explanation[lang] = t.value;
       sync();
     });
-    return el('label', {}, [el('span', {}, lang === 'de' ? 'in German' : 'in English'), t]);
+    return el('label', {}, [el('span', {}, 'in ' + languageName(lang)), t]);
   };
-  box.append(el('div', {class: 'row'}, [field('de'), field('en')]));
+  box.append(el('div', {class: 'row'}, S.langs.map(field)));
   return box;
 }
 
 // A variant's name fills in its code until the code is edited by hand.
 function labelWithCode(holder, title, codeTitle, hint) {
-  holder.labels = holder.labels || {de: '', en: ''};
+  holder.labels = holder.labels || emptyTexts();
   const code = textField(holder, 'id', codeTitle, {hint, placeholder: 'fills itself in'});
   const input = code.querySelector('input');
   const de = textField(holder.labels, 'de', title, {onInput: () => {
@@ -529,7 +574,7 @@ function variantBlock(v, i) {
     box.append(el('div', {class: 'row'}, [
       ...labelWithCode(v, 'what the variant is called, de', 'variant code',
                        'never shown to the player'),
-      textField(v.labels, 'en', 'the same, en')
+      ...translations().map(l => textField(v.labels, l, 'the same, ' + l))
     ]));
   } else {
     box.append(el('div', {class: 'place'},
@@ -546,7 +591,7 @@ function variantBlock(v, i) {
       pb.append(el('div', {class: 'row'}, [
         ...labelWithCode(part, 'the part — name, de', 'part code',
                          'never shown to the player'),
-        textField(part.labels, 'en', 'name, en')
+        ...translations().map(l => textField(part.labels, l, 'name, ' + l))
       ]));
       pb.append(destPicker(part));
       pb.append(optionalReason(part, 'why this part goes exactly here — optional'));
@@ -566,8 +611,8 @@ function variantBlock(v, i) {
   return box;
 }
 
-const newPart = () => ({id: '', labels: {de: '', en: ''}, destinations: []});
-const newVariant = () => ({id: '', kind: 'simple', labels: {de: '', en: ''}, destinations: []});
+const newPart = () => ({id: '', labels: emptyTexts(), destinations: []});
+const newVariant = () => ({id: '', kind: 'simple', labels: emptyTexts(), destinations: []});
 
 function sourceBlock(src, title, rerender) {
   const b = el('div', {class: 'box'});
@@ -615,9 +660,8 @@ function render() {
   }
 
   m.append(el('h3', {}, 'name'));
-  draft.labels = draft.labels || {de: '', en: ''};
-  m.append(el('div', {class: 'row'}, [
-    textField(draft.labels, 'de', 'de'), textField(draft.labels, 'en', 'en')]));
+  draft.labels = draft.labels || emptyTexts();
+  m.append(el('div', {class: 'row'}, S.langs.map(l => textField(draft.labels, l, l))));
 
   m.append(el('h3', {}, 'tier and properties'));
   const tier = el('select');
@@ -647,10 +691,9 @@ function render() {
     '+ variant (told apart by a closer look)'));
 
   m.append(el('h3', {}, 'explanation for the player'));
-  draft.explanation = draft.explanation || {de: '', en: ''};
+  draft.explanation = draft.explanation || emptyTexts();
   m.append(el('div', {class: 'place'}, 'for the object as a whole: how the variants differ and what matters here at all'));
-  m.append(areaField(draft.explanation, 'de', 'in German'));
-  m.append(areaField(draft.explanation, 'en', 'in English'));
+  S.langs.forEach(l => m.append(areaField(draft.explanation, l, 'in ' + languageName(l))));
   m.append(areaField(draft, '_note', 'a note in any language — if Claude is to write the German text'));
 
   m.append(el('h3', {}, 'signature'));

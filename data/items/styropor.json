@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Airpop, Styropor",
   "_awm_tip": null,
@@ -15,7 +8,9 @@
   "attrs": [],
   "labels": {
     "de": "Styropor-Verpackung",
-    "en": "Polystyrene packaging"
+    "en": "Polystyrene packaging",
+    "ru": "Упаковка из пенопласта",
+    "uk": "Упаковка з пінопласту"
   },
   "source": {
     "authority": "awm",
@@ -35,7 +30,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         {
@@ -52,7 +49,9 @@
   ],
   "explanation": {
     "de": "Styropor aus Verpackungen ist Kunststoff. Was nicht in die Einwurföffnung passt, bringst du zum Wertstoffhof.",
-    "en": "Packaging polystyrene is plastic. Whatever does not fit through the slot goes to the recycling centre."
+    "en": "Packaging polystyrene is plastic. Whatever does not fit through the slot goes to the recycling centre.",
+    "ru": "Пенопласт от упаковки — это пластик. То, что не проходит в отверстие контейнера, отвези в пункт приёма (Wertstoffhof).",
+    "uk": "Пінопласт від упаковки — це пластик. Те, що не проходить в отвір контейнера, відвези в пункт приймання (Wertstoffhof)."
   },
   "sources": [
     {

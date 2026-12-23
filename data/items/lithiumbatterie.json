@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude); no person has checked it",
-    "open both lexicon entries (Batterien, Knopfzellen and Akkus) and the law",
-    "check destinations, explanations and labels",
-    "set verified_by and verified_on in all three sources",
-    "promote: python3 tools/drafts.py promote lithiumbatterie"
-  ],
   "_awm_term": "Batterien, Knopfzellen",
   "_awm_tip": null,
   "_awm_notes": {
@@ -18,7 +11,9 @@
   ],
   "labels": {
     "de": "Lithiumbatterie",
-    "en": "Lithium battery"
+    "en": "Lithium battery",
+    "ru": "Литиевая батарейка",
+    "uk": "Літієва батарейка"
   },
   "source": {
     "authority": "awm",
@@ -37,7 +32,9 @@
       "kind": "simple",
       "labels": {
         "de": "Lithium · Pole abkleben!",
-        "en": "Lithium · tape the poles!"
+        "en": "Lithium · tape the poles!",
+        "ru": "Литий · заклей контакты!",
+        "uk": "Літій · заклей контакти!"
       },
       "destinations": [
         "batteriebox",
@@ -48,7 +45,9 @@
   ],
   "explanation": {
     "de": "Lithiumbatterien entzünden sich leicht. Kleb deshalb die Pole mit Klebeband ab oder steck die Batterie zurück in ihre Verpackung – dann ab in die Sammelbox im Laden.",
-    "en": "Lithium batteries catch fire easily. So tape over the poles or put the battery back in its packaging – then into the collection box at the shop."
+    "en": "Lithium batteries catch fire easily. So tape over the poles or put the battery back in its packaging – then into the collection box at the shop.",
+    "ru": "Литиевые батарейки легко загораются. Поэтому заклей контакты скотчем или положи батарейку обратно в упаковку, а потом — в ящик для сбора в магазине.",
+    "uk": "Літієві батарейки легко загоряються. Тому заклей контакти скотчем або поклади батарейку назад в упаковку, а потім — у скриньку для збору в магазині."
   },
   "sources": [
     {

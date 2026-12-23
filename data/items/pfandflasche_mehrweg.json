@@ -1,19 +1,13 @@
 {
-  "_todo": [
-    "open source.url and read the whole entry",
-    "fill in destinations in every variant — these are the game's destinations, not AWM's",
-    "write explanation: why it goes there, in de and en",
-    "fill in labels.en",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_hint": "the source is a legal norm; the AWM lexicon has no such entry",
   "id": "pfandflasche_mehrweg",
   "tier": 2,
   "attrs": [],
   "labels": {
     "de": "Mehrwegflasche mit Pfand (Glas)",
-    "en": "Reusable bottle with a deposit (glass)"
+    "en": "Reusable bottle with a deposit (glass)",
+    "ru": "Многоразовая бутылка с залогом (стекло)",
+    "uk": "Багаторазова пляшка із заставою (скло)"
   },
   "source": {
     "authority": "law",
@@ -28,7 +22,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "pfandautomat"
@@ -37,6 +33,8 @@
   ],
   "explanation": {
     "de": "Mehrwegflaschen bringst du zum Pfandautomaten. Aber nicht jeder Automat nimmt sie an – da ist es oft ein Glücksspiel.",
-    "en": "Reusable bottles go back to the deposit machine. But not every machine takes them – it’s often a bit of a gamble."
+    "en": "Reusable bottles go back to the deposit machine. But not every machine takes them – it’s often a bit of a gamble.",
+    "ru": "Многоразовые бутылки неси в автомат для залоговой тары. Но берёт их не каждый автомат — тут уж как повезёт.",
+    "uk": "Багаторазові пляшки неси в автомат для заставної тари. Але бере їх не кожен автомат — тут уже як пощастить."
   }
 }

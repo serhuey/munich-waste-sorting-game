@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Gefrierbeutel",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   ],
   "labels": {
     "de": "Gefrierbeutel",
-    "en": "Freezer bags"
+    "en": "Freezer bags",
+    "ru": "Пакеты для заморозки",
+    "uk": "Пакети для заморожування"
   },
   "source": {
     "authority": "awm",
@@ -36,35 +31,45 @@
       "kind": "composite",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "parts": [
         {
           "id": "verpackung",
           "labels": {
             "de": "Karton",
-            "en": "Box"
+            "en": "Box",
+            "ru": "Коробка",
+            "uk": "Коробка"
           },
           "destinations": [
             "papier"
           ],
           "explanation": {
             "de": "Der Karton ist Pappe – ab ins Altpapier.",
-            "en": "The box is paperboard – into the paper bin."
+            "en": "The box is paperboard – into the paper bin.",
+            "ru": "Коробка картонная — её в бумагу.",
+            "uk": "Коробка картонна — її в папір."
           }
         },
         {
           "id": "beutel",
           "labels": {
             "de": "Beutel",
-            "en": "Bags"
+            "en": "Bags",
+            "ru": "Пакеты",
+            "uk": "Пакети"
           },
           "destinations": [
             "restmuell"
           ],
           "explanation": {
             "de": "Gefrierbeutel gehören laut AWM in den Restmüll.",
-            "en": "According to AWM freezer bags go in the residual bin."
+            "en": "According to AWM freezer bags go in the residual bin.",
+            "ru": "По данным AWM, пакеты для заморозки идут в остаточные отходы.",
+            "uk": "За даними AWM, пакети для заморожування йдуть у залишкові відходи."
           }
         }
       ]
@@ -72,7 +77,9 @@
   ],
   "explanation": {
     "de": "Gefrierbeutel sind ein Haushaltsprodukt, keine Verpackung – also Restmüll, nicht Kunststoff. Der Karton, in dem sie kamen, ist Altpapier.",
-    "en": "Freezer bags are a household product, not packaging – so residual waste, not plastic. The box they came in is paper."
+    "en": "Freezer bags are a household product, not packaging – so residual waste, not plastic. The box they came in is paper.",
+    "ru": "Пакеты для заморозки — товар для дома, а не упаковка. Поэтому они идут в остаточные отходы, а не к пластику. Коробка, в которой они лежали, — в бумагу.",
+    "uk": "Пакети для заморожування — товар для дому, а не упаковка. Тому вони йдуть у залишкові відходи, а не до пластику. Коробка, у якій вони лежали, — у папір."
   },
   "sources": [
     {

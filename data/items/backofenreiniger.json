@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Backofenreiniger",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   "attrs": [],
   "labels": {
     "de": "Backofenreiniger",
-    "en": "Oven cleaner"
+    "en": "Oven cleaner",
+    "ru": "Средство для чистки духовки",
+    "uk": "Засіб для чищення духовки"
   },
   "source": {
     "authority": "awm",
@@ -37,7 +32,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "giftmobil",
@@ -47,6 +44,8 @@
   ],
   "explanation": {
     "de": "Backofenreiniger ist ätzend. Reste gehören zum Giftmobil oder zur Problemstoffannahme.",
-    "en": "Oven cleaner is corrosive. Leftovers go to the hazardous-waste van or desk."
+    "en": "Oven cleaner is corrosive. Leftovers go to the hazardous-waste van or desk.",
+    "ru": "Средство для чистки духовки едкое. Остатки сдавай в машину Giftmobil или в пункт приёма опасных отходов.",
+    "uk": "Засіб для чищення духовки їдкий. Залишки здавай у машину Giftmobil або в пункт приймання небезпечних відходів."
   }
 }

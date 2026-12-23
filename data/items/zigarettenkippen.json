@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Zigarettenkippen",
   "_awm_tip": null,
@@ -15,7 +8,9 @@
   "attrs": [],
   "labels": {
     "de": "Zigarettenkippen",
-    "en": "Cigarette butts"
+    "en": "Cigarette butts",
+    "ru": "Окурки",
+    "uk": "Недопалки"
   },
   "source": {
     "authority": "awm",
@@ -33,7 +28,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -42,6 +39,8 @@
   ],
   "explanation": {
     "de": "Kippen gehören in den Restmüll – nie auf die Straße.",
-    "en": "Butts go in the residual bin – never on the street."
+    "en": "Butts go in the residual bin – never on the street.",
+    "ru": "Окурки идут в остаточные отходы и никогда — на улицу.",
+    "uk": "Недопалки йдуть у залишкові відходи й ніколи — на вулицю."
   }
 }

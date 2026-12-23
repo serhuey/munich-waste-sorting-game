@@ -74,6 +74,23 @@ for (const [kind, list] of Object.entries(files)) {
 }
 r.total += 1;
 if (artProblems.length) { r.failed += 1; r.bad.push({ name: 'every picture matches something in data, at its size', why: artProblems.join('; ') }); }
+
+// Headings are set in the pixel alphabet, which draws "?" for a character it
+// lacks. Every string that goes there is checked in every language, with the
+// placeholders filled the way the game fills them.
+const { missingGlyphs } = await import('../js/pixel.js');
+const HEADINGS = ['title', 'tier_intro', 'tier_cleared', 'tier_failed', 'empty_tier',
+  'finale_title', 'end_title', 'points_short', 'card_rank_top', 'card_rank_mid', 'card_rank_low'];
+const unreadable = [];
+for (const f of fs.readdirSync(path.join(root, 'data/i18n')).filter(n => n.endsWith('.json'))) {
+  const strings = json('data/i18n/' + f);
+  for (const key of HEADINGS) {
+    const lost = missingGlyphs(strings[key].replace(/\{\w+\}/g, '1240'));
+    if (lost.length) unreadable.push(f + ' ' + key + ': ' + lost.join(' '));
+  }
+}
+r.total += 1;
+if (unreadable.length) { r.failed += 1; r.bad.push({ name: 'every heading can be drawn in the pixel alphabet', why: unreadable.join('; ') }); }
 console.log(r.total + ' tests, ' + r.failed + ' failed');
 r.bad.forEach(b => console.log('✗ ' + b.name + '\n   ' + b.why));
 process.exit(r.failed ? 1 : 0);

@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude) from the lexicon entry / AWM page; no person has checked it",
-    "open source.url and read the whole entry",
-    "check destinations, explanations and labels",
-    "set source.verified_by and source.verified_on",
-    "promote: python3 tools/drafts.py promote <id>"
-  ],
   "_drafted_by": "claude",
   "_awm_term": "Glühlampen, Glühbirnen",
   "_awm_tip": null,
@@ -18,7 +11,9 @@
   ],
   "labels": {
     "de": "Glühbirne",
-    "en": "Incandescent bulb"
+    "en": "Incandescent bulb",
+    "ru": "Лампа накаливания",
+    "uk": "Лампа розжарювання"
   },
   "source": {
     "authority": "awm",
@@ -36,7 +31,9 @@
       "kind": "simple",
       "labels": {
         "de": "",
-        "en": ""
+        "en": "",
+        "ru": "",
+        "uk": ""
       },
       "destinations": [
         "restmuell"
@@ -45,6 +42,8 @@
   ],
   "explanation": {
     "de": "Die alte Glühbirne ist weder Elektroschrott noch Altglas – sie gehört in den Restmüll. LED- und Energiesparlampen dagegen nicht. Wo hast du die überhaupt noch gefunden?",
-    "en": "The old incandescent bulb is neither e-waste nor bottle glass – it goes in the residual bin. LED and energy-saving bulbs do not. Where did you even find one?"
+    "en": "The old incandescent bulb is neither e-waste nor bottle glass – it goes in the residual bin. LED and energy-saving bulbs do not. Where did you even find one?",
+    "ru": "Старая лампа накаливания — не электроприбор и не стеклотара, её место в остаточных отходах. А вот светодиодным и энергосберегающим лампам туда нельзя. Где тебе вообще такая попалась?",
+    "uk": "Стара лампа розжарювання — не електроприлад і не склотара, її місце в залишкових відходах. А от світлодіодним та енергоощадним лампам туди не можна. Де тобі взагалі така трапилася?"
   }
 }

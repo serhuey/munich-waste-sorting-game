@@ -1,11 +1,4 @@
 {
-  "_todo": [
-    "this is a draft written by machine (Claude); no person has checked it",
-    "open the stiftung ear Anwendungshilfe (p. 1 — «Powerbank mit Zusatzfunktionen», p. 2 — «Powerbank ohne Zusatzfunktion»)",
-    "check the destinations of both variants, explanations and labels",
-    "set verified_by and verified_on in all three sources",
-    "promote: python3 tools/drafts.py promote powerbank"
-  ],
   "_drafted_by": "claude",
   "_note": "The AWM lexicon has no power bank. The line drawn by stiftung ear: a power bank without extra functions is a battery (Batterierecht only, not ElektroG), even with a charge indicator and several sockets; with a lamp, radio, solar panel, wireless charging or a socket it is also an electrical appliance (ElektroG). Hence two variants: the plain one goes with batteries, the one with a torch goes to e-waste. Shop take-back: BattDG § 14 for batteries, ElektroG § 17 for appliances under 25 cm.",
   "id": "powerbank",
@@ -16,7 +9,9 @@
   ],
   "labels": {
     "de": "Powerbank",
-    "en": "Power bank"
+    "en": "Power bank",
+    "ru": "Пауэрбанк",
+    "uk": "Павербанк"
   },
   "source": {
     "authority": "page",
@@ -31,7 +26,9 @@
       "kind": "simple",
       "labels": {
         "de": "Nur Akku, USB-Anschlüsse",
-        "en": "Just a battery, USB ports"
+        "en": "Just a battery, USB ports",
+        "ru": "Только аккумулятор и USB-порты",
+        "uk": "Лише акумулятор і USB-порти"
       },
       "destinations": [
         "batteriebox",
@@ -40,7 +37,9 @@
       ],
       "explanation": {
         "de": "Eine Powerbank ohne Extras ist rechtlich eine Batterie – auch mit Ladeanzeige und mehreren Anschlüssen. Sie kommt in die Batteriebox im Laden.",
-        "en": "A power bank with no extras is legally a battery – even with a charge display and several ports. It goes in the battery box at the shop."
+        "en": "A power bank with no extras is legally a battery – even with a charge display and several ports. It goes in the battery box at the shop.",
+        "ru": "Пауэрбанк без дополнительных функций по закону — батарея, даже с индикатором заряда и несколькими портами. Его место в ящике для батареек в магазине.",
+        "uk": "Павербанк без додаткових функцій за законом — батарея, навіть з індикатором заряду й кількома портами. Його місце у скриньці для батарейок у магазині."
       }
     },
     {
@@ -48,7 +47,9 @@
       "kind": "simple",
       "labels": {
         "de": "Mit Taschenlampe",
-        "en": "With a torch"
+        "en": "With a torch",
+        "ru": "С фонариком",
+        "uk": "З ліхтариком"
       },
       "destinations": [
         "elektro_ruecknahme",
@@ -56,13 +57,17 @@
       ],
       "explanation": {
         "de": "Mit Lampe, Radio oder Solarpanel ist die Powerbank auch ein Elektrogerät. Sie kommt zur Elektro-Rücknahme im Laden oder zum Elektroschrott am Wertstoffhof.",
-        "en": "With a lamp, radio or solar panel the power bank is an electrical device too. It goes to the electronics take-back at the shop or the e-waste at the recycling centre."
+        "en": "With a lamp, radio or solar panel the power bank is an electrical device too. It goes to the electronics take-back at the shop or the e-waste at the recycling centre.",
+        "ru": "С фонариком, радио или солнечной панелью пауэрбанк — это ещё и электроприбор. Его сдают в приём электроники в магазине или к электроприборам в пункте приёма (Wertstoffhof).",
+        "uk": "З ліхтариком, радіо або сонячною панеллю павербанк — це ще й електроприлад. Його здають у приймання електроніки в магазині або до електроприладів у пункті приймання (Wertstoffhof)."
       }
     }
   ],
   "explanation": {
     "de": "In den Restmüll darf sie nie – der Lithium-Akku kann brennen. Ob Batterie oder Elektrogerät, entscheiden die Extras.",
-    "en": "Never in the residual bin – the lithium cell can catch fire. Whether it counts as a battery or an electrical device depends on the extras."
+    "en": "Never in the residual bin – the lithium cell can catch fire. Whether it counts as a battery or an electrical device depends on the extras.",
+    "ru": "В остаточные отходы его нельзя никогда: литиевый аккумулятор может загореться. Батарея это или электроприбор, решают дополнительные функции.",
+    "uk": "У залишкові відходи його не можна ніколи: літієвий акумулятор може загорітися. Батарея це чи електроприлад, вирішують додаткові функції."
   },
   "sources": [
     {
