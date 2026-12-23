@@ -39,7 +39,7 @@
   "explanation": {
     "de": "Da steckt zwar eine Menge Organisches drin, aber für die Biotonne reicht das nicht: Windeln gehören in den Restmüll.",
     "en": "There’s a fair amount of organic matter in there, but not enough for the organic bin: nappies go in the residual bin.",
-    "ru": "Органики там, конечно, немало, но для биоотходов этого мало: подгузники идут в остаточные отходы.",
+    "ru": "Органики там, конечно, немало, но для биоотходов этого недостаточно: подгузники идут в остаточные отходы.",
     "uk": "Органіки там, звісно, чимало, але для біовідходів цього мало: підгузки йдуть у залишкові відходи."
   },
   "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url"

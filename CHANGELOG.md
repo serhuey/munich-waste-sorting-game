@@ -3,6 +3,12 @@
 What changed for a player, release by release. How the numbers are chosen:
 [`docs/RELEASING.md`](docs/RELEASING.md).
 
+## 1.2.4 — 2026-12-24
+
+- Russian wording in four objects: the can with a deposit, baking paper,
+  nappies and the newspaper; the can in Ukrainian too. Where things go is
+  unchanged.
+
 ## 1.2.3 — 2026-12-23
 
 - The yoghurt pot now says why its lid comes off even when pot and lid go into
