@@ -3,13 +3,15 @@
   "_awm_tip": "ohne Alu und Plastik",
   "_awm_notes": {},
   "id": "zigarettenschachtel",
-  "tier": 1,
-  "attrs": [],
+  "tier": 3,
+  "attrs": [
+    "separable"
+  ],
   "labels": {
-    "de": "Zigarettenschachteln",
+    "de": "Zigarettenschachtel",
     "en": "Cigarette pack",
-    "ru": "Пачки от сигарет",
-    "uk": "Пачки з-під цигарок"
+    "ru": "Пачка от сигарет",
+    "uk": "Пачка з-під цигарок"
   },
   "source": {
     "authority": "awm",
@@ -20,28 +22,85 @@
       "papier"
     ],
     "verified_by": "Sergei Grieg",
-    "verified_on": "2026-08-30"
+    "verified_on": "2026-12-30"
   },
   "variants": [
     {
       "id": "standard",
-      "kind": "simple",
+      "kind": "composite",
       "labels": {
         "de": "",
         "en": "",
         "ru": "",
         "uk": ""
       },
-      "destinations": [
-        "papier"
+      "parts": [
+        {
+          "id": "karton",
+          "labels": {
+            "de": "Karton",
+            "en": "Box",
+            "ru": "Картон",
+            "uk": "Картон"
+          },
+          "destinations": [
+            "papier"
+          ],
+          "explanation": {
+            "de": "Der leere Karton gehört ins Altpapier.",
+            "en": "The empty box goes in the paper bin.",
+            "ru": "Пустая картонная пачка идёт в бумагу.",
+            "uk": "Порожня картонна пачка йде в папір."
+          }
+        },
+        {
+          "id": "folie",
+          "labels": {
+            "de": "Folie und Silberpapier",
+            "en": "Film and silver paper",
+            "ru": "Плёнка и фольга",
+            "uk": "Плівка і фольга"
+          },
+          "destinations": [
+            {
+              "id": "kunststoff",
+              "until": "2027-01-01"
+            },
+            {
+              "id": "gelbe_tonne",
+              "from": "2027-01-01"
+            }
+          ],
+          "explanation": {
+            "de": "Die Folie außen ist Kunststoff, das Silberpapier innen ist mit Aluminium beschichtet. Beides kommt in den Kunststoff-Container, ab 2027 in die Gelbe Tonne.",
+            "en": "The film outside is plastic, the silver paper inside is coated with aluminium. Both go in the plastic container, from 2027 in the yellow bin.",
+            "ru": "Снаружи плёнка из пластика, внутри бумага, покрытая алюминием. И то и другое — в контейнер для пластиковой упаковки, с 2027 года — в жёлтый бак.",
+            "uk": "Зовні плівка з пластику, усередині папір, покритий алюмінієм. І те, і те — у контейнер для пластикової упаковки, з 2027 року — у жовтий бак."
+          }
+        }
       ]
     }
   ],
   "explanation": {
-    "de": "Rauchen ist tödlich – also weg mit der Packung: Die leere Schachtel gehört in die Papiertonne. Ist sie noch voll, kommen die Zigaretten vorher in den Restmüll.",
-    "en": "Smoking kills – so out with the pack: the empty packet goes in the paper bin. If it’s still full, the cigarettes go in the residual bin first.",
-    "ru": "Курение убивает — так что прочь эту пачку: пустая идёт в бумагу. Если в ней ещё есть сигареты, сначала выбрось их в остаточные отходы.",
-    "uk": "Куріння вбиває — тож геть цю пачку: порожня йде в папір. Якщо в ній ще є цигарки, спершу викинь їх у залишкові відходи."
+    "de": "Rauchen ist tödlich – also weg mit der Packung, aber in zwei Teilen: Ins Altpapier darf sie nur ohne Alu und Plastik. Sind noch Zigaretten drin, kommen sie vorher in den Restmüll.",
+    "en": "Smoking kills – so out with the pack, but in two parts: it may go in with the paper only without foil and plastic. If there are still cigarettes inside, they go in the residual bin first.",
+    "ru": "Курение убивает — так что прочь эту пачку, но по частям: в бумагу её можно только без фольги и плёнки. Если в ней ещё есть сигареты, сначала выбрось их в остаточные отходы.",
+    "uk": "Куріння вбиває — тож геть цю пачку, але частинами: у папір її можна лише без фольги та плівки. Якщо в ній ще є цигарки, спершу викинь їх у залишкові відходи."
   },
-  "_destinations_proposed": "filled in by machine from the snapshot; confirm by opening source.url; not mapped: wertstoffhof"
+  "sources": [
+    {
+      "authority": "page",
+      "reference": "FAQ Gelbe Tonne: Leichtverpackungen (Kunststoff, Metall, Verbund) kommen ab 2027 in die Gelbe Tonne",
+      "url": "https://www.awm-muenchen.de/abfall-entsorgen/muelltonnen/gelbe-tonne/faq-gelbe-tonne",
+      "verified_by": "Sergei Grieg",
+      "verified_on": "2026-12-30"
+    },
+    {
+      "authority": "page",
+      "reference": "Mülltrennung wirkt (die dualen Systeme), Trenntabelle Gelbe Tonne, auf die die AWM-FAQ verweist: Verpackungsbestandteile voneinander trennen; Beispiele Butterfolie, Folien",
+      "url": "https://www.muelltrennung-wirkt.de/de/digitale-helfer/trenntabellen/",
+      "verified_by": "Sergei Grieg",
+      "verified_on": "2026-12-30"
+    }
+  ]
 }

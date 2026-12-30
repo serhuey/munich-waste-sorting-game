@@ -160,8 +160,10 @@ export function answerSlots(variant, date) {
 // Fall timing. These numbers are the first thing to tune by playing; they are
 // deliberately in one place. An item falls slower when it deserves thought
 // (borderline) and slower again when its answer is not in the active place,
-// because changing place costs an extra action against the same clock.
-export const TIMING = { base: 5200, perTier: 250, borderline: 1.35, otherPlace: 1.25,
+// because changing place costs an extra action against the same clock. The base
+// is set for reading and thinking, not for reflexes: the game teaches, and
+// players found the first pace (5200 + 250 per tier) too fast.
+export const TIMING = { base: 7800, perTier: 375, borderline: 1.35, otherPlace: 1.25,
                         examineCost: 0.15 };
 
 // destinations is a plain list of container ids: a whole item passes its

@@ -3,6 +3,22 @@
 What changed for a player, release by release. How the numbers are chosen:
 [`docs/RELEASING.md`](docs/RELEASING.md).
 
+## 1.3.0 — 2026-12-30
+
+- Objects fall a third slower: a plain one at home takes 7.8 seconds instead of
+  5.2. Players found the old pace too fast, and the game is there to teach, not
+  to test reflexes.
+- Points come out a little higher for the same play: the bonus for an early drop
+  counts the share of the fall still left, and the same reaction now leaves more
+  of it. The scale is unchanged: 100 for a right answer, up to 150 for an early one.
+- The cigarette pack has to be taken apart: the box into the paper bin, the film
+  and the silver paper into the yellow bin (until 2027 the plastic container).
+  Before, the whole pack counted as paper, although AWM accepts it there only
+  without aluminium and plastic. By the current rules it is therefore met at the
+  Wertstoffinsel, by the new ones still at home.
+- When an object comes apart, a long name of a part wraps to a second line. On
+  narrow phones it ran past the edge of the screen or over its neighbour.
+
 ## 1.2.4 — 2026-12-24
 
 - Russian wording in four objects: the can with a deposit, baking paper,

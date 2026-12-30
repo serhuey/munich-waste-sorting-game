@@ -22,13 +22,15 @@ exists for caches and is never shown.
 return to zero.
 
 - **MAJOR** — points from the new version cannot be compared with the old
-  ones. Scoring, fall timing, round composition, the clear threshold, the order
-  of the ladder: anything that would make a shared "1240 points" mean something
+  ones. Scoring, round composition, the clear threshold, the order of the
+  ladder: anything that would make a shared "1240 points" mean something
   else. A shared card is the game's public face; a major number is the honest
   way to say the scale changed.
 - **MINOR** — the game gains something and the points keep their meaning: new
   objects, a new place, a new language, a new finale route, a new feature such
-  as the share card or the installable app.
+  as the share card or the installable app. The pace of the fall belongs here
+  too: the same reaction earns a little more or less of the early bonus, but an
+  object is still worth what it was, 100 to 150 (1.3.0 slowed it by a third).
 - **PATCH** — nothing is gained, something is set right: an answer re-verified
   after AWM changed it, an explanation reworded, a picture redrawn, a bug fixed,
   a legal page updated.

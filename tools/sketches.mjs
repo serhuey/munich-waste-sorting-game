@@ -948,6 +948,25 @@ function crumpled(p, ramp, glint) {
   p.path([[10, 13], [14, 18], [12, 23]], ramp.d).path([[20, 10], [19, 16], [24, 21]], ramp.d);
   if (glint) p.path([[15, 20], [20, 23]], ramp.h || ramp.l);
 }
+// The pack in two: the open, empty box, and what came off it — the clear film
+// from outside with its tear strip, the silver paper from inside.
+S['zigarettenschachtel:karton'] = item(p => {
+  p.poly([[8, 12], [10, 3], [26, 3], [24, 12]], R.red);
+  p.poly([[11, 11], [12, 6], [23, 6], [22, 11]], R.white, { outline: false, shade: 'dark' });
+  p.rect(8, 11, 16, 18, R.red);
+  p.hl(9, 12, 14, R.ink.d);
+  [[10, 16], [12, 15], [14, 16], [17, 15], [19, 16], [21, 15]].forEach(([x, y]) => p.dot(x, y, R.red.d));
+  p.rect(10, 20, 12, 7, R.white);
+  p.hl(12, 22, 3, INK).hl(16, 22, 4, INK).hl(12, 24, 4, INK).hl(17, 24, 3, INK);
+});
+S['zigarettenschachtel:folie'] = item(p => {
+  p.poly([[3, 6], [15, 3], [19, 8], [17, 22], [6, 25], [2, 17]], R.clear);
+  p.path([[4, 11], [17, 8]], R.red.m);
+  p.path([[7, 15], [9, 21]], R.clear.d).path([[13, 13], [11, 17]], R.clear.h);
+  p.poly([[13, 15], [25, 12], [30, 17], [28, 28], [17, 30], [12, 24]], R.alu);
+  p.path([[17, 18], [20, 22], [17, 27]], R.alu.d).path([[25, 15], [23, 20], [26, 25]], R.alu.d);
+  p.path([[21, 24], [24, 26]], R.alu.h);
+});
 Object.assign(S, {
   frischhaltefolie: item(p => rollBox(p, R.sky, R.clear)),
   'frischhaltefolie:verpackung': item(p => tubeAndBox(p, R.sky)),

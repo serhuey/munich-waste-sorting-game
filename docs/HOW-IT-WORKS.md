@@ -232,7 +232,7 @@ DOM and no clock of their own; they are tested as plain functions.
    six of the new place first, then a shuffled mix of eight more of its own and
    ten from earlier tiers. Objects already met in the run come last, so nothing
    repeats while the pools last.
-4. **The fall.** Duration is `5200 ms + 250 ms per tier`, ×1.35 if borderline,
+4. **The fall.** Duration is `7800 ms + 375 ms for each tier after the first`, ×1.35 if borderline,
    ×1.25 if the answer is not at the place the belt shows. Drag the belt or
    tap a container to bring it under the frame. Tap the object to examine it
    (costs 15 % of the fall) or take it apart; swipe down — from anywhere, the
